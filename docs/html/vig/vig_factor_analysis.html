@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="For R Users" href="../r_user.html"><link rel="prev" title="Nonlinear Design Matrices" href="vig_nonlinear_design.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Neural-Network Variance Functions" href="vig_neural_network_covariance.html"><link rel="prev" title="Nonlinear Design Matrices" href="vig_nonlinear_design.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
         <title>Factor Analysis of a Multi-Environment Trial - torch-openreml 1.0.0 documentation</title>
@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=df86a2a8" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
     
     
 
@@ -201,8 +201,10 @@
 <li class="toctree-l2"><a class="reference internal" href="vig_random_intercept.html">Random-Intercept Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_random_slope.html">Random-Slope Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_known_covariance.html">Random Effects with a Known Covariance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vig_kernel_linear_quadratic.html">Linear and Quadratic Kernel Models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_nonlinear_design.html">Nonlinear Design Matrices</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Factor Analysis of a Multi-Environment Trial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vig_neural_network_covariance.html">Neural-Network Variance Functions</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../r_user.html">For R Users</a></li>
@@ -693,14 +695,16 @@ C-form for this covariance structure:</p>
 </pre></div>
 </div>
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  5] ∥∇∥:      65.9411, ∥Δ∥: 3.3889, η: 0.50, ∥Δᶜ∥: 1.6945, accepted: True , log 𝓛: -460.0205
-[  6] ∥∇∥:      58.0163, ∥Δ∥: 1.4945, η: 1.00, ∥Δᶜ∥: 1.4945, accepted: True , log 𝓛: -449.7713
 </pre></div>
 </div>
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  7] ∥∇∥:      59.2477, ∥Δ∥: 1.0082, η: 1.00, ∥Δᶜ∥: 1.0082, accepted: True , log 𝓛: -442.0145
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  6] ∥∇∥:      58.0163, ∥Δ∥: 1.4945, η: 1.00, ∥Δᶜ∥: 1.4945, accepted: True , log 𝓛: -449.7713
+[  7] ∥∇∥:      59.2477, ∥Δ∥: 1.0082, η: 1.00, ∥Δᶜ∥: 1.0082, accepted: True , log 𝓛: -442.0145
 </pre></div>
 </div>
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  8] ∥∇∥:      39.1265, ∥Δ∥: 0.4969, η: 1.00, ∥Δᶜ∥: 0.4969, accepted: True , log 𝓛: -434.7584
-[  9] ∥∇∥:      14.5894, ∥Δ∥: 0.2143, η: 1.00, ∥Δᶜ∥: 0.2143, accepted: True , log 𝓛: -433.7947
+</pre></div>
+</div>
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  9] ∥∇∥:      14.5894, ∥Δ∥: 0.2143, η: 1.00, ∥Δᶜ∥: 0.2143, accepted: True , log 𝓛: -433.7947
 [ 10] ∥∇∥:       4.0579, ∥Δ∥: 0.0649, η: 1.00, ∥Δᶜ∥: 0.0649, accepted: True , log 𝓛: -433.7195
 </pre></div>
 </div>
@@ -712,15 +716,17 @@ C-form for this covariance structure:</p>
 </pre></div>
 </div>
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[ 14] ∥∇∥:       0.0562, ∥Δ∥: 0.0013, η: 1.00, ∥Δᶜ∥: 0.0013, accepted: True , log 𝓛: -433.7105
-[ 15] ∥∇∥:       0.0196, ∥Δ∥: 0.0005, η: 1.00, ∥Δᶜ∥: 0.0005, accepted: True , log 𝓛: -433.7105
 </pre></div>
 </div>
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[ 16] ∥∇∥:       0.0071, ∥Δ∥: 0.0002, η: 1.00, ∥Δᶜ∥: 0.0002, accepted: True , log 𝓛: -433.7105
-[ 17] ∥∇∥:       0.0025, ∥Δ∥: 0.0001, η: 1.00, ∥Δᶜ∥: 0.0001, accepted: True , log 𝓛: -433.7105
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[ 15] ∥∇∥:       0.0196, ∥Δ∥: 0.0005, η: 1.00, ∥Δᶜ∥: 0.0005, accepted: True , log 𝓛: -433.7105
+[ 16] ∥∇∥:       0.0071, ∥Δ∥: 0.0002, η: 1.00, ∥Δᶜ∥: 0.0002, accepted: True , log 𝓛: -433.7105
+</pre></div>
+</div>
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[ 17] ∥∇∥:       0.0025, ∥Δ∥: 0.0001, η: 1.00, ∥Δᶜ∥: 0.0001, accepted: True , log 𝓛: -433.7105
 
 [∇: score, Δ: 𝐉⁻¹∇, η: step length, Δᶜ: clip(𝛉 + ηΔ, lb, ub) - 𝛉, 𝓛: restricted likelihood]
 
-✓ Converged at iteration 17, total time: 1.41s
+✓ Converged at iteration 17, total time: 1.57s
 
 </pre></div>
 </div>
@@ -1159,30 +1165,28 @@ dtype: int64
 </div>
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  2] ∥∇∥:      41.6616, ∥Δ∥: 6.3930, η: 0.25, ∥Δᶜ∥: 1.5982, accepted: True , log 𝓛: -288.0995
 [  3] ∥∇∥:      42.2211, ∥Δ∥: 2.8327, η: 1.00, ∥Δᶜ∥: 2.8327, accepted: True , log 𝓛: -280.0281
-</pre></div>
-</div>
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  4] ∥∇∥:      24.9921, ∥Δ∥: 15.8148, η: 0.12, ∥Δᶜ∥: 1.9768, accepted: True , log 𝓛: -279.2710
+[  4] ∥∇∥:      24.9921, ∥Δ∥: 15.8148, η: 0.12, ∥Δᶜ∥: 1.9768, accepted: True , log 𝓛: -279.2710
 </pre></div>
 </div>
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  5] ∥∇∥:      22.9592, ∥Δ∥: 4.9669, η: 0.25, ∥Δᶜ∥: 1.2417, accepted: True , log 𝓛: -274.6874
-[  6] ∥∇∥:      20.5298, ∥Δ∥: 19.6949, η: 1.00, ∥Δᶜ∥: 19.6949, accepted: True , log 𝓛: -269.6175
+</pre></div>
+</div>
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  6] ∥∇∥:      20.5298, ∥Δ∥: 19.6949, η: 1.00, ∥Δᶜ∥: 19.6949, accepted: True , log 𝓛: -269.6175
 [  7] ∥∇∥:      12.7599, ∥Δ∥: 0.4775, η: 1.00, ∥Δᶜ∥: 0.4775, accepted: True , log 𝓛: -267.5594
-</pre></div>
-</div>
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  8] ∥∇∥:       6.1950, ∥Δ∥: 0.1315, η: 1.00, ∥Δᶜ∥: 0.1315, accepted: True , log 𝓛: -267.2806
+[  8] ∥∇∥:       6.1950, ∥Δ∥: 0.1315, η: 1.00, ∥Δᶜ∥: 0.1315, accepted: True , log 𝓛: -267.2806
 [  9] ∥∇∥:       0.4922, ∥Δ∥: 0.0171, η: 1.00, ∥Δᶜ∥: 0.0171, accepted: True , log 𝓛: -267.2773
+[ 10] ∥∇∥:       0.0444, ∥Δ∥: 0.0067, η: 1.00, ∥Δᶜ∥: 0.0067, accepted: True , log 𝓛: -267.2773
 </pre></div>
 </div>
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[ 10] ∥∇∥:       0.0444, ∥Δ∥: 0.0067, η: 1.00, ∥Δᶜ∥: 0.0067, accepted: True , log 𝓛: -267.2773
-[ 11] ∥∇∥:       0.0096, ∥Δ∥: 0.0005, η: 1.00, ∥Δᶜ∥: 0.0005, accepted: True , log 𝓛: -267.2773
-[ 12] ∥∇∥:       0.0015, ∥Δ∥: 0.0004, η: 1.00, ∥Δᶜ∥: 0.0004, accepted: True , log 𝓛: -267.2773
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[ 11] ∥∇∥:       0.0096, ∥Δ∥: 0.0005, η: 1.00, ∥Δᶜ∥: 0.0005, accepted: True , log 𝓛: -267.2773
 </pre></div>
 </div>
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[ 13] ∥∇∥:       0.0004, ∥Δ∥: 0.0000, η: 1.00, ∥Δᶜ∥: 0.0000, accepted: True , log 𝓛: -267.2773
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[ 12] ∥∇∥:       0.0015, ∥Δ∥: 0.0004, η: 1.00, ∥Δᶜ∥: 0.0004, accepted: True , log 𝓛: -267.2773
+[ 13] ∥∇∥:       0.0004, ∥Δ∥: 0.0000, η: 1.00, ∥Δᶜ∥: 0.0000, accepted: True , log 𝓛: -267.2773
 
 [∇: score, Δ: 𝐉⁻¹∇, η: step length, Δᶜ: clip(𝛉 + ηΔ, lb, ub) - 𝛉, 𝓛: restricted likelihood]
 
-✓ Converged at iteration 13, total time: 0.79s
+✓ Converged at iteration 13, total time: 0.69s
 
 </pre></div>
 </div>
@@ -1426,12 +1430,12 @@ information to distinguish between the two.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../r_user.html">
+          <a class="next-page" href="vig_neural_network_covariance.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">For R Users</div>
+                <div class="title">Neural-Network Variance Functions</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
