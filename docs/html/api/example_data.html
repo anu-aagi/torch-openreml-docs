@@ -9,7 +9,7 @@
         <title>Example Datasets - torch-openreml 1.0.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
@@ -340,6 +340,9 @@
         <article role="main" id="furo-main-content">
           <section id="example-datasets">
 <h1>Example Datasets<a class="headerlink" href="#example-datasets" title="Link to this heading">¶</a></h1>
+<p>The package ships three example datasets: <code class="docutils literal notranslate"><span class="pre">john_alpha</span></code> (a field trial),
+<code class="docutils literal notranslate"><span class="pre">fa_met</span></code> (a simulated multi-environment trial with its generating values in
+<code class="docutils literal notranslate"><span class="pre">fa_met_params</span></code>), and <code class="docutils literal notranslate"><span class="pre">load_wheat_marker_100</span></code> (a genomic marker matrix).</p>
 <section id="torch-openreml-example-data-john-alpha">
 <h2>torch_openreml.example_data.john_alpha<a class="headerlink" href="#torch-openreml-example-data-john-alpha" title="Link to this heading">¶</a></h2>
 <dl class="py data">
@@ -454,6 +457,323 @@ the physical field layout (plots were arranged in a single line).</p>
 </ol>
 </section>
 </section>
+<section id="torch-openreml-example-data-fa-met">
+<h2>torch_openreml.example_data.fa_met<a class="headerlink" href="#torch-openreml-example-data-fa-met" title="Link to this heading">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="torch_openreml.example_data.fa_met">
+<span class="sig-prename descclassname"><span class="pre">torch_openreml.example_data.</span></span><span class="sig-name descname"><span class="pre">fa_met</span></span><a class="headerlink" href="#torch_openreml.example_data.fa_met" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Simulated multi-environment trial with a factor-analytic genotype-by-environment
+covariance.</p>
+<p>The trial simulates 100 genotypes grown in six environments with two replicates
+per genotype-by-environment cell, giving 1,200 observations. The
+genotype-by-environment effects were generated from a factor-analytic
+covariance with two latent factors, <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma} =
+\boldsymbol{\Lambda}\boldsymbol{\Lambda}^\top + \boldsymbol{\Psi}\)</span>, and the
+residual variance was set to 0.3. The generating values are exposed separately
+as <a class="reference internal" href="#torch_openreml.example_data.fa_met_params" title="torch_openreml.example_data.fa_met_params"><code class="xref py py-data docutils literal notranslate"><span class="pre">fa_met_params</span></code></a>.</p>
+<p>The genotype and environment labels are read as zero-padded strings
+(<code class="docutils literal notranslate"><span class="pre">001</span></code>–<code class="docutils literal notranslate"><span class="pre">100</span></code> and <code class="docutils literal notranslate"><span class="pre">01</span></code>–<code class="docutils literal notranslate"><span class="pre">06</span></code>), preserving the lexicographic ordering that
+<a class="reference internal" href="../generated/torch_openreml.covariance.DummyMatrix.html#torch_openreml.covariance.DummyMatrix" title="torch_openreml.covariance.DummyMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DummyMatrix</span></code></a> relies on.</p>
+<p><strong>Shape:</strong> 1200 rows × 5 columns</p>
+<section id="id1">
+<h3>Example<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">fa_met</span>
+
+<span class="n">fa_met</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>genotype</th>
+      <th>environment</th>
+      <th>rep</th>
+      <th>yield</th>
+      <th>genetic</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>001</td>
+      <td>01</td>
+      <td>1</td>
+      <td>4.779848</td>
+      <td>-0.231039</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>001</td>
+      <td>01</td>
+      <td>2</td>
+      <td>4.818141</td>
+      <td>-0.231039</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>001</td>
+      <td>02</td>
+      <td>1</td>
+      <td>4.614127</td>
+      <td>-0.638617</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>001</td>
+      <td>02</td>
+      <td>2</td>
+      <td>4.455589</td>
+      <td>-0.638617</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>001</td>
+      <td>03</td>
+      <td>1</td>
+      <td>5.057905</td>
+      <td>0.261934</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="id2">
+<h3>Columns<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 13.3%" />
+<col style="width: 66.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">genotype</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Genotype identifier (<code class="docutils literal notranslate"><span class="pre">001</span></code>–<code class="docutils literal notranslate"><span class="pre">100</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">environment</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Environment identifier (<code class="docutils literal notranslate"><span class="pre">01</span></code>–<code class="docutils literal notranslate"><span class="pre">06</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rep</span></code></p></td>
+<td><p>int</p></td>
+<td><p>Replicate within a genotype-by-environment cell (1 or 2).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">yield</span></code></p></td>
+<td><p>float</p></td>
+<td><p>Observed yield.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">genetic</span></code></p></td>
+<td><p>float</p></td>
+<td><p>Latent genotype-by-environment effect. Constant within a cell and
+repeated on both of its rows.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="simulation">
+<h3>Simulation<a class="headerlink" href="#simulation" title="Link to this heading">¶</a></h3>
+<p>The trial was simulated from environment means
+<span class="math notranslate nohighlight">\((5.0, 5.2, 4.8, 5.1, 5.3, 4.9)\)</span>, a lower-triangular <span class="math notranslate nohighlight">\(6 \times 2\)</span>
+loading matrix, six uniquenesses, and a residual variance of 0.3. The factor
+structure and the fitted recovery are worked through in
+<a class="reference internal" href="../vig/vig_factor_analysis.html#vig-factor-analysis"><span class="std std-ref">Factor Analysis of a Multi-Environment Trial</span></a>.</p>
+</section>
+<section id="id3">
+<h3>Source<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>Simulated for the documentation; no external data are used.</p>
+</section>
+</section>
+<section id="torch-openreml-example-data-fa-met-params">
+<h2>torch_openreml.example_data.fa_met_params<a class="headerlink" href="#torch-openreml-example-data-fa-met-params" title="Link to this heading">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="torch_openreml.example_data.fa_met_params">
+<span class="sig-prename descclassname"><span class="pre">torch_openreml.example_data.</span></span><span class="sig-name descname"><span class="pre">fa_met_params</span></span><a class="headerlink" href="#torch_openreml.example_data.fa_met_params" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Generating values of the <a class="reference internal" href="#torch_openreml.example_data.fa_met" title="torch_openreml.example_data.fa_met"><code class="xref py py-data docutils literal notranslate"><span class="pre">fa_met</span></code></a> trial,
+read from <code class="docutils literal notranslate"><span class="pre">fa_met_params.json</span></code>.</p>
+<p>Because the trial is simulated, the truth is known and kept next to the
+observations. This allows the factor-analysis vignette to compare a fitted
+covariance, loadings, uniquenesses and environment means with the values that
+generated the data.</p>
+<p><strong>Type:</strong> <code class="docutils literal notranslate"><span class="pre">dict</span></code> with four keys</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.8%" />
+<col style="width: 12.5%" />
+<col style="width: 68.8%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">means</span></code></p></td>
+<td><p>list[float]</p></td>
+<td><p>Six environment means.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loadings</span></code></p></td>
+<td><p>list[list[float]]</p></td>
+<td><p><span class="math notranslate nohighlight">\(6 \times 2\)</span> lower-triangular factor-loading matrix.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uniqueness</span></code></p></td>
+<td><p>list[float]</p></td>
+<td><p>Six environment uniquenesses <span class="math notranslate nohighlight">\(\psi_j\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma2</span></code></p></td>
+<td><p>float</p></td>
+<td><p>Residual variance <span class="math notranslate nohighlight">\(\sigma^2\)</span>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id4">
+<h3>Example<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">fa_met_params</span>
+
+<span class="n">fa_met_params</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;means&#39;: [5.0, 5.2, 4.8, 5.1, 5.3, 4.9],
+ &#39;loadings&#39;: [[0.9, 0.0],
+  [0.7, 0.2],
+  [0.6, 0.1],
+  [0.5, 0.4],
+  [0.3, 0.7],
+  [0.1, 0.8]],
+ &#39;uniqueness&#39;: [0.5, 0.4, 0.5, 0.6, 0.4, 0.5],
+ &#39;sigma2&#39;: 0.3}
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id5">
+<h3>Source<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>Simulated for the documentation; no external data are used.</p>
+</section>
+</section>
+<section id="torch-openreml-example-data-load-wheat-marker-100">
+<h2>torch_openreml.example_data.load_wheat_marker_100<a class="headerlink" href="#torch-openreml-example-data-load-wheat-marker-100" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="torch_openreml.example_data.load_wheat_marker_100">
+<span class="sig-prename descclassname"><span class="pre">torch_openreml.example_data.</span></span><span class="sig-name descname"><span class="pre">load_wheat_marker_100</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#torch_openreml.example_data.load_wheat_marker_100" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Load the raw marker matrix of 100 wheat genotypes.</p>
+<p>The function returns a DataFrame with one row per genotype and one column per
+marker. The values are raw allele scores, <code class="docutils literal notranslate"><span class="pre">(AA,</span> <span class="pre">AB,</span> <span class="pre">BB)</span> <span class="pre">=</span> <span class="pre">(1,</span> <span class="pre">0,</span> <span class="pre">-1)</span></code>, with
+some continuous imputed values; markers are not recoded, centred or scaled.
+Missing calls were imputed in the source data, so the matrix contains no
+missing values.</p>
+<p><strong>Shape:</strong> 100 rows × 17,115 columns (<code class="docutils literal notranslate"><span class="pre">genotype</span></code> plus 17,114 markers)</p>
+<section id="id6">
+<h3>Example<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_wheat_marker_100</span>
+
+<span class="n">markers</span> <span class="o">=</span> <span class="n">load_wheat_marker_100</span><span class="p">()</span>
+<span class="n">markers</span><span class="o">.</span><span class="n">shape</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(100, 17115)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id7">
+<h3>Columns<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 13.3%" />
+<col style="width: 66.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">genotype</span></code></p></td>
+<td><p>str</p></td>
+<td><p>Genotype identifier.</p></td>
+</tr>
+<tr class="row-odd"><td><p>marker columns</p></td>
+<td><p>int or float</p></td>
+<td><p>Raw allele scores in <span class="math notranslate nohighlight">\([-1, 1]\)</span>. Integer columns are the original
+calls; float columns contain imputed values.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="use-in-a-model">
+<h3>Use in a model<a class="headerlink" href="#use-in-a-model" title="Link to this heading">¶</a></h3>
+<p>The matrix is the input to the genomic relationship kernels in
+<a class="reference internal" href="../vig/vig_kernel_linear_quadratic.html#vig-kernel-linear-quadratic"><span class="std std-ref">Linear and Quadratic Kernel Models</span></a>: convert the scores to dosages with
+<span class="math notranslate nohighlight">\(\boldsymbol{D} = \boldsymbol{M} + 1\)</span>, centre them, and form the VanRaden
+linear kernel <span class="math notranslate nohighlight">\(\boldsymbol{K}_1 = \boldsymbol{Z}\boldsymbol{Z}^\top / d\)</span>
+and the quadratic kernel <span class="math notranslate nohighlight">\(\boldsymbol{K}_2 = \boldsymbol{K}_1 \odot
+\boldsymbol{K}_1\)</span>.</p>
+</section>
+<section id="source-and-licence">
+<h3>Source and licence<a class="headerlink" href="#source-and-licence" title="Link to this heading">¶</a></h3>
+<p>Derived from Taylor, Fruzangohar, and Walter, <em>Roseworthy 2014 Field trial
+phenotype data and matching 17K+ genotype data</em>, Adelaide University,
+<a class="reference external" href="https://doi.org/10.25909/23949333.v1">https://doi.org/10.25909/23949333.v1</a>. The source is licensed under the Creative
+Commons Attribution 4.0 International licence (CC BY 4.0),
+<a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>.</p>
+<p>This modified subset is redistributed under CC BY 4.0; the original authors do
+not endorse this derived work. Modifications: the first 100 genotype rows were
+retained; genotype identifiers were joined from the matching phenotype file;
+raw allele scores and imputed values are unchanged; marker names are unchanged.
+No phenotype, BLUP or deregressed-BLUP columns are included.</p>
+</section>
+</section>
 </section>
 
         </article>
@@ -528,6 +848,28 @@ the physical field layout (plots were arranged in a single line).</p>
 <li><a class="reference internal" href="#references">References</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#torch-openreml-example-data-fa-met">torch_openreml.example_data.fa_met</a><ul>
+<li><a class="reference internal" href="#torch_openreml.example_data.fa_met"><code class="docutils literal notranslate"><span class="pre">torch_openreml.example_data.fa_met</span></code></a></li>
+<li><a class="reference internal" href="#id1">Example</a></li>
+<li><a class="reference internal" href="#id2">Columns</a></li>
+<li><a class="reference internal" href="#simulation">Simulation</a></li>
+<li><a class="reference internal" href="#id3">Source</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#torch-openreml-example-data-fa-met-params">torch_openreml.example_data.fa_met_params</a><ul>
+<li><a class="reference internal" href="#torch_openreml.example_data.fa_met_params"><code class="docutils literal notranslate"><span class="pre">torch_openreml.example_data.fa_met_params</span></code></a></li>
+<li><a class="reference internal" href="#id4">Example</a></li>
+<li><a class="reference internal" href="#id5">Source</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#torch-openreml-example-data-load-wheat-marker-100">torch_openreml.example_data.load_wheat_marker_100</a><ul>
+<li><a class="reference internal" href="#torch_openreml.example_data.load_wheat_marker_100"><code class="docutils literal notranslate"><span class="pre">torch_openreml.example_data.load_wheat_marker_100()</span></code></a></li>
+<li><a class="reference internal" href="#id6">Example</a></li>
+<li><a class="reference internal" href="#id7">Columns</a></li>
+<li><a class="reference internal" href="#use-in-a-model">Use in a model</a></li>
+<li><a class="reference internal" href="#source-and-licence">Source and licence</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -546,5 +888,6 @@ the physical field layout (plots were arranged in a single line).</p>
     <script src="../_static/thebelab-helper.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>
