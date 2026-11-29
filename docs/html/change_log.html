@@ -6,10 +6,10 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="prev" title="Example Datasets" href="api/example_data.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Changelog - torch-openreml 1.0.0 documentation</title>
+        <title>Changelog - torch-openreml 1.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=56b1aa1a" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">torch-openreml 1.0.0 documentation</div></a>
+      <a href="index.html"><div class="brand">torch-openreml 1.0.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -185,7 +185,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">torch-openreml 1.0.0 documentation</span>
+  <span class="sidebar-brand-text">torch-openreml 1.0.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -340,6 +340,39 @@
         <article role="main" id="furo-main-content">
           <section id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
+<section id="github-release">
+<h2>1.0.1 (2026-11-29) — GitHub release<a class="headerlink" href="#github-release" title="Link to this heading">¶</a></h2>
+<p>An example-data and documentation release published on GitHub; the library API
+is unchanged since <code class="docutils literal notranslate"><span class="pre">1.0.0</span></code>.</p>
+<section id="new-features">
+<h3>New features<a class="headerlink" href="#new-features" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">torch_openreml.example_data.load_wheat_marker_100</span></code> loads
+<code class="docutils literal notranslate"><span class="pre">wheat_marker_100.csv</span></code>, a matrix of 100 genotypes by 17,114 markers. The
+allele scores are coded <code class="docutils literal notranslate"><span class="pre">(AA,</span> <span class="pre">AB,</span> <span class="pre">BB)</span> <span class="pre">=</span> <span class="pre">(1,</span> <span class="pre">0,</span> <span class="pre">-1)</span></code>, the continuous imputed
+values are kept alongside them, and every cell lies in <code class="docutils literal notranslate"><span class="pre">[-1,</span> <span class="pre">1]</span></code> with no
+missing entries, so the matrix multiplies directly into the VanRaden kernels
+<span class="math notranslate nohighlight">\(K_1 = ZZ^\top / d\)</span> and <span class="math notranslate nohighlight">\(K_2 = K_1 \odot K_1\)</span> used by the kernel
+vignette. The data are redistributed under CC BY 4.0, with the attribution
+and the list of modifications on the Example Datasets page.</p></li>
+</ul>
+</section>
+<section id="documentation">
+<h3>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Added eight vignettes covering the matrix and operator interfaces, random
+intercepts, random slopes, random effects with a known covariance, linear and
+quadratic kernel models, nonlinear design matrices, and neural-network
+variance functions.</p></li>
+<li><p>Reworked <code class="docutils literal notranslate"><span class="pre">docs/source/vig/vig_factor_analysis.rst</span></code> around a balanced and an
+unbalanced fit of the simulated FA(2) trial, and extended the comparison to
+the untested-cell BLUPs and the choice of factor count.</p></li>
+<li><p>The Example Datasets page now documents <code class="docutils literal notranslate"><span class="pre">fa_met</span></code>, <code class="docutils literal notranslate"><span class="pre">fa_met_params</span></code> and
+<code class="docutils literal notranslate"><span class="pre">load_wheat_marker_100</span></code> alongside <code class="docutils literal notranslate"><span class="pre">john_alpha</span></code>, with their columns,
+shapes, dtypes, generating values and provenance.</p></li>
+</ul>
+</section>
+</section>
 <section id="id1">
 <h2>1.0.0 (2026-11-20)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>This is the first stable release, and it follows <code class="docutils literal notranslate"><span class="pre">0.4.0-alpha</span></code> directly. The
@@ -403,8 +436,8 @@ under <code class="docutils literal notranslate"><span class="pre">&quot;method&
 return the method with their numerical result.</p></li>
 </ul>
 </section>
-<section id="new-features">
-<h3>New features<a class="headerlink" href="#new-features" title="Link to this heading">¶</a></h3>
+<section id="id2">
+<h3>New features<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">MixedModelREML</span></code>, the new frontend for linear mixed models. Each
 random-effect term is a <code class="docutils literal notranslate"><span class="pre">(design,</span> <span class="pre">covariance)</span></code> pair; <code class="docutils literal notranslate"><span class="pre">R=</span></code> supplies the
@@ -539,8 +572,8 @@ masked <code class="docutils literal notranslate"><span class="pre">IndexError</
 assignment.</p></li>
 </ul>
 </section>
-<section id="documentation">
-<h3>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">¶</a></h3>
+<section id="id3">
+<h3>Documentation<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Updated the API, README, R-user guide and examples for <code class="docutils literal notranslate"><span class="pre">MixedModelREML</span></code>,
 the <code class="docutils literal notranslate"><span class="pre">methods</span></code> backends, <code class="docutils literal notranslate"><span class="pre">manual_inverse</span></code> and the path-keyed <code class="docutils literal notranslate"><span class="pre">tree</span></code>
@@ -597,8 +630,8 @@ tree rather than only <code class="docutils literal notranslate"><span class="pr
 </section>
 <section id="alpha-2026-10-05">
 <h2>0.4.0-alpha (2026-10-05)<a class="headerlink" href="#alpha-2026-10-05" title="Link to this heading">¶</a></h2>
-<section id="id2">
-<h3>Breaking changes<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<section id="id4">
+<h3>Breaking changes<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">simple_param_specs</span></code> and <code class="docutils literal notranslate"><span class="pre">SimpleMatrix</span></code> now take their default as a 1D
 tensor of shape <code class="docutils literal notranslate"><span class="pre">(1,)</span></code>. A default passed as a float raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>,
@@ -608,8 +641,8 @@ path syntax of <code class="docutils literal notranslate"><span class="pre">set_
 in an operator follow the same rule.</p></li>
 </ul>
 </section>
-<section id="id3">
-<h3>New features<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<section id="id5">
+<h3>New features<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>New operators: <code class="docutils literal notranslate"><span class="pre">Product</span></code>, the matrix product <span class="math notranslate nohighlight">\(V = A B\)</span> of exactly
 two operands; <code class="docutils literal notranslate"><span class="pre">Transpose</span></code>, <span class="math notranslate nohighlight">\(V = A^\top\)</span>; <code class="docutils literal notranslate"><span class="pre">Stack</span></code>, binding two or
@@ -631,24 +664,24 @@ stored while caching was on cannot come back when it is turned on again.
 <code class="docutils literal notranslate"><span class="pre">Adapter</span></code> into its adaptee, so one call covers a whole composite.</p></li>
 </ul>
 </section>
-<section id="id4">
-<h3>Changes<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="id6">
+<h3>Changes<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">MarginalREML.ai_step</span></code> now resolves the dtype and device from <code class="docutils literal notranslate"><span class="pre">theta</span></code>
 alone and converts <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> to them, rather than resolving a common
 dtype and device from the three.</p></li>
 </ul>
 </section>
-<section id="id5">
-<h3>Documentation<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<h3>Documentation<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added API reference pages for <code class="docutils literal notranslate"><span class="pre">Product</span></code>, <code class="docutils literal notranslate"><span class="pre">Transpose</span></code>, <code class="docutils literal notranslate"><span class="pre">Stack</span></code> and
 <code class="docutils literal notranslate"><span class="pre">Inverse</span></code>, listed them on the operators page, and regenerated the
 per-class pages.</p></li>
 </ul>
 </section>
-<section id="id6">
-<h3>Testing<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<section id="id8">
+<h3>Testing<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added test modules and planning documents for <code class="docutils literal notranslate"><span class="pre">Product</span></code>, <code class="docutils literal notranslate"><span class="pre">Transpose</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Stack</span></code> and <code class="docutils literal notranslate"><span class="pre">Inverse</span></code>.</p></li>
@@ -657,8 +690,8 @@ per-class pages.</p></li>
 </section>
 <section id="alpha-2026-09-20">
 <h2>0.3.0-alpha (2026-09-20)<a class="headerlink" href="#alpha-2026-09-20" title="Link to this heading">¶</a></h2>
-<section id="id7">
-<h3>Breaking changes<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<section id="id9">
+<h3>Breaking changes<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">IdentityMatrix</span></code> and <code class="docutils literal notranslate"><span class="pre">DummyMatrix</span></code> no longer accept <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and
 <code class="docutils literal notranslate"><span class="pre">device</span></code> arguments. Both follow the dtype and the device of their input
@@ -670,8 +703,8 @@ Where the operands’ own defaults disagree and no input parameters override
 them, a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised instead of <code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> silently promoting.</p></li>
 </ul>
 </section>
-<section id="id8">
-<h3>New features<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<section id="id10">
+<h3>New features<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Operator.call_tree</span></code>, a debugging view of a composite. It returns two
 dictionaries over one key set, keyed by the path to each node — the operand
@@ -689,8 +722,8 @@ joining the path to a name gives the name the composite exposes in
 be resolved from the current parameters.</p></li>
 </ul>
 </section>
-<section id="id9">
-<h3>Changes<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<section id="id11">
+<h3>Changes<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The dtype and device of a composite are resolved once for the whole
 structure: the input parameters first, then the free-parameter defaults of
@@ -709,8 +742,8 @@ already cached.</p></li>
 the free, untransformed parameters.</p></li>
 </ul>
 </section>
-<section id="id10">
-<h3>Bug fixes<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<section id="id12">
+<h3>Bug fixes<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed silent dtype promotion in the operators, where <code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> would
 promote the results of the operands.</p></li>
@@ -727,8 +760,8 @@ raises even there.</p></li>
 are sized by the number of free parameters.</p></li>
 </ul>
 </section>
-<section id="id11">
-<h3>Documentation<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<section id="id13">
+<h3>Documentation<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Regenerated and extended the API reference, adding pages for <code class="docutils literal notranslate"><span class="pre">Adapter</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Augment</span></code>, <code class="docutils literal notranslate"><span class="pre">Gram</span></code> and the post-estimation functions.</p></li>
@@ -736,8 +769,8 @@ are sized by the number of free parameters.</p></li>
 of <code class="docutils literal notranslate"><span class="pre">call_tree</span></code> and <code class="docutils literal notranslate"><span class="pre">grad_tree</span></code>.</p></li>
 </ul>
 </section>
-<section id="id12">
-<h3>Testing<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<section id="id14">
+<h3>Testing<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added test modules for the adapter and for <code class="docutils literal notranslate"><span class="pre">Augment</span></code>, and extended the
 operator, matrix, identity, dummy and scalar matrix suites to cover the dtype
@@ -750,8 +783,8 @@ recording what must be covered and the risks worth testing.</p></li>
 </section>
 <section id="alpha-2026-09-15">
 <h2>0.2.0-alpha (2026-09-15)<a class="headerlink" href="#alpha-2026-09-15" title="Link to this heading">¶</a></h2>
-<section id="id13">
-<h3>Breaking changes<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<section id="id15">
+<h3>Breaking changes<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Renamed the <code class="docutils literal notranslate"><span class="pre">REML</span></code> estimator to <code class="docutils literal notranslate"><span class="pre">MarginalREML</span></code>. The module
 <code class="docutils literal notranslate"><span class="pre">torch_openreml.reml</span></code> is now <code class="docutils literal notranslate"><span class="pre">torch_openreml.marginal_reml</span></code>, and
@@ -782,8 +815,8 @@ convenience methods.</p></li>
 handled by <code class="docutils literal notranslate"><span class="pre">DummyMatrix</span></code>.</p></li>
 </ul>
 </section>
-<section id="id14">
-<h3>New features<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<section id="id16">
+<h3>New features<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>New covariance matrices: <code class="docutils literal notranslate"><span class="pre">EqualEntryMatrix</span></code>, <code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix</span></code>,
 <code class="docutils literal notranslate"><span class="pre">LowerTriangularMatrix</span></code> and <code class="docutils literal notranslate"><span class="pre">SimpleMatrix</span></code>.</p></li>
@@ -808,8 +841,8 @@ attribute, together with <code class="docutils literal notranslate"><span class=
 <li><p>The package now exposes <code class="docutils literal notranslate"><span class="pre">__version__</span></code>.</p></li>
 </ul>
 </section>
-<section id="id15">
-<h3>Changes<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+<section id="id17">
+<h3>Changes<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The default Jacobian method for automatic differentiation is now
 <code class="docutils literal notranslate"><span class="pre">&quot;jacfwd&quot;</span></code>, which avoids the memory blow-up that <code class="docutils literal notranslate"><span class="pre">&quot;jacrev&quot;</span></code> suffers as
@@ -823,8 +856,8 @@ contain no observations.</p></li>
 for <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">1</span></code>.</p></li>
 </ul>
 </section>
-<section id="id16">
-<h3>Bug fixes<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<section id="id18">
+<h3>Bug fixes<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed incorrect gradient computation in <code class="docutils literal notranslate"><span class="pre">DiagonalMatrix</span></code>, including the
 gradient masking and the selection of the manual gradient for all parameters.</p></li>
@@ -837,8 +870,8 @@ intermediates reset correctly during automatic differentiation.</p></li>
 <code class="docutils literal notranslate"><span class="pre">free_params</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 </ul>
 </section>
-<section id="id17">
-<h3>Documentation<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
+<section id="id19">
+<h3>Documentation<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added this changelog, a vignette on marginal REML, and a guide for using
 <code class="docutils literal notranslate"><span class="pre">torch-openreml</span></code> from R via <code class="docutils literal notranslate"><span class="pre">reticulate</span></code>.</p></li>
@@ -848,8 +881,8 @@ functions and the new matrices and operators.</p></li>
 instructions.</p></li>
 </ul>
 </section>
-<section id="id18">
-<h3>Testing<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+<section id="id20">
+<h3>Testing<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added a pytest suite under <code class="docutils literal notranslate"><span class="pre">tests/covariance</span></code> covering the matrices, the
 operators, the transforms, <code class="docutils literal notranslate"><span class="pre">utils</span></code> and the example data, and registered it
@@ -920,39 +953,44 @@ as the default test path in <code class="docutils literal notranslate"><span cla
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Changelog</a><ul>
+<li><a class="reference internal" href="#github-release">1.0.1 (2026-11-29) — GitHub release</a><ul>
+<li><a class="reference internal" href="#new-features">New features</a></li>
+<li><a class="reference internal" href="#documentation">Documentation</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#id1">1.0.0 (2026-11-20)</a><ul>
 <li><a class="reference internal" href="#breaking-changes">Breaking changes</a></li>
 <li><a class="reference internal" href="#changes">Changes</a></li>
-<li><a class="reference internal" href="#new-features">New features</a></li>
+<li><a class="reference internal" href="#id2">New features</a></li>
 <li><a class="reference internal" href="#bug-fixes">Bug fixes</a></li>
-<li><a class="reference internal" href="#documentation">Documentation</a></li>
+<li><a class="reference internal" href="#id3">Documentation</a></li>
 <li><a class="reference internal" href="#testing">Testing</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#alpha-2026-10-05">0.4.0-alpha (2026-10-05)</a><ul>
-<li><a class="reference internal" href="#id2">Breaking changes</a></li>
-<li><a class="reference internal" href="#id3">New features</a></li>
-<li><a class="reference internal" href="#id4">Changes</a></li>
-<li><a class="reference internal" href="#id5">Documentation</a></li>
-<li><a class="reference internal" href="#id6">Testing</a></li>
+<li><a class="reference internal" href="#id4">Breaking changes</a></li>
+<li><a class="reference internal" href="#id5">New features</a></li>
+<li><a class="reference internal" href="#id6">Changes</a></li>
+<li><a class="reference internal" href="#id7">Documentation</a></li>
+<li><a class="reference internal" href="#id8">Testing</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#alpha-2026-09-20">0.3.0-alpha (2026-09-20)</a><ul>
-<li><a class="reference internal" href="#id7">Breaking changes</a></li>
-<li><a class="reference internal" href="#id8">New features</a></li>
-<li><a class="reference internal" href="#id9">Changes</a></li>
-<li><a class="reference internal" href="#id10">Bug fixes</a></li>
-<li><a class="reference internal" href="#id11">Documentation</a></li>
-<li><a class="reference internal" href="#id12">Testing</a></li>
+<li><a class="reference internal" href="#id9">Breaking changes</a></li>
+<li><a class="reference internal" href="#id10">New features</a></li>
+<li><a class="reference internal" href="#id11">Changes</a></li>
+<li><a class="reference internal" href="#id12">Bug fixes</a></li>
+<li><a class="reference internal" href="#id13">Documentation</a></li>
+<li><a class="reference internal" href="#id14">Testing</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#alpha-2026-09-15">0.2.0-alpha (2026-09-15)</a><ul>
-<li><a class="reference internal" href="#id13">Breaking changes</a></li>
-<li><a class="reference internal" href="#id14">New features</a></li>
-<li><a class="reference internal" href="#id15">Changes</a></li>
-<li><a class="reference internal" href="#id16">Bug fixes</a></li>
-<li><a class="reference internal" href="#id17">Documentation</a></li>
-<li><a class="reference internal" href="#id18">Testing</a></li>
+<li><a class="reference internal" href="#id15">Breaking changes</a></li>
+<li><a class="reference internal" href="#id16">New features</a></li>
+<li><a class="reference internal" href="#id17">Changes</a></li>
+<li><a class="reference internal" href="#id18">Bug fixes</a></li>
+<li><a class="reference internal" href="#id19">Documentation</a></li>
+<li><a class="reference internal" href="#id20">Testing</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#alpha-2026-05-08">0.1.0-alpha (2026-05-08)</a></li>
@@ -967,7 +1005,7 @@ as the default test path in <code class="docutils literal notranslate"><span cla
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=8d563738"></script>
+</div><script src="_static/documentation_options.js?v=292eb321"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
