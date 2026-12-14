@@ -1062,6 +1062,69 @@
         <span class="k">return</span> <span class="n">inverses</span></div>
 
 
+<div class="viewcode-block" id="Operator.operands_manual_cholesky">
+<a class="viewcode-back" href="../../../generated/torch_openreml.covariance.Operator.html#torch_openreml.covariance.Operator.operands_manual_cholesky">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">operands_manual_cholesky</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Compute each operand&#39;s closed-form Cholesky factor at the current free</span>
+<span class="sd">        parameters.</span>
+
+<span class="sd">        Splits ``free_params`` into per-operand slices, calls</span>
+<span class="sd">        :meth:`~torch_openreml.covariance.matrix.Matrix.manual_cholesky` on each</span>
+<span class="sd">        :class:`~torch_openreml.covariance.matrix.Matrix` operand, and casts</span>
+<span class="sd">        and factorises each fixed tensor operand. A</span>
+<span class="sd">        :class:`~torch_openreml.covariance.matrix.Matrix` operand is never</span>
+<span class="sd">        built here, so an analytic factor — or a nested operator&#39;s own</span>
+<span class="sd">        structured factor — is used instead of factorising the operand</span>
+<span class="sd">        densely.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            free_params (torch.Tensor or dict): Flat 1D parameter tensor or</span>
+<span class="sd">                parameter dictionary.</span>
+<span class="sd">                If omitted, default values are used. Default: ``None``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list of torch.Tensor: Each operand&#39;s lower-triangular factor, in</span>
+<span class="sd">            the order of :attr:`operands`.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            TypeError: If ``free_params`` is not a Torch tensor.</span>
+<span class="sd">            ValueError: If ``free_params`` is not a 1D tensor or has the</span>
+<span class="sd">                wrong length, or if ``free_params`` is a dict with missing</span>
+<span class="sd">                or unexpected keys.</span>
+<span class="sd">            NotImplementedError: If a :class:`Matrix` operand has no</span>
+<span class="sd">                closed-form Cholesky factor of its own.</span>
+
+<span class="sd">        Example:</span>
+<span class="sd">            .. jupyter-execute::</span>
+
+<span class="sd">                import torch</span>
+<span class="sd">                from torch_openreml.covariance import ScalarMatrix, Sum</span>
+
+<span class="sd">                x = Sum(ScalarMatrix(2), ScalarMatrix(2))</span>
+<span class="sd">                factors = x.operands_manual_cholesky(torch.tensor([1.0, 2.0]))</span>
+<span class="sd">                print(factors[0])</span>
+<span class="sd">                print(factors[1])</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">free_params</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">free_params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">free_param_defaults</span>
+        <span class="n">free_params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_from_free_param_dict</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
+        <span class="n">device</span><span class="p">,</span> <span class="n">dtype</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_check_param_tensor</span><span class="p">(</span><span class="n">free_params</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">num_free_params</span><span class="p">)</span>
+
+        <span class="n">factors</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">operand</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">operands</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">operand</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">):</span>
+                <span class="n">operand_params</span> <span class="o">=</span> <span class="n">free_params</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">operand</span><span class="o">.</span><span class="n">num_free_params</span><span class="p">]</span>
+                <span class="n">free_params</span> <span class="o">=</span> <span class="n">free_params</span><span class="p">[</span><span class="n">operand</span><span class="o">.</span><span class="n">num_free_params</span><span class="p">:]</span>
+
+                <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">operand</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">operand_params</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">operand</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)))</span>
+
+        <span class="k">return</span> <span class="n">factors</span></div>
+
+
 <div class="viewcode-block" id="Operator.reset_intermediates">
 <a class="viewcode-back" href="../../../generated/torch_openreml.covariance.Operator.html#torch_openreml.covariance.Operator.reset_intermediates">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">reset_intermediates</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>

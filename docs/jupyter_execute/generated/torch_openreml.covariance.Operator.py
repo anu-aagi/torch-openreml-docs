@@ -189,3 +189,15 @@ inverses = x.operands_manual_inverse(torch.tensor([1.0, 2.0]))
 print(inverses[0])
 print(inverses[1])
 
+
+# In[24]:
+
+
+import torch
+from torch_openreml.covariance import ScalarMatrix, Sum
+
+x = Sum(ScalarMatrix(2), ScalarMatrix(2))
+factors = x.operands_manual_cholesky(torch.tensor([1.0, 2.0]))
+print(factors[0])
+print(factors[1])
+

@@ -9,7 +9,7 @@
         <title>torch_openreml.covariance.Transpose - torch-openreml 1.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
@@ -422,8 +422,8 @@ dict. The operand is <span class="math notranslate nohighlight">\(\symbf{A}\)</s
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad_tree</span></code>([free_params])</p></td>
 <td><p>Compute the gradient of this operator and of every nested operand, returning each keyed by its path.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_cholesky</span></code>([free_params])</p></td>
-<td><p>Return the lower-triangular Cholesky factor from a closed form.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.covariance.Transpose.manual_cholesky" title="torch_openreml.covariance.Transpose.manual_cholesky"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_cholesky</span></code></a>([free_params])</p></td>
+<td><p>Return the lower-triangular Cholesky factor of the composite matrix from the operand's closed form.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.Transpose.manual_grad" title="torch_openreml.covariance.Transpose.manual_grad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_grad</span></code></a>([free_params])</p></td>
 <td><p>Compute the Jacobian of <a class="reference internal" href="#torch_openreml.covariance.Transpose.__call__" title="torch_openreml.covariance.Transpose.__call__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__call__()</span></code></a> with respect to trainable parameters using a closed-form analytic expression.</p></td>
@@ -434,28 +434,31 @@ dict. The operand is <span class="math notranslate nohighlight">\(\symbf{A}\)</s
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">operands_grad</span></code>([free_params])</p></td>
 <td><p>Compute the Jacobian of each operand with respect to its parameters.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">operands_manual_inverse</span></code>([free_params])</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">operands_manual_cholesky</span></code>([free_params])</p></td>
+<td><p>Compute each operand's closed-form Cholesky factor at the current free parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">operands_manual_inverse</span></code>([free_params])</p></td>
 <td><p>Compute each operand's closed-form inverse at the current free parameters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset_intermediates</span></code>()</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset_intermediates</span></code>()</p></td>
 <td><p>Clear the intermediate caches of this operator and its operands.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_dim</span></code>(n)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_dim</span></code>(n)</p></td>
 <td><p>Resolve a matrix dimension from an integer or a vector of levels.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_intermediates</span></code>(params, intermediates)</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_intermediates</span></code>(params, intermediates)</p></td>
 <td><p>Cache intermediate computation results keyed by the parameter values.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_param_specs</span></code>(key, *[, fixed, default, trans])</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_param_specs</span></code>(key, *[, fixed, default, trans])</p></td>
 <td><p>Update the fields of one or more parameter specifications in place.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">trans_grad</span></code>([free_params])</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">trans_grad</span></code>([free_params])</p></td>
 <td><p>Compute the element-wise derivative of the free parameter transforms.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">tree</span></code>([free_params])</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">tree</span></code>([free_params])</p></td>
 <td><p>Evaluate this operator and every nested operand, returning each result keyed by its path.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">walk</span></code>([free_params])</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">walk</span></code>([free_params])</p></td>
 <td><p>Validate <code class="docutils literal notranslate"><span class="pre">free_params</span></code> and list every node of the operand tree.</p></td>
 </tr>
 </tbody>
@@ -600,6 +603,70 @@ Default: <code class="docutils literal notranslate"><span class="pre">None</span
 <div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[ 1.0638, -0.2605,  0.0000],
         [-0.2605,  1.1276, -0.2605],
         [ 0.0000, -0.2605,  1.0638]])
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.covariance.Transpose.manual_cholesky">
+<span class="sig-name descname"><span class="pre">manual_cholesky</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/operator_transpose.html#Transpose.manual_cholesky"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.Transpose.manual_cholesky" title="Link to this definition">¶</a></dt>
+<dd><p>Return the lower-triangular Cholesky factor of the composite matrix
+from the operand’s closed form.</p>
+<p>The composite is <span class="math notranslate nohighlight">\(\symbf{V} = \symbf{A}^\top\)</span>. A Cholesky
+factor requires the composite to be square and symmetric, so the
+operand’s own closed-form factor must exist: the factor
+<span class="math notranslate nohighlight">\(\symbf{L}\)</span> of the operand satisfies
+<span class="math notranslate nohighlight">\(\symbf{L}\symbf{L}^\top = \symbf{A}\)</span>, which makes
+<span class="math notranslate nohighlight">\(\symbf{A}\)</span> square, symmetric and positive definite, so
+<span class="math notranslate nohighlight">\(\symbf{V} = \symbf{A}^\top = \symbf{A}\)</span> and
+<span class="math notranslate nohighlight">\(\symbf{L}\)</span> is the composite’s factor. The factor is the
+operand’s own
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">manual_cholesky()</span></code>,
+forwarded through
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">operands_manual_cholesky()</span></code>,
+and is never factorised densely.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The operand must have a closed-form Cholesky factor (so its matrix
+is square, symmetric and positive definite), otherwise the
+composite has no Cholesky factor and raises.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>dict</em>) – Flat 1D parameter tensor or
+parameter dictionary. If omitted, default values are used.
+Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – If the operand has no closed-form Cholesky
+    factor.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">x</span> <span class="pre">n</span></code> lower-triangular factor of the
+composite matrix.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>torch.Tensor</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">AR1Matrix</span><span class="p">,</span> <span class="n">Transpose</span>
+
+<span class="n">op</span> <span class="o">=</span> <span class="n">Transpose</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="n">AR1Matrix</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">free_params</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
+<span class="n">op</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[1.0000, 0.0000, 0.0000],
+        [0.2449, 0.9695, 0.0000],
+        [0.0600, 0.2375, 0.9695]])
 </pre></div>
 </div>
 </div>
@@ -762,6 +829,7 @@ the operand has no free parameters.</p>
 <li><a class="reference internal" href="#torch_openreml.covariance.Transpose"><code class="docutils literal notranslate"><span class="pre">Transpose</span></code></a><ul>
 <li><a class="reference internal" href="#torch_openreml.covariance.Transpose.__call__"><code class="docutils literal notranslate"><span class="pre">Transpose.__call__()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Transpose.manual_inverse"><code class="docutils literal notranslate"><span class="pre">Transpose.manual_inverse()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.covariance.Transpose.manual_cholesky"><code class="docutils literal notranslate"><span class="pre">Transpose.manual_cholesky()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Transpose.manual_grad"><code class="docutils literal notranslate"><span class="pre">Transpose.manual_grad()</span></code></a></li>
 </ul>
 </li>

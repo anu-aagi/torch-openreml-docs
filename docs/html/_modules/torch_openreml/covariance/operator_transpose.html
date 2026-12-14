@@ -8,7 +8,7 @@
         <title>torch_openreml.covariance.operator_transpose - torch-openreml 1.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=56b1aa1a" />
@@ -452,6 +452,62 @@
         <span class="n">inverses</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">operands_manual_inverse</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">inverses</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">T</span></div>
+
+
+<div class="viewcode-block" id="Transpose.manual_cholesky">
+<a class="viewcode-back" href="../../../generated/torch_openreml.covariance.Transpose.html#torch_openreml.covariance.Transpose.manual_cholesky">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">manual_cholesky</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the lower-triangular Cholesky factor of the composite matrix</span>
+<span class="sd">        from the operand&#39;s closed form.</span>
+
+<span class="sd">        The composite is :math:`\\symbf{V} = \\symbf{A}^\\top`. A Cholesky</span>
+<span class="sd">        factor requires the composite to be square and symmetric, so the</span>
+<span class="sd">        operand&#39;s own closed-form factor must exist: the factor</span>
+<span class="sd">        :math:`\\symbf{L}` of the operand satisfies</span>
+<span class="sd">        :math:`\\symbf{L}\\symbf{L}^\\top = \\symbf{A}`, which makes</span>
+<span class="sd">        :math:`\\symbf{A}` square, symmetric and positive definite, so</span>
+<span class="sd">        :math:`\\symbf{V} = \\symbf{A}^\\top = \\symbf{A}` and</span>
+<span class="sd">        :math:`\\symbf{L}` is the composite&#39;s factor. The factor is the</span>
+<span class="sd">        operand&#39;s own</span>
+<span class="sd">        :meth:`~torch_openreml.covariance.matrix.Matrix.manual_cholesky`,</span>
+<span class="sd">        forwarded through</span>
+<span class="sd">        :meth:`~torch_openreml.covariance.operator.Operator.operands_manual_cholesky`,</span>
+<span class="sd">        and is never factorised densely.</span>
+
+<span class="sd">        .. warning::</span>
+
+<span class="sd">            The operand must have a closed-form Cholesky factor (so its matrix</span>
+<span class="sd">            is square, symmetric and positive definite), otherwise the</span>
+<span class="sd">            composite has no Cholesky factor and raises.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            free_params (torch.Tensor or dict): Flat 1D parameter tensor or</span>
+<span class="sd">                parameter dictionary. If omitted, default values are used.</span>
+<span class="sd">                Default: ``None``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            NotImplementedError: If the operand has no closed-form Cholesky</span>
+<span class="sd">                factor.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            torch.Tensor: The ``n x n`` lower-triangular factor of the</span>
+<span class="sd">            composite matrix.</span>
+
+<span class="sd">        Example:</span>
+
+<span class="sd">        .. jupyter-execute::</span>
+
+<span class="sd">            import torch</span>
+<span class="sd">            from torch_openreml.covariance import AR1Matrix, Transpose</span>
+
+<span class="sd">            op = Transpose(a=AR1Matrix(3))</span>
+<span class="sd">            free_params = torch.tensor([0.0, 0.5])</span>
+<span class="sd">            op.manual_cholesky(free_params)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">factors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">operands_manual_cholesky</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">factors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="Transpose.manual_grad">

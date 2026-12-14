@@ -8,7 +8,7 @@
         <title>torch_openreml.covariance.adapter - torch-openreml 1.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=56b1aa1a" />
@@ -522,6 +522,70 @@
         <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">build_params</span><span class="p">(</span><span class="n">free_params</span><span class="p">,</span> <span class="n">include_fixed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">trans</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">adaptee_free_params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">param_map</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">adaptee</span><span class="o">.</span><span class="n">manual_inverse</span><span class="p">(</span><span class="n">adaptee_free_params</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Adapter.manual_cholesky">
+<a class="viewcode-back" href="../../../generated/torch_openreml.covariance.Adapter.html#torch_openreml.covariance.Adapter.manual_cholesky">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">manual_cholesky</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the lower-triangular Cholesky factor of the reparameterised</span>
+<span class="sd">        matrix from the adaptee&#39;s closed form.</span>
+
+<span class="sd">        The adapter is</span>
+<span class="sd">        :math:`\\symbf{V}(\\boldsymbol{\\theta}) = \\symbf{V}_{\\text{adaptee}}\\!\\big(f(\\boldsymbol{\\theta})\\big)`,</span>
+<span class="sd">        so its Cholesky factor is</span>
+
+<span class="sd">        .. math::</span>
+
+<span class="sd">            \\symbf{L}(\\boldsymbol{\\theta}) =</span>
+<span class="sd">            \\symbf{L}_{\\text{adaptee}}\\!\\big(f(\\boldsymbol{\\theta})\\big),</span>
+
+<span class="sd">        obtained by forwarding the mapped parameters to the adaptee&#39;s</span>
+<span class="sd">        :meth:`~torch_openreml.covariance.matrix.Matrix.manual_cholesky`. The</span>
+<span class="sd">        adapter&#39;s parameters reach ``param_map`` untransformed, exactly as in</span>
+<span class="sd">        :meth:`__call__`, and the matrix is never factorised densely.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            free_params (torch.Tensor or dict): Flat 1D parameter tensor or</span>
+<span class="sd">                parameter dictionary. If omitted, default values are used.</span>
+<span class="sd">                Default: ``None``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            NotImplementedError: If the adaptee has no closed-form Cholesky</span>
+<span class="sd">                factor; the error is propagated from its ``manual_cholesky``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            torch.Tensor: The ``n x n`` lower-triangular Cholesky factor of</span>
+<span class="sd">            the constructed matrix.</span>
+
+<span class="sd">        Example:</span>
+
+<span class="sd">        .. jupyter-execute::</span>
+
+<span class="sd">            import torch</span>
+<span class="sd">            from torch_openreml.covariance import DiagonalMatrix, Adapter</span>
+<span class="sd">            from torch_openreml.covariance.transform import TransformIdentity</span>
+
+<span class="sd">            adaptee = DiagonalMatrix(2)</span>
+
+<span class="sd">            def param_map(params):</span>
+<span class="sd">                p = torch.sigmoid(params[0])</span>
+<span class="sd">                return torch.stack([p, 1 - p])</span>
+
+<span class="sd">            param_specs = {</span>
+<span class="sd">                &quot;logit&quot;: {</span>
+<span class="sd">                    &quot;fixed&quot;: False,</span>
+<span class="sd">                    &quot;default&quot;: torch.tensor([0.0]),</span>
+<span class="sd">                    &quot;trans&quot;: TransformIdentity(),</span>
+<span class="sd">                }</span>
+<span class="sd">            }</span>
+
+<span class="sd">            adapter = Adapter(adaptee, param_specs, param_map)</span>
+<span class="sd">            adapter.manual_cholesky(torch.tensor([0.0]))</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">build_params</span><span class="p">(</span><span class="n">free_params</span><span class="p">,</span> <span class="n">include_fixed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">trans</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">adaptee_free_params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">param_map</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">adaptee</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">adaptee_free_params</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Adapter.reset_intermediates">

@@ -459,6 +459,53 @@
         <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">inverses</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">inverses</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span></div>
 
 
+<div class="viewcode-block" id="KroneckerProduct.manual_cholesky">
+<a class="viewcode-back" href="../../../generated/torch_openreml.covariance.KroneckerProduct.html#torch_openreml.covariance.KroneckerProduct.manual_cholesky">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">manual_cholesky</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the lower-triangular Cholesky factor of the composite matrix.</span>
+
+<span class="sd">        The composite is :math:`\\symbf{V} = \\symbf{A} \\otimes \\symbf{B}`,</span>
+<span class="sd">        so its factor is</span>
+<span class="sd">        :math:`\\symbf{L} = \\symbf{L}_{\\symbf{A}} \\otimes \\symbf{L}_{\\symbf{B}}`:</span>
+<span class="sd">        each operand is factored through its own</span>
+<span class="sd">        :meth:`~torch_openreml.covariance.matrix.Matrix.manual_cholesky`, and</span>
+<span class="sd">        the Kronecker product of two lower-triangular factors is itself lower</span>
+<span class="sd">        triangular, so the composite is never factorised densely and its</span>
+<span class="sd">        :math:`(mp) \\times (mp)` factor is never formed in full.</span>
+
+<span class="sd">        .. warning::</span>
+
+<span class="sd">            Both operands must be square and positive definite, otherwise the</span>
+<span class="sd">            composite has no Cholesky factor and raises.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            free_params (torch.Tensor or dict): Flat 1D parameter tensor or</span>
+<span class="sd">                parameter dictionary. If omitted, default values are used.</span>
+<span class="sd">                Default: ``None``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            torch.Tensor: The ``n x n`` lower-triangular factor of the</span>
+<span class="sd">            composite matrix.</span>
+
+<span class="sd">        Example:</span>
+
+<span class="sd">        .. jupyter-execute::</span>
+
+<span class="sd">            import torch</span>
+<span class="sd">            from torch_openreml.covariance import AR1Matrix, KroneckerProduct, ScalarMatrix</span>
+
+<span class="sd">            op = KroneckerProduct(time=AR1Matrix(2), subject=ScalarMatrix(2))</span>
+<span class="sd">            free_params = torch.tensor([1.0, 1.0, 1.0])</span>
+<span class="sd">            op.manual_cholesky(free_params)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">factors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">operands_manual_cholesky</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
+
+        <span class="c1"># torch.kron views its inputs and rejects a transposed layout, which</span>
+        <span class="c1"># torch.linalg.cholesky can return (a transposed upper factor).</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">factors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">contiguous</span><span class="p">(),</span> <span class="n">factors</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">contiguous</span><span class="p">())</span></div>
+
+
 <div class="viewcode-block" id="KroneckerProduct.manual_grad">
 <a class="viewcode-back" href="../../../generated/torch_openreml.covariance.KroneckerProduct.html#torch_openreml.covariance.KroneckerProduct.manual_grad">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">manual_grad</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>

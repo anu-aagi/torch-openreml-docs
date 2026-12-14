@@ -9,7 +9,7 @@
         <title>torch_openreml.covariance.Adapter - torch-openreml 1.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
@@ -443,8 +443,8 @@ tensor expected by <code class="docutils literal notranslate"><span class="pre">
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad</span></code>([free_params])</p></td>
 <td><p>Compute the Jacobian of <a class="reference internal" href="#torch_openreml.covariance.Adapter.__call__" title="torch_openreml.covariance.Adapter.__call__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__call__()</span></code></a> with respect to trainable parameters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_cholesky</span></code>([free_params])</p></td>
-<td><p>Return the lower-triangular Cholesky factor from a closed form.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.Adapter.manual_cholesky" title="torch_openreml.covariance.Adapter.manual_cholesky"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_cholesky</span></code></a>([free_params])</p></td>
+<td><p>Return the lower-triangular Cholesky factor of the reparameterised matrix from the adaptee's closed form.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.covariance.Adapter.manual_grad" title="torch_openreml.covariance.Adapter.manual_grad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_grad</span></code></a>([free_params])</p></td>
 <td><p>Compute the Jacobian of <a class="reference internal" href="#torch_openreml.covariance.Adapter.__call__" title="torch_openreml.covariance.Adapter.__call__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__call__()</span></code></a> via the chain rule.</p></td>
@@ -648,6 +648,76 @@ Default: <code class="docutils literal notranslate"><span class="pre">None</span
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.covariance.Adapter.manual_cholesky">
+<span class="sig-name descname"><span class="pre">manual_cholesky</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/adapter.html#Adapter.manual_cholesky"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.Adapter.manual_cholesky" title="Link to this definition">¶</a></dt>
+<dd><p>Return the lower-triangular Cholesky factor of the reparameterised
+matrix from the adaptee’s closed form.</p>
+<p>The adapter is
+<span class="math notranslate nohighlight">\(\symbf{V}(\boldsymbol{\theta}) = \symbf{V}_{\text{adaptee}}\!\big(f(\boldsymbol{\theta})\big)\)</span>,
+so its Cholesky factor is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\symbf{L}(\boldsymbol{\theta}) =
+\symbf{L}_{\text{adaptee}}\!\big(f(\boldsymbol{\theta})\big),\]</div>
+</div>
+<p>obtained by forwarding the mapped parameters to the adaptee’s
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">manual_cholesky()</span></code>. The
+adapter’s parameters reach <code class="docutils literal notranslate"><span class="pre">param_map</span></code> untransformed, exactly as in
+<a class="reference internal" href="#torch_openreml.covariance.Adapter.__call__" title="torch_openreml.covariance.Adapter.__call__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__call__()</span></code></a>, and the matrix is never factorised densely.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>dict</em>) – Flat 1D parameter tensor or
+parameter dictionary. If omitted, default values are used.
+Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – If the adaptee has no closed-form Cholesky
+    factor; the error is propagated from its <code class="docutils literal notranslate"><span class="pre">manual_cholesky</span></code>.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">x</span> <span class="pre">n</span></code> lower-triangular Cholesky factor of
+the constructed matrix.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>torch.Tensor</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">DiagonalMatrix</span><span class="p">,</span> <span class="n">Adapter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformIdentity</span>
+
+<span class="n">adaptee</span> <span class="o">=</span> <span class="n">DiagonalMatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">param_map</span><span class="p">(</span><span class="n">params</span><span class="p">):</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">p</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">])</span>
+
+<span class="n">param_specs</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;logit&quot;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">&quot;fixed&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">&quot;default&quot;</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.0</span><span class="p">]),</span>
+        <span class="s2">&quot;trans&quot;</span><span class="p">:</span> <span class="n">TransformIdentity</span><span class="p">(),</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">adapter</span> <span class="o">=</span> <span class="n">Adapter</span><span class="p">(</span><span class="n">adaptee</span><span class="p">,</span> <span class="n">param_specs</span><span class="p">,</span> <span class="n">param_map</span><span class="p">)</span>
+<span class="n">adapter</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.0</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[1.6487, 0.0000],
+        [0.0000, 1.6487]])
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.covariance.Adapter.reset_intermediates">
 <span class="sig-name descname"><span class="pre">reset_intermediates</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/adapter.html#Adapter.reset_intermediates"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.Adapter.reset_intermediates" title="Link to this definition">¶</a></dt>
 <dd><p>Clear the intermediate caches of this adapter and its adaptee.</p>
@@ -823,6 +893,7 @@ that this adapter reparameterises.</p>
 <li><a class="reference internal" href="#torch_openreml.covariance.Adapter"><code class="docutils literal notranslate"><span class="pre">Adapter</span></code></a><ul>
 <li><a class="reference internal" href="#torch_openreml.covariance.Adapter.__call__"><code class="docutils literal notranslate"><span class="pre">Adapter.__call__()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Adapter.manual_inverse"><code class="docutils literal notranslate"><span class="pre">Adapter.manual_inverse()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.covariance.Adapter.manual_cholesky"><code class="docutils literal notranslate"><span class="pre">Adapter.manual_cholesky()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Adapter.reset_intermediates"><code class="docutils literal notranslate"><span class="pre">Adapter.reset_intermediates()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Adapter.enable_cache"><code class="docutils literal notranslate"><span class="pre">Adapter.enable_cache()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Adapter.disable_cache"><code class="docutils literal notranslate"><span class="pre">Adapter.disable_cache()</span></code></a></li>

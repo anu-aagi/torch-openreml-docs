@@ -26,6 +26,17 @@ op.manual_inverse(free_params)
 
 
 import torch
+from torch_openreml.covariance import AR1Matrix, Transpose
+
+op = Transpose(a=AR1Matrix(3))
+free_params = torch.tensor([0.0, 0.5])
+op.manual_cholesky(free_params)
+
+
+# In[4]:
+
+
+import torch
 from torch_openreml.covariance import LowerTriangularMatrix, Transpose
 
 op = Transpose(a=LowerTriangularMatrix(3, 2))
@@ -34,7 +45,7 @@ grad, grad_names = op.manual_grad(free_params)
 grad
 
 
-# In[4]:
+# In[5]:
 
 
 grad_names
