@@ -34,3 +34,14 @@ mat = DiagonalMatrix(3)
 free_params = torch.tensor([0.0, 0.5, 1.0])
 mat.manual_inverse(free_params)
 
+
+# In[5]:
+
+
+import torch
+from torch_openreml.covariance import DiagonalMatrix
+
+mat = DiagonalMatrix(3)
+free_params = torch.tensor([0.0, 0.5, 1.0])
+mat.manual_cholesky(free_params)
+

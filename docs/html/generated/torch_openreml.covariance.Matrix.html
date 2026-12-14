@@ -9,7 +9,7 @@
         <title>torch_openreml.covariance.Matrix - torch-openreml 1.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
@@ -408,25 +408,28 @@ respectively.</p></li>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.grad" title="torch_openreml.covariance.Matrix.grad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad</span></code></a>([free_params])</p></td>
 <td><p>Compute the Jacobian of <a class="reference internal" href="#torch_openreml.covariance.Matrix.__call__" title="torch_openreml.covariance.Matrix.__call__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__call__()</span></code></a> with respect to trainable parameters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.manual_grad" title="torch_openreml.covariance.Matrix.manual_grad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_grad</span></code></a>([free_params])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.manual_cholesky" title="torch_openreml.covariance.Matrix.manual_cholesky"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_cholesky</span></code></a>([free_params])</p></td>
+<td><p>Return the lower-triangular Cholesky factor from a closed form.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.manual_grad" title="torch_openreml.covariance.Matrix.manual_grad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_grad</span></code></a>([free_params])</p></td>
 <td><p>Compute the Jacobian of <a class="reference internal" href="#torch_openreml.covariance.Matrix.__call__" title="torch_openreml.covariance.Matrix.__call__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__call__()</span></code></a> with respect to free parameters using a closed-form analytic expression.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.manual_inverse" title="torch_openreml.covariance.Matrix.manual_inverse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_inverse</span></code></a>([free_params])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.manual_inverse" title="torch_openreml.covariance.Matrix.manual_inverse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_inverse</span></code></a>([free_params])</p></td>
 <td><p>Return the inverse of the matrix from a closed-form expression.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.reset_intermediates" title="torch_openreml.covariance.Matrix.reset_intermediates"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset_intermediates</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.reset_intermediates" title="torch_openreml.covariance.Matrix.reset_intermediates"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset_intermediates</span></code></a>()</p></td>
 <td><p>Clear the intermediate computation cache.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.resolve_dim" title="torch_openreml.covariance.Matrix.resolve_dim"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_dim</span></code></a>(n)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.resolve_dim" title="torch_openreml.covariance.Matrix.resolve_dim"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_dim</span></code></a>(n)</p></td>
 <td><p>Resolve a matrix dimension from an integer or a vector of levels.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.set_intermediates" title="torch_openreml.covariance.Matrix.set_intermediates"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_intermediates</span></code></a>(params, intermediates)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.set_intermediates" title="torch_openreml.covariance.Matrix.set_intermediates"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_intermediates</span></code></a>(params, intermediates)</p></td>
 <td><p>Cache intermediate computation results keyed by the parameter values.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.set_param_specs" title="torch_openreml.covariance.Matrix.set_param_specs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_param_specs</span></code></a>(key, *[, fixed, default, trans])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.set_param_specs" title="torch_openreml.covariance.Matrix.set_param_specs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_param_specs</span></code></a>(key, *[, fixed, default, trans])</p></td>
 <td><p>Update the fields of one or more parameter specifications in place.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.trans_grad" title="torch_openreml.covariance.Matrix.trans_grad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trans_grad</span></code></a>([free_params])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.covariance.Matrix.trans_grad" title="torch_openreml.covariance.Matrix.trans_grad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trans_grad</span></code></a>([free_params])</p></td>
 <td><p>Compute the element-wise derivative of the free parameter transforms.</p></td>
 </tr>
 </tbody>
@@ -1347,6 +1350,45 @@ Default: <code class="docutils literal notranslate"><span class="pre">None</span
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.covariance.Matrix.manual_cholesky">
+<span class="sig-name descname"><span class="pre">manual_cholesky</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/matrix.html#Matrix.manual_cholesky"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.Matrix.manual_cholesky" title="Link to this definition">¶</a></dt>
+<dd><p>Return the lower-triangular Cholesky factor from a closed form.</p>
+<p>This is an opt-in extension point, like <a class="reference internal" href="#torch_openreml.covariance.Matrix.manual_inverse" title="torch_openreml.covariance.Matrix.manual_inverse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">manual_inverse()</span></code></a>: the
+base class has no closed form to fall back on, so it raises
+<code class="xref py py-exc docutils literal notranslate"><span class="pre">NotImplementedError</span></code> rather than factorising <a class="reference internal" href="#torch_openreml.covariance.Matrix.__call__" title="torch_openreml.covariance.Matrix.__call__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__call__()</span></code></a>
+numerically. Subclasses whose structure admits an analytic factor
+override this method. For a generic numerical factor, build the
+matrix and factorise it directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">mat</span><span class="p">(</span><span class="n">free_params</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The factor is the lower-triangular <span class="math notranslate nohighlight">\(\symbf{L}\)</span> with a positive
+diagonal satisfying <span class="math notranslate nohighlight">\(\symbf{L}\symbf{L}^\top =
+\symbf{V}\)</span>, matching the convention of
+<code class="xref py py-func docutils literal notranslate"><span class="pre">torch.linalg.cholesky()</span></code>. Unlike <a class="reference internal" href="#torch_openreml.covariance.Matrix.manual_inverse" title="torch_openreml.covariance.Matrix.manual_inverse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">manual_inverse()</span></code></a>, a factor
+requires <span class="math notranslate nohighlight">\(\symbf{V}\)</span> to be positive definite, which the
+subclasses that override this method guarantee through their
+parameter transforms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>dict</em>) – Flat 1D parameter tensor or
+parameter dictionary. If omitted, default values are used.
+Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – Always, in the base class.</p>
+</dd>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Lower-triangular Cholesky factor of the constructed
+matrix, of shape <a class="reference internal" href="#torch_openreml.covariance.Matrix.shape" title="torch_openreml.covariance.Matrix.shape"><code class="xref py py-attr docutils literal notranslate"><span class="pre">shape</span></code></a>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>torch.Tensor</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.covariance.Matrix.resolve_dim">
 <span class="sig-name descname"><span class="pre">resolve_dim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/matrix.html#Matrix.resolve_dim"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.Matrix.resolve_dim" title="Link to this definition">¶</a></dt>
 <dd><p>Resolve a matrix dimension from an integer or a vector of levels.</p>
@@ -1659,6 +1701,7 @@ vector of levels whose distinct elements define it.</p>
 <li><a class="reference internal" href="#torch_openreml.covariance.Matrix.__call__"><code class="docutils literal notranslate"><span class="pre">Matrix.__call__()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Matrix.grad"><code class="docutils literal notranslate"><span class="pre">Matrix.grad()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Matrix.manual_inverse"><code class="docutils literal notranslate"><span class="pre">Matrix.manual_inverse()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.covariance.Matrix.manual_cholesky"><code class="docutils literal notranslate"><span class="pre">Matrix.manual_cholesky()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Matrix.resolve_dim"><code class="docutils literal notranslate"><span class="pre">Matrix.resolve_dim()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Matrix.shape"><code class="docutils literal notranslate"><span class="pre">Matrix.shape</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Matrix.param_specs"><code class="docutils literal notranslate"><span class="pre">Matrix.param_specs</span></code></a></li>

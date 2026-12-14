@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>torch_openreml.covariance.identity_matrix - torch-openreml 1.0.0 documentation</title>
+        <title>torch_openreml.covariance.identity_matrix - torch-openreml 1.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
@@ -163,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">torch-openreml 1.0.0 documentation</div></a>
+      <a href="../../../index.html"><div class="brand">torch-openreml 1.0.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -184,7 +184,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
   
-  <span class="sidebar-brand-text">torch-openreml 1.0.0 documentation</span>
+  <span class="sidebar-brand-text">torch-openreml 1.0.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -465,6 +465,49 @@
 <span class="sd">            mat.manual_inverse(torch.tensor([], dtype=torch.float64))</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="IdentityMatrix.manual_cholesky">
+<a class="viewcode-back" href="../../../generated/torch_openreml.covariance.IdentityMatrix.html#torch_openreml.covariance.IdentityMatrix.manual_cholesky">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">manual_cholesky</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the Cholesky factor of the identity matrix, which is the identity.</span>
+
+<span class="sd">        The identity is its own lower-triangular factor with a positive</span>
+<span class="sd">        diagonal, :math:`\\symbf{I}_n = \\symbf{I}_n\\symbf{I}_n^\\top`, so the</span>
+<span class="sd">        matrix is returned unchanged and no factorisation is required. The</span>
+<span class="sd">        override delegates to :meth:`__call__`, and inherits its whole</span>
+<span class="sd">        contract rather than restating it.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            free_params (torch.Tensor or dict, optional): Empty 1D parameter</span>
+<span class="sd">                tensor whose dtype and device are followed, or an empty</span>
+<span class="sd">                parameter dict. If omitted, the PyTorch default dtype and</span>
+<span class="sd">                device are used. Default: ``None``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            torch.Tensor: The ``n x n`` identity matrix.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            TypeError: If ``free_params`` is not a Torch tensor or a dict.</span>
+<span class="sd">            ValueError: If ``free_params`` is not empty, since the matrix has</span>
+<span class="sd">                no parameters to receive.</span>
+
+<span class="sd">        Example:</span>
+
+<span class="sd">        .. jupyter-execute::</span>
+
+<span class="sd">            import torch</span>
+<span class="sd">            from torch_openreml.covariance import IdentityMatrix</span>
+
+<span class="sd">            mat = IdentityMatrix(3)</span>
+<span class="sd">            mat.manual_cholesky()</span>
+
+<span class="sd">        .. jupyter-execute::</span>
+
+<span class="sd">            mat.manual_cholesky(torch.tensor([], dtype=torch.float64))</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
@@ -506,7 +549,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=8d563738"></script>
+</div><script src="../../../_static/documentation_options.js?v=292eb321"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

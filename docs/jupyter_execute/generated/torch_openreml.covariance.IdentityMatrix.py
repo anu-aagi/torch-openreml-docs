@@ -42,3 +42,19 @@ mat.manual_inverse()
 
 mat.manual_inverse(torch.tensor([], dtype=torch.float64))
 
+
+# In[6]:
+
+
+import torch
+from torch_openreml.covariance import IdentityMatrix
+
+mat = IdentityMatrix(3)
+mat.manual_cholesky()
+
+
+# In[7]:
+
+
+mat.manual_cholesky(torch.tensor([], dtype=torch.float64))
+

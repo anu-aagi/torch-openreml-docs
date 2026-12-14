@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>torch_openreml.covariance.matrix - torch-openreml 1.0.0 documentation</title>
+        <title>torch_openreml.covariance.matrix - torch-openreml 1.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
@@ -163,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">torch-openreml 1.0.0 documentation</div></a>
+      <a href="../../../index.html"><div class="brand">torch-openreml 1.0.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -184,7 +184,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
   
-  <span class="sidebar-brand-text">torch-openreml 1.0.0 documentation</span>
+  <span class="sidebar-brand-text">torch-openreml 1.0.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -1253,6 +1253,49 @@
         <span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="Matrix.manual_cholesky">
+<a class="viewcode-back" href="../../../generated/torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix.manual_cholesky">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">manual_cholesky</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Return the lower-triangular Cholesky factor from a closed form.</span>
+
+<span class="sd">        This is an opt-in extension point, like :meth:`manual_inverse`: the</span>
+<span class="sd">        base class has no closed form to fall back on, so it raises</span>
+<span class="sd">        :exc:`NotImplementedError` rather than factorising :meth:`__call__`</span>
+<span class="sd">        numerically. Subclasses whose structure admits an analytic factor</span>
+<span class="sd">        override this method. For a generic numerical factor, build the</span>
+<span class="sd">        matrix and factorise it directly:</span>
+
+<span class="sd">        .. code-block:: python</span>
+
+<span class="sd">            torch.linalg.cholesky(mat(free_params))</span>
+
+<span class="sd">        The factor is the lower-triangular :math:`\symbf{L}` with a positive</span>
+<span class="sd">        diagonal satisfying :math:`\symbf{L}\symbf{L}^\top =</span>
+<span class="sd">        \symbf{V}`, matching the convention of</span>
+<span class="sd">        :func:`torch.linalg.cholesky`. Unlike :meth:`manual_inverse`, a factor</span>
+<span class="sd">        requires :math:`\symbf{V}` to be positive definite, which the</span>
+<span class="sd">        subclasses that override this method guarantee through their</span>
+<span class="sd">        parameter transforms.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            free_params (torch.Tensor or dict): Flat 1D parameter tensor or</span>
+<span class="sd">                parameter dictionary. If omitted, default values are used.</span>
+<span class="sd">                Default: ``None``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            NotImplementedError: Always, in the base class.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            torch.Tensor: Lower-triangular Cholesky factor of the constructed</span>
+<span class="sd">            matrix, of shape :attr:`shape`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does not provide a closed-form Cholesky &quot;</span>
+            <span class="s2">&quot;factor; use torch.linalg.cholesky(self(free_params)) instead.&quot;</span>
+        <span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="Matrix.resolve_dim">
 <a class="viewcode-back" href="../../../generated/torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix.resolve_dim">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">resolve_dim</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
@@ -1536,7 +1579,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=8d563738"></script>
+</div><script src="../../../_static/documentation_options.js?v=292eb321"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
