@@ -9,7 +9,7 @@
         <title>Neural-Network Variance Functions - torch-openreml 1.0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
@@ -233,6 +233,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.ScalarMatrix.html">torch_openreml.covariance.ScalarMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.UnconstrainedMatrix.html">torch_openreml.covariance.UnconstrainedMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.SimpleMatrix.html">torch_openreml.covariance.SimpleMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.ModuleMatrix.html">torch_openreml.covariance.ModuleMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.simple_param_specs.html">torch_openreml.covariance.simple_param_specs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
@@ -341,7 +342,7 @@
           <section id="neural-network-variance-functions">
 <span id="vig-neural-network-covariance"></span><h1>Neural-Network Variance Functions<a class="headerlink" href="#neural-network-variance-functions" title="Link to this heading">¶</a></h1>
 <p>In clustered data, the between-cluster variance may vary systematically with cluster-level covariates. For example, clusters with different covariate profiles may exhibit different levels of variability. The standard random-intercept model assumes a common variance <span class="math notranslate nohighlight">\(\sigma_G^2\)</span> across all clusters, which cannot capture this heterogeneity. This vignette shows how to model cluster-specific variances using a small neural network within the covariance system of <code class="docutils literal notranslate"><span class="pre">torch_openreml</span></code>.</p>
-<p>The construction follows the DeepMEGA design (Prevett, 2026), with variance updates based on the GBMixed score functions (Prevett et al., 2026); see <a class="reference internal" href="#vig-neural-network-covariance-references"><span class="std std-ref">references</span></a>.</p>
+<p>The construction follows the DeepMEGA design (Prevett, 2026); see <a class="reference internal" href="#vig-neural-network-covariance-references"><span class="std std-ref">references</span></a>.</p>
 <p>The model is a linear mixed model with a random-effect covariance matrix</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
@@ -402,7 +403,7 @@ Gtrue range: [1.0109, 4.4388]  mean 2.3110  sd 0.7207
 <span class="n">torch</span><span class="o">.</span><span class="n">set_default_dtype</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixedModelREML</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScalarMatrix</span><span class="p">,</span> <span class="n">SimpleMatrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScalarMatrix</span><span class="p">,</span> <span class="n">ModuleMatrix</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="n">K</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">):</span>
     <span class="n">gen</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
@@ -430,92 +431,55 @@ Gtrue range: [1.0109, 4.4388]  mean 2.3110  sd 0.7207
 </pre></div>
 </div>
 </details></section>
-<section id="the-covariance-as-a-matrix">
-<h2>The covariance as a <code class="docutils literal notranslate"><span class="pre">Matrix</span></code><a class="headerlink" href="#the-covariance-as-a-matrix" title="Link to this heading">¶</a></h2>
-<p>The covariance system represents a covariance structure as an object that maps free parameters to a covariance matrix. <code class="docutils literal notranslate"><span class="pre">SimpleMatrix</span></code> provides a straightforward way to incorporate a neural network: it passes a flat parameter vector to a callable, which constructs the covariance matrix.</p>
+<section id="the-covariance-as-a-modulematrix">
+<h2>The covariance as a <code class="docutils literal notranslate"><span class="pre">ModuleMatrix</span></code><a class="headerlink" href="#the-covariance-as-a-modulematrix" title="Link to this heading">¶</a></h2>
+<p>The covariance system represents a covariance structure as an object that maps free parameters to a covariance matrix. <code class="docutils literal notranslate"><span class="pre">ModuleMatrix</span></code> wraps a PyTorch <code class="docutils literal notranslate"><span class="pre">torch.nn.Module</span></code>: the module’s parameters become the covariance free parameters, flattened in <code class="docutils literal notranslate"><span class="pre">named_parameters</span></code> order, and its <code class="docutils literal notranslate"><span class="pre">forward</span></code> method returns the covariance matrix.</p>
 <p>We use a one-hidden-layer network to predict each cluster’s variance:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\hat{G}_i = \exp\!\left( w_2^\top \operatorname{relu}(W_1 c_i + b_1) + b_2 \right),\]</div>
 </div>
 <p>where <span class="math notranslate nohighlight">\(W_1 \in \mathbb{R}^{3 \times 2}\)</span>, <span class="math notranslate nohighlight">\(b_1 \in \mathbb{R}^3\)</span>,
-<span class="math notranslate nohighlight">\(w_2 \in \mathbb{R}^{1 \times 3}\)</span> and <span class="math notranslate nohighlight">\(b_2 \in \mathbb{R}\)</span>.
-The network has 13 free parameters, stored in a single vector:</p>
-<div class="table-wrapper colwidths-given docutils container">
-<table class="docutils align-default">
-<colgroup>
-<col style="width: 20.0%" />
-<col style="width: 20.0%" />
-<col style="width: 60.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Block</p></th>
-<th class="head"><p>Size</p></th>
-<th class="head"><p>Parameter indices</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(W_1\)</span></p></td>
-<td><p>6</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">theta[0:6]</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(b_1\)</span></p></td>
-<td><p>3</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">theta[6:9]</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(w_2\)</span></p></td>
-<td><p>3</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">theta[9:12]</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(b_2\)</span></p></td>
-<td><p>1</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">theta[12]</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>The residual covariance is assumed to have a common variance,
-<span class="math notranslate nohighlight">\(\mathbf{R} = \sigma_R^2 \mathbf{I}_N\)</span>, and can therefore be represented by <code class="docutils literal notranslate"><span class="pre">ScalarMatrix(N)</span></code>. Its single free parameter is appended to the 13 network parameters, giving 14 variance parameters in total.</p>
+<span class="math notranslate nohighlight">\(w_2 \in \mathbb{R}^{1 \times 3}\)</span> and <span class="math notranslate nohighlight">\(b_2 \in \mathbb{R}\)</span>.</p>
+<p>We draw <span class="math notranslate nohighlight">\(W_1\)</span> and <span class="math notranslate nohighlight">\(w_2\)</span> independently from <span class="math notranslate nohighlight">\(N(0, 0.5^2)\)</span> and set both biases to zero. <code class="docutils literal notranslate"><span class="pre">ModuleMatrix</span></code> takes its defaults from the module’s current parameter values.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">linear</span><span class="p">,</span> <span class="n">relu</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">G_cov</span><span class="p">(</span><span class="n">theta</span><span class="p">):</span>
-    <span class="n">W1</span> <span class="o">=</span> <span class="n">theta</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-    <span class="n">b1</span> <span class="o">=</span> <span class="n">theta</span><span class="p">[</span><span class="mi">6</span><span class="p">:</span><span class="mi">9</span><span class="p">]</span>
-    <span class="n">w2</span> <span class="o">=</span> <span class="n">theta</span><span class="p">[</span><span class="mi">9</span><span class="p">:</span><span class="mi">12</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
-    <span class="n">b2</span> <span class="o">=</span> <span class="n">theta</span><span class="p">[</span><span class="mi">12</span><span class="p">:</span><span class="mi">13</span><span class="p">]</span>
-    <span class="n">h</span> <span class="o">=</span> <span class="n">relu</span><span class="p">(</span><span class="n">linear</span><span class="p">(</span><span class="n">Cc</span><span class="p">,</span> <span class="n">W1</span><span class="p">,</span> <span class="n">b1</span><span class="p">))</span>
-    <span class="n">v</span> <span class="o">=</span> <span class="n">linear</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">w2</span><span class="p">,</span> <span class="n">b2</span><span class="p">)[:,</span> <span class="mi">0</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">VarianceNet</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">sd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mlp</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">gen</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mlp</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">mlp</span><span class="p">[</span><span class="mi">2</span><span class="p">]):</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">normal_</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="n">sd</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">gen</span><span class="p">)</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">zeros_</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">bias</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mlp</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 </div>
 </div>
-<p>The exponential transformation ensures that all predicted variances are strictly positive, without requiring explicit constraints during optimisation. It also prevents variances from reaching zero at finite parameter values.</p>
+<p>The exponential transformation ensures that all predicted variances are strictly positive, without requiring explicit constraints during optimisation.</p>
 </section>
 <section id="fitting-the-model">
 <h2>Fitting the model<a class="headerlink" href="#fitting-the-model" title="Link to this heading">¶</a></h2>
-<p>We construct the random-effect design matrix using the Kronecker product <span class="math notranslate nohighlight">\(\mathbf{Z} = \mathbf{I}_K \otimes \mathbf{1}_n\)</span> and pass the neural network as the <code class="docutils literal notranslate"><span class="pre">G</span></code> operand. The fixed-effects component uses the five-column design matrix <code class="docutils literal notranslate"><span class="pre">X</span></code>, with its coefficients profiled by <code class="docutils literal notranslate"><span class="pre">MixedModelREML</span></code> through REML.</p>
-<p>We also need to initialise the network parameters. We draw <span class="math notranslate nohighlight">\(W_1\)</span> and <span class="math notranslate nohighlight">\(w_2\)</span> independently from <span class="math notranslate nohighlight">\(N(0, 0.5^2)\)</span>, set both biases to zero, and initialise the residual variance <span class="math notranslate nohighlight">\(\sigma_R^2\)</span> to one.</p>
+<p>We construct the random-effect design matrix using the Kronecker product <span class="math notranslate nohighlight">\(\mathbf{Z} = \mathbf{I}_K \otimes \mathbf{1}_n\)</span> and pass the neural network as the <code class="docutils literal notranslate"><span class="pre">G</span></code> operand: <code class="docutils literal notranslate"><span class="pre">ModuleMatrix(net,</span> <span class="pre">Cc)</span></code> calls the module on the cluster covariates and treats its output as the covariance matrix. The fixed-effects component uses the five-column design matrix <code class="docutils literal notranslate"><span class="pre">X</span></code>, with its coefficients profiled by <code class="docutils literal notranslate"><span class="pre">MixedModelREML</span></code> through REML.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">init_theta</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span> <span class="n">sd</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
-    <span class="n">gen</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span>
-        <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">gen</span><span class="p">)</span> <span class="o">*</span> <span class="n">sd</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span>
-        <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
-        <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">generator</span><span class="o">=</span><span class="n">gen</span><span class="p">)</span> <span class="o">*</span> <span class="n">sd</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span>
-        <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
-        <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
-    <span class="p">])</span>
-
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G</span> <span class="o">=</span> <span class="n">ModuleMatrix</span><span class="p">(</span><span class="n">VarianceNet</span><span class="p">(),</span> <span class="n">Cc</span><span class="p">)</span>
 <span class="n">Z</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">K</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">SimpleMatrix</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="n">G_cov</span><span class="p">)))</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">G</span><span class="p">),</span> <span class="n">R</span><span class="o">=</span><span class="n">ScalarMatrix</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>
 
-<span class="n">names</span><span class="p">,</span> <span class="n">theta</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">init_values</span><span class="o">=</span><span class="n">init_theta</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">names</span><span class="p">,</span> <span class="n">theta</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -542,7 +506,7 @@ The network has 13 free parameters, stored in a single vector:</p>
 
 [∇: score, Δ: 𝐉⁻¹∇, η: step length, Δᶜ: clip(𝛉 + ηΔ, lb, ub) - 𝛉, 𝓛: restricted likelihood]
 
-✓ Converged at iteration 7, total time: 19.22s
+✓ Converged at iteration 7, total time: 16.89s
 
 </pre></div>
 </div>
@@ -551,7 +515,7 @@ The network has 13 free parameters, stored in a single vector:</p>
 <p>Non-zero initial weights are important here. If all network weights are initialised to exactly zero, the ReLU network becomes stationary because the hidden-layer gradients vanish. Consequently, optimisation cannot move away from the initial constant-variance model.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Ghat</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">G_cov</span><span class="p">(</span><span class="n">theta</span><span class="p">[:</span><span class="mi">13</span><span class="p">]))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Ghat</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">G</span><span class="p">(</span><span class="n">theta</span><span class="p">[:</span><span class="mi">13</span><span class="p">]))</span>
 <span class="n">corr</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">Ghat</span><span class="p">,</span> <span class="n">Gtrue</span><span class="p">]))[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
 <span class="n">rmse</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">Ghat</span> <span class="o">-</span> <span class="n">Gtrue</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
 
@@ -624,8 +588,9 @@ However, the recovered variance surface should also be inspected, since
 a higher likelihood does not necessarily imply a more accurate surface:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">best</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
-    <span class="n">model</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">SimpleMatrix</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="n">G_cov</span><span class="p">)),</span> <span class="n">R</span><span class="o">=</span><span class="n">ScalarMatrix</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>
-    <span class="n">_</span><span class="p">,</span> <span class="n">theta</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">X</span><span class="p">,</span> <span class="n">init_values</span><span class="o">=</span><span class="n">init_theta</span><span class="p">(</span><span class="n">seed</span><span class="p">),</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">ModuleMatrix</span><span class="p">(</span><span class="n">VarianceNet</span><span class="p">(</span><span class="n">seed</span><span class="p">),</span> <span class="n">Cc</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">G</span><span class="p">),</span> <span class="n">R</span><span class="o">=</span><span class="n">ScalarMatrix</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">theta</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">X</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
     <span class="n">ll</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">loglik</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">theta</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">ll</span> <span class="o">&gt;</span> <span class="n">best</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
         <span class="n">best</span> <span class="o">=</span> <span class="p">(</span><span class="n">ll</span><span class="p">,</span> <span class="n">theta</span><span class="p">)</span>
@@ -637,7 +602,7 @@ a higher likelihood does not necessarily imply a more accurate surface:</p>
 <ul class="simple">
 <li><p><strong>Identifiability.</strong> The variance surface is informed primarily by the <span class="math notranslate nohighlight">\(K\)</span> cluster means, rather than the <span class="math notranslate nohighlight">\(N\)</span> individual observations. A flexible network therefore requires enough clusters to identify its parameters. In this example, <span class="math notranslate nohighlight">\(K = 2000\)</span> provides ample information for the 13-parameter network. With substantially fewer clusters, the surface may be poorly identified and the fit may favour boundary solutions.</p></li>
 <li><p><strong>Link function.</strong> The exponential function is a natural link for modelling variances. A squared link, <span class="math notranslate nohighlight">\(\hat{G}_i = v_i^2\)</span>, is also possible, but introduces a boundary at zero and a sign symmetry. In practice, this makes the fit more prone to collapsing to the constant-variance model.</p></li>
-<li><p><strong>Beyond scalar random intercepts.</strong> The same construction extends to higher-dimensional random effects by returning a <span class="math notranslate nohighlight">\(q \times q\)</span> covariance matrix from the callable. For example, <span class="math notranslate nohighlight">\(\operatorname{diag}(\exp(v))\)</span> represents <span class="math notranslate nohighlight">\(q\)</span> independent random effects, while a full covariance matrix can be constructed as <span class="math notranslate nohighlight">\(LL^\top\)</span>, with <span class="math notranslate nohighlight">\(L\)</span> parameterised by the network. Because the covariance system composes with other operators, a network can also serve as one operand in a sum or Kronecker product.</p></li>
+<li><p><strong>Beyond scalar random intercepts.</strong> The same construction extends to higher-dimensional random effects by returning a <span class="math notranslate nohighlight">\(q \times q\)</span> covariance matrix from the module’s <code class="docutils literal notranslate"><span class="pre">forward</span></code> method (a 2-D tensor; <code class="docutils literal notranslate"><span class="pre">ModuleMatrix</span></code> rejects other shapes). For example, <span class="math notranslate nohighlight">\(\operatorname{diag}(\exp(v))\)</span> represents <span class="math notranslate nohighlight">\(q\)</span> independent random effects, while a full covariance matrix can be constructed as <span class="math notranslate nohighlight">\(LL^\top\)</span>, with <span class="math notranslate nohighlight">\(L\)</span> parameterised by the network. Because the covariance system composes with other operators, a network can also serve as one operand in a sum or Kronecker product.</p></li>
 </ul>
 </section>
 <section id="references">
@@ -718,7 +683,7 @@ Unpublished draft.</p></li>
             <ul>
 <li><a class="reference internal" href="#">Neural-Network Variance Functions</a><ul>
 <li><a class="reference internal" href="#the-simulation">The simulation</a></li>
-<li><a class="reference internal" href="#the-covariance-as-a-matrix">The covariance as a <code class="docutils literal notranslate"><span class="pre">Matrix</span></code></a></li>
+<li><a class="reference internal" href="#the-covariance-as-a-modulematrix">The covariance as a <code class="docutils literal notranslate"><span class="pre">ModuleMatrix</span></code></a></li>
 <li><a class="reference internal" href="#fitting-the-model">Fitting the model</a></li>
 <li><a class="reference internal" href="#how-well-is-the-surface-recovered">How well is the surface recovered?</a></li>
 <li><a class="reference internal" href="#a-single-start-is-not-enough">A single start is not enough</a></li>

@@ -232,6 +232,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.ScalarMatrix.html">torch_openreml.covariance.ScalarMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.UnconstrainedMatrix.html">torch_openreml.covariance.UnconstrainedMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.SimpleMatrix.html">torch_openreml.covariance.SimpleMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.ModuleMatrix.html">torch_openreml.covariance.ModuleMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.simple_param_specs.html">torch_openreml.covariance.simple_param_specs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
@@ -383,6 +384,7 @@
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">allow_operand_inverse_fallback</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">allow_operand_cholesky_fallback</span> <span class="o">=</span> <span class="kc">True</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">operands</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;One operand is required&quot;</span><span class="p">)</span>
@@ -472,18 +474,23 @@
 <span class="sd">        :math:`\\symbf{L}\\symbf{L}^\\top = \\symbf{A}`, which makes</span>
 <span class="sd">        :math:`\\symbf{A}` square, symmetric and positive definite, so</span>
 <span class="sd">        :math:`\\symbf{V} = \\symbf{A}^\\top = \\symbf{A}` and</span>
-<span class="sd">        :math:`\\symbf{L}` is the composite&#39;s factor. The factor is the</span>
+<span class="sd">        :math:`\\symbf{L}` is the composite&#39;s factor. The factor comes from the</span>
 <span class="sd">        operand&#39;s own</span>
 <span class="sd">        :meth:`~torch_openreml.covariance.matrix.Matrix.manual_cholesky`,</span>
 <span class="sd">        forwarded through</span>
-<span class="sd">        :meth:`~torch_openreml.covariance.operator.Operator.operands_manual_cholesky`,</span>
-<span class="sd">        and is never factorised densely.</span>
+<span class="sd">        :meth:`~torch_openreml.covariance.operator.Operator.operands_manual_cholesky`;</span>
+<span class="sd">        the composite itself is not factorised densely. When</span>
+<span class="sd">        :attr:`allow_operand_cholesky_fallback` is ``True``, a direct operand</span>
+<span class="sd">        without a closed-form factor is built and factorised densely instead.</span>
 
 <span class="sd">        .. warning::</span>
 
-<span class="sd">            The operand must have a closed-form Cholesky factor (so its matrix</span>
-<span class="sd">            is square, symmetric and positive definite), otherwise the</span>
-<span class="sd">            composite has no Cholesky factor and raises.</span>
+<span class="sd">            The operand must have a Cholesky factor, so its matrix must be</span>
+<span class="sd">            square, symmetric and positive definite. When</span>
+<span class="sd">            :attr:`allow_operand_cholesky_fallback` is ``True``, a direct</span>
+<span class="sd">            operand without a closed-form factor is built and factorised</span>
+<span class="sd">            densely; otherwise the composite has no Cholesky factor and</span>
+<span class="sd">            raises.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            free_params (torch.Tensor or dict): Flat 1D parameter tensor or</span>

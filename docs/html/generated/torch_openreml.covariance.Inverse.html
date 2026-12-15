@@ -233,6 +233,7 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.ScalarMatrix.html">torch_openreml.covariance.ScalarMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.UnconstrainedMatrix.html">torch_openreml.covariance.UnconstrainedMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.SimpleMatrix.html">torch_openreml.covariance.SimpleMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.ModuleMatrix.html">torch_openreml.covariance.ModuleMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.simple_param_specs.html">torch_openreml.covariance.simple_param_specs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
@@ -524,16 +525,19 @@ dict. The operand is <span class="math notranslate nohighlight">\(\symbf{A}\)</s
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">allow_operand_inverse_fallback</span></code></p></td>
 <td><p>Whether <code class="xref py py-meth docutils literal notranslate"><span class="pre">operands_manual_inverse()</span></code> may invert a direct <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand densely when its <code class="xref py py-meth docutils literal notranslate"><span class="pre">manual_inverse()</span></code> raises <code class="xref py py-class docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad_mode</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">allow_operand_cholesky_fallback</span></code></p></td>
+<td><p>Whether <code class="xref py py-meth docutils literal notranslate"><span class="pre">operands_manual_cholesky()</span></code> may factor a direct <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand densely when its <code class="xref py py-meth docutils literal notranslate"><span class="pre">manual_cholesky()</span></code> raises.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad_mode</span></code></p></td>
 <td><p>Gradient computation mode.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_method</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_method</span></code></p></td>
 <td><p>Jacobian method used by <code class="xref py py-meth docutils literal notranslate"><span class="pre">auto_grad()</span></code>, one of <code class="docutils literal notranslate"><span class="pre">&quot;jacrev&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;jacfwd&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;jacobian&quot;</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_chunk_size</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_chunk_size</span></code></p></td>
 <td><p>Number of outputs held per batch when <code class="xref py py-meth docutils literal notranslate"><span class="pre">auto_grad()</span></code> differentiates with <code class="docutils literal notranslate"><span class="pre">&quot;jacrev&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> to compute the Jacobian in a single batch.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cache</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cache</span></code></p></td>
 <td><p>Whether intermediate computation results are cached, toggled by <code class="xref py py-meth docutils literal notranslate"><span class="pre">enable_cache()</span></code> and <code class="xref py py-meth docutils literal notranslate"><span class="pre">disable_cache()</span></code>.</p></td>
 </tr>
 </tbody>

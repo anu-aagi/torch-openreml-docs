@@ -10,7 +10,7 @@ torch.set_default_dtype(torch.float64)
 torch.set_printoptions(precision=4, sci_mode=False)
 
 from torch_openreml import MixedModelREML
-from torch_openreml.covariance import ScalarMatrix, SimpleMatrix
+from torch_openreml.covariance import ScalarMatrix, ModuleMatrix
 
 def simulate(K=2000, n=3, seed=7):
     gen = torch.Generator().manual_seed(seed)
@@ -47,41 +47,40 @@ print(f"Gtrue range: [{Gtrue.min():.4f}, {Gtrue.max():.4f}]  mean {Gtrue.mean():
 # In[2]:
 
 
-from torch.nn.functional import linear, relu
+from torch import nn
 
-def G_cov(theta):
-    W1 = theta[0:6].reshape(3, 2)
-    b1 = theta[6:9]
-    w2 = theta[9:12].reshape(1, 3)
-    b2 = theta[12:13]
-    h = relu(linear(Cc, W1, b1))
-    v = linear(h, w2, b2)[:, 0]
-    return torch.diag(torch.exp(v))
+class VarianceNet(nn.Module):
+    def __init__(self, seed=1, sd=0.5):
+        super().__init__()
+        self.mlp = nn.Sequential(
+            nn.Linear(2, 3),
+            nn.ReLU(),
+            nn.Linear(3, 1),
+        )
+        gen = torch.Generator().manual_seed(seed)
+        for layer in (self.mlp[0], self.mlp[2]):
+            nn.init.normal_(layer.weight, mean=0.0, std=sd, generator=gen)
+            nn.init.zeros_(layer.bias)
+
+    def forward(self, c):
+        v = self.mlp(c).squeeze(-1)
+        return torch.diag(torch.exp(v))
 
 
 # In[3]:
 
 
-def init_theta(seed, sd=0.5):
-    gen = torch.Generator().manual_seed(seed)
-    return torch.cat([
-        (torch.randn(3, 2, generator=gen) * sd).reshape(-1),
-        torch.zeros(3),
-        (torch.randn(1, 3, generator=gen) * sd).reshape(-1),
-        torch.zeros(1),
-        torch.zeros(1),
-    ])
-
+G = ModuleMatrix(VarianceNet(), Cc)
 Z = torch.kron(torch.eye(K), torch.ones(n, 1))
-model = MixedModelREML((Z, SimpleMatrix(13, G_cov)))
+model = MixedModelREML((Z, G), R=ScalarMatrix(N))
 
-names, theta = model.optimize(y, X, init_values=init_theta(1), verbose=1)
+names, theta = model.optimize(y, X, verbose=1)
 
 
 # In[4]:
 
 
-Ghat = torch.diag(G_cov(theta[:13]))
+Ghat = torch.diag(G(theta[:13]))
 corr = torch.corrcoef(torch.stack([Ghat, Gtrue]))[0, 1]
 rmse = torch.sqrt(((Ghat - Gtrue) ** 2).mean())
 

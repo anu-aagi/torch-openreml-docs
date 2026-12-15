@@ -232,6 +232,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.ScalarMatrix.html">torch_openreml.covariance.ScalarMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.UnconstrainedMatrix.html">torch_openreml.covariance.UnconstrainedMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.SimpleMatrix.html">torch_openreml.covariance.SimpleMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.ModuleMatrix.html">torch_openreml.covariance.ModuleMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.simple_param_specs.html">torch_openreml.covariance.simple_param_specs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
@@ -461,6 +462,14 @@
         <span class="c1">#: this to ``False``; operators whose algebra supports dense operand</span>
         <span class="c1">#: inverses set it to ``True`` in their own ``__init__``.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">allow_operand_inverse_fallback</span> <span class="o">=</span> <span class="kc">False</span>
+
+        <span class="c1">#: bool: Whether :meth:`operands_manual_cholesky` may factor a direct</span>
+        <span class="c1">#: :class:`Matrix` operand densely when its</span>
+        <span class="c1">#: :meth:`~torch_openreml.covariance.matrix.Matrix.manual_cholesky`</span>
+        <span class="c1">#: raises. The base operator initializes this to ``False``; operators</span>
+        <span class="c1">#: whose algebra supports dense operand factors set it to ``True`` in</span>
+        <span class="c1">#: their own ``__init__``.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">allow_operand_cholesky_fallback</span> <span class="o">=</span> <span class="kc">False</span>
         
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_operands</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operands</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
@@ -1109,12 +1118,15 @@
 <span class="sd">        :meth:`~torch_openreml.covariance.matrix.Matrix.manual_cholesky` on each</span>
 <span class="sd">        :class:`~torch_openreml.covariance.matrix.Matrix` operand, and casts</span>
 <span class="sd">        and factorises each fixed tensor operand. A</span>
-<span class="sd">        :class:`~torch_openreml.covariance.matrix.Matrix` operand is never</span>
-<span class="sd">        built here, so an analytic factor — or a nested operator&#39;s own</span>
+<span class="sd">        :class:`~torch_openreml.covariance.matrix.Matrix` operand is normally</span>
+<span class="sd">        not built here, so an analytic factor — or a nested operator&#39;s own</span>
 <span class="sd">        structured factor — is used instead of factorising the operand</span>
-<span class="sd">        densely. Any exception from an operand&#39;s ``manual_cholesky``, or from</span>
-<span class="sd">        factorising a fixed tensor operand, is reported as</span>
-<span class="sd">        :class:`NotImplementedError`.</span>
+<span class="sd">        densely. When :attr:`allow_operand_cholesky_fallback` is ``True``, a</span>
+<span class="sd">        direct operand whose ``manual_cholesky`` raises any exception is built</span>
+<span class="sd">        and factorised densely instead; the composite itself is still not</span>
+<span class="sd">        built or factorised as a whole. Any exception from an operand&#39;s</span>
+<span class="sd">        ``manual_cholesky``, or from factorising a fixed tensor operand, is</span>
+<span class="sd">        reported as :class:`NotImplementedError`.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            free_params (torch.Tensor or dict): Flat 1D parameter tensor or</span>
@@ -1131,8 +1143,10 @@
 <span class="sd">                wrong length, or if ``free_params`` is a dict with missing</span>
 <span class="sd">                or unexpected keys.</span>
 <span class="sd">            NotImplementedError: If a :class:`Matrix` operand&#39;s</span>
-<span class="sd">                ``manual_cholesky`` raises, or if a fixed tensor operand</span>
-<span class="sd">                cannot be factorised.</span>
+<span class="sd">                ``manual_cholesky`` raises while</span>
+<span class="sd">                :attr:`allow_operand_cholesky_fallback` is ``False``, if the</span>
+<span class="sd">                dense fallback for an operand fails, or if a fixed tensor</span>
+<span class="sd">                operand cannot be factorised.</span>
 
 <span class="sd">        Example:</span>
 <span class="sd">            .. jupyter-execute::</span>
@@ -1160,10 +1174,18 @@
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">operand</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">operand_params</span><span class="p">))</span>
                 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does not provide a closed-form Cholesky factor; &quot;</span>
-                        <span class="s2">&quot;use torch.linalg.cholesky(self(free_params)) instead.&quot;</span>
-                    <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">allow_operand_cholesky_fallback</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does not provide a closed-form Cholesky factor; &quot;</span>
+                            <span class="s2">&quot;use torch.linalg.cholesky(self(free_params)) instead.&quot;</span>
+                        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">operand</span><span class="p">(</span><span class="n">operand_params</span><span class="p">)))</span>
+                    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does not provide a closed-form Cholesky factor; &quot;</span>
+                            <span class="s2">&quot;use torch.linalg.cholesky(self(free_params)) instead.&quot;</span>
+                        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">operand</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)))</span>

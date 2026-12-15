@@ -232,6 +232,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.ScalarMatrix.html">torch_openreml.covariance.ScalarMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.UnconstrainedMatrix.html">torch_openreml.covariance.UnconstrainedMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.SimpleMatrix.html">torch_openreml.covariance.SimpleMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.ModuleMatrix.html">torch_openreml.covariance.ModuleMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.simple_param_specs.html">torch_openreml.covariance.simple_param_specs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
@@ -386,6 +387,7 @@
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">allow_operand_inverse_fallback</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">allow_operand_cholesky_fallback</span> <span class="o">=</span> <span class="kc">True</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">operands</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Two operands are required&quot;</span><span class="p">)</span>
@@ -475,8 +477,10 @@
 <span class="sd">        each operand is factored through its own</span>
 <span class="sd">        :meth:`~torch_openreml.covariance.matrix.Matrix.manual_cholesky`, and</span>
 <span class="sd">        the Kronecker product of two lower-triangular factors is itself lower</span>
-<span class="sd">        triangular, so the composite is never factorised densely and its</span>
-<span class="sd">        :math:`(mp) \\times (mp)` factor is never formed in full.</span>
+<span class="sd">        triangular, so the composite is normally not factorised densely. When</span>
+<span class="sd">        :attr:`allow_operand_cholesky_fallback` is ``True``, a direct operand</span>
+<span class="sd">        without a closed-form factor is built and factorised densely instead;</span>
+<span class="sd">        the composite is still assembled from the per-operand factors.</span>
 
 <span class="sd">        .. warning::</span>
 

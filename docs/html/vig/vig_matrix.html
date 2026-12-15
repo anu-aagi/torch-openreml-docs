@@ -233,6 +233,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.ScalarMatrix.html">torch_openreml.covariance.ScalarMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.UnconstrainedMatrix.html">torch_openreml.covariance.UnconstrainedMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.SimpleMatrix.html">torch_openreml.covariance.SimpleMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.ModuleMatrix.html">torch_openreml.covariance.ModuleMatrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.simple_param_specs.html">torch_openreml.covariance.simple_param_specs</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
@@ -634,6 +635,14 @@ exception falls back to a dense inversion only when the operator’s
 <code class="docutils literal notranslate"><span class="pre">Operator</span></code> leaves it <code class="docutils literal notranslate"><span class="pre">False</span></code>; <code class="docutils literal notranslate"><span class="pre">BlockDiagonal</span></code>, <code class="docutils literal notranslate"><span class="pre">KroneckerProduct</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Product</span></code>, and <code class="docutils literal notranslate"><span class="pre">Transpose</span></code> enable it. If fallback is disabled or the dense
 inversion fails, the helper reports <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p>
+<p>Cholesky factors follow the same rule. <code class="docutils literal notranslate"><span class="pre">manual_cholesky</span></code> returns a
+lower-triangular factor, and operators compose their operands’ factors instead
+of factorising the full matrix densely. A direct matrix operand whose
+<code class="docutils literal notranslate"><span class="pre">manual_cholesky</span></code> raises any exception falls back to a dense factorisation
+only when the operator’s <code class="docutils literal notranslate"><span class="pre">allow_operand_cholesky_fallback</span></code> instance attribute
+is <code class="docutils literal notranslate"><span class="pre">True</span></code>. The base <code class="docutils literal notranslate"><span class="pre">Operator</span></code> leaves it <code class="docutils literal notranslate"><span class="pre">False</span></code>; <code class="docutils literal notranslate"><span class="pre">BlockDiagonal</span></code>,
+<code class="docutils literal notranslate"><span class="pre">KroneckerProduct</span></code>, and <code class="docutils literal notranslate"><span class="pre">Transpose</span></code> enable it. If fallback is disabled or the
+dense factorisation fails, the helper reports <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p>
 </section>
 <section id="a-structured-example">
 <h2>A structured example<a class="headerlink" href="#a-structured-example" title="Link to this heading">¶</a></h2>
