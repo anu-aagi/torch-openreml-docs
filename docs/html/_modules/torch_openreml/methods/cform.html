@@ -493,7 +493,7 @@
 
 <div class="viewcode-block" id="CForm.loglik_from_tensors">
 <a class="viewcode-back" href="../../../generated/torch_openreml.methods.CForm.html#torch_openreml.methods.CForm.loglik_from_tensors">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">loglik_from_tensors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">g_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">loglik_from_tensors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">g_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">g_chol</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r_chol</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Evaluate the C-form restricted log-likelihood from tensors.</span>
 
 <span class="sd">        Args:</span>
@@ -508,6 +508,14 @@
 <span class="sd">            r_inv: Optional precomputed inverse of ``r``.  When supplied it</span>
 <span class="sd">                is used for the C-form block instead of forming the inverse</span>
 <span class="sd">                from a Cholesky factorisation.</span>
+<span class="sd">            g_chol: Optional precomputed lower-triangular Cholesky factor of</span>
+<span class="sd">                ``g`` (``g_chol @ g_chol.T == g``).  When supplied it is</span>
+<span class="sd">                used for the log-determinant and, if ``g_inv`` is ``None``,</span>
+<span class="sd">                for the inverse; otherwise the factorisation is computed.</span>
+<span class="sd">            r_chol: Optional precomputed lower-triangular Cholesky factor of</span>
+<span class="sd">                ``r`` (``r_chol @ r_chol.T == r``).  When supplied it is</span>
+<span class="sd">                used for the log-determinant and, if ``r_inv`` is ``None``,</span>
+<span class="sd">                for the inverse; otherwise the factorisation is computed.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            torch.Tensor: Scalar restricted log-likelihood.</span>
@@ -516,20 +524,18 @@
         <span class="n">scalar</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">vector</span> <span class="o">=</span> <span class="p">{}</span>
 
+        <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">r_chol</span> <span class="k">if</span> <span class="n">r_chol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;R&quot;</span><span class="p">])</span>
         <span class="k">if</span> <span class="n">r_inv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;R&quot;</span><span class="p">])</span>
             <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;R^{-1}&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_inverse</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">])</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;R^{-1}&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">r_inv</span>
-            <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;R&quot;</span><span class="p">])</span>
         <span class="n">scalar</span><span class="p">[</span><span class="s2">&quot;logdet_R&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">diagonal</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">]))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 
+        <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">g_chol</span> <span class="k">if</span> <span class="n">g_chol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">])</span>
         <span class="k">if</span> <span class="n">g_inv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">])</span>
             <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G^{-1}&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_inverse</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">])</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G^{-1}&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">g_inv</span>
-            <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">])</span>
         <span class="n">scalar</span><span class="p">[</span><span class="s2">&quot;logdet_G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">diagonal</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">]))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 
         <span class="n">scalar</span><span class="p">[</span><span class="s2">&quot;P&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;X&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
@@ -606,23 +612,35 @@
             <span class="n">g_inv</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">G</span><span class="o">.</span><span class="n">manual_inverse</span><span class="p">(</span><span class="n">free_params_g</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
             <span class="k">pass</span>
+        <span class="n">g_chol</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">g_inv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">g_chol</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">G</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">free_params_g</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
+                <span class="k">pass</span>
 
         <span class="n">r_inv</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">r_inv</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">R</span><span class="o">.</span><span class="n">manual_inverse</span><span class="p">(</span><span class="n">free_params_r</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
             <span class="k">pass</span>
+        <span class="n">r_chol</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">r_inv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">r_chol</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">R</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">free_params_r</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">r_inv</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">r_chol</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">n</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="n">r</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="mf">1e-6</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">r</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">r</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">c_inverse_blocks_from_tensors</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">g_inv</span><span class="o">=</span><span class="n">g_inv</span><span class="p">,</span> <span class="n">r_inv</span><span class="o">=</span><span class="n">r_inv</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">c_inverse_blocks_from_tensors</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">g_inv</span><span class="o">=</span><span class="n">g_inv</span><span class="p">,</span> <span class="n">r_inv</span><span class="o">=</span><span class="n">r_inv</span><span class="p">,</span> <span class="n">g_chol</span><span class="o">=</span><span class="n">g_chol</span><span class="p">,</span> <span class="n">r_chol</span><span class="o">=</span><span class="n">r_chol</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="CForm.c_inverse_blocks_from_tensors">
 <a class="viewcode-back" href="../../../generated/torch_openreml.methods.CForm.html#torch_openreml.methods.CForm.c_inverse_blocks_from_tensors">[docs]</a>
     <span class="nd">@torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">()</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">c_inverse_blocks_from_tensors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">g_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">c_inverse_blocks_from_tensors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">g_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">g_chol</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r_chol</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Compute the blocks of :math:`\symbf{C}^{-1}` from tensors.</span>
 
 <span class="sd">        The coefficient matrix is</span>
@@ -654,11 +672,17 @@
 <span class="sd">            g: Random-effect covariance matrix of shape ``(q, q)``.</span>
 <span class="sd">            r: Residual covariance matrix of shape ``(n, n)``.</span>
 <span class="sd">            g_inv: Optional precomputed inverse of ``g``.  If ``None``,</span>
-<span class="sd">                it is computed from a Cholesky factorisation.  A</span>
-<span class="sd">                supplied value is used as given.</span>
+<span class="sd">                it is computed from the Cholesky factorisation (using</span>
+<span class="sd">                ``g_chol`` when supplied).  A supplied value is used as given.</span>
 <span class="sd">            r_inv: Optional precomputed inverse of ``r``.  If ``None``,</span>
-<span class="sd">                it is computed from a Cholesky factorisation.  A</span>
-<span class="sd">                supplied value is used as given.</span>
+<span class="sd">                it is computed from the Cholesky factorisation (using</span>
+<span class="sd">                ``r_chol`` when supplied).  A supplied value is used as given.</span>
+<span class="sd">            g_chol: Optional precomputed lower-triangular Cholesky factor of</span>
+<span class="sd">                ``g`` (``g_chol @ g_chol.T == g``).  Used only when</span>
+<span class="sd">                ``g_inv`` is ``None``; otherwise the factorisation is computed.</span>
+<span class="sd">            r_chol: Optional precomputed lower-triangular Cholesky factor of</span>
+<span class="sd">                ``r`` (``r_chol @ r_chol.T == r``).  Used only when</span>
+<span class="sd">                ``r_inv`` is ``None``; otherwise the factorisation is computed.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            tuple: ``(c11, c12, c21, c22)``, the blocks of</span>
@@ -666,9 +690,11 @@
 <span class="sd">            ``(q, p)`` and ``(q, q)``.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">r_inv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">r_inv</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_inverse</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">r</span><span class="p">))</span>
+            <span class="n">r_chol</span> <span class="o">=</span> <span class="n">r_chol</span> <span class="k">if</span> <span class="n">r_chol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+            <span class="n">r_inv</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_inverse</span><span class="p">(</span><span class="n">r_chol</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">g_inv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">g_inv</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_inverse</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>
+            <span class="n">g_chol</span> <span class="o">=</span> <span class="n">g_chol</span> <span class="k">if</span> <span class="n">g_chol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+            <span class="n">g_inv</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_inverse</span><span class="p">(</span><span class="n">g_chol</span><span class="p">)</span>
 
         <span class="n">p</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">w</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -685,7 +711,7 @@
 
 <div class="viewcode-block" id="CForm.preprocess_input">
 <a class="viewcode-back" href="../../../generated/torch_openreml.methods.CForm.html#torch_openreml.methods.CForm.preprocess_input">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">preprocess_input</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">free_params</span><span class="p">,</span> <span class="n">grad</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">preprocess_input</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">free_params</span><span class="p">,</span> <span class="n">grad</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">require_loglik</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Prepare the tensors needed by :meth:`ai_step`.</span>
 
 <span class="sd">        The model supplies :math:`\symbf{Z}`, :math:`\symbf{G}` and</span>
@@ -702,12 +728,19 @@
 <span class="sd">            grad (bool, optional): Whether to compute ``dz``, ``dg``</span>
 <span class="sd">                and ``dr``.  Set to ``False`` for loglik-only evaluation.</span>
 <span class="sd">                Default: ``True``.</span>
+<span class="sd">            require_loglik (bool, optional): Whether the consumer will need</span>
+<span class="sd">                the log-determinant of :math:`\symbf{G}` and :math:`\symbf{R}`.</span>
+<span class="sd">                When ``False``, closed-form Cholesky factors are requested</span>
+<span class="sd">                only if the corresponding inverse is also missing.</span>
+<span class="sd">                Default: ``True``.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            dict: Prepared tensors with keys ``x``, ``y``, ``z``, ``g``,</span>
-<span class="sd">            ``r``, ``g_inv`` and ``r_inv``.  When ``grad`` is ``True`` the</span>
-<span class="sd">            derivative keys ``dz``, ``dg`` and ``dr`` are included as well;</span>
-<span class="sd">            when it is ``False`` they are omitted.</span>
+<span class="sd">            ``r``, ``g_inv``, ``r_inv``, ``g_chol`` and ``r_chol``.  The</span>
+<span class="sd">            factors are ``None`` when closed-form factors are unavailable or</span>
+<span class="sd">            were not requested.  When ``grad`` is ``True`` the derivative</span>
+<span class="sd">            keys ``dz``, ``dg`` and ``dr`` are included as well; when it is</span>
+<span class="sd">            ``False`` they are omitted.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            RuntimeError: If ``model`` has no random-effect term or no</span>
@@ -764,15 +797,38 @@
         <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
             <span class="k">pass</span>
 
+        <span class="n">g_chol</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">require_loglik</span> <span class="ow">or</span> <span class="n">g_inv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">g_chol</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">G</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">free_params_g</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
+                <span class="k">pass</span>
+
         <span class="n">r_inv</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">r_inv</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">R</span><span class="o">.</span><span class="n">manual_inverse</span><span class="p">(</span><span class="n">free_params_r</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
             <span class="k">pass</span>
-        <span class="k">if</span> <span class="n">r_inv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">r_chol</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">require_loglik</span> <span class="ow">or</span> <span class="n">r_inv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">r_chol</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">R</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">free_params_r</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">NotImplementedError</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">if</span> <span class="n">r_inv</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">r_chol</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">r</span> <span class="o">=</span> <span class="n">r</span> <span class="o">+</span> <span class="mf">1e-6</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">r</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">r</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
 
-        <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">z</span><span class="p">,</span> <span class="s2">&quot;g&quot;</span><span class="p">:</span> <span class="n">g</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="n">r</span><span class="p">,</span> <span class="s2">&quot;g_inv&quot;</span><span class="p">:</span> <span class="n">g_inv</span><span class="p">,</span> <span class="s2">&quot;r_inv&quot;</span><span class="p">:</span> <span class="n">r_inv</span><span class="p">}</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span>
+            <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="n">y</span><span class="p">,</span>
+            <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="n">z</span><span class="p">,</span>
+            <span class="s2">&quot;g&quot;</span><span class="p">:</span> <span class="n">g</span><span class="p">,</span>
+            <span class="s2">&quot;r&quot;</span><span class="p">:</span> <span class="n">r</span><span class="p">,</span>
+            <span class="s2">&quot;g_inv&quot;</span><span class="p">:</span> <span class="n">g_inv</span><span class="p">,</span>
+            <span class="s2">&quot;r_inv&quot;</span><span class="p">:</span> <span class="n">r_inv</span><span class="p">,</span>
+            <span class="s2">&quot;g_chol&quot;</span><span class="p">:</span> <span class="n">g_chol</span><span class="p">,</span>
+            <span class="s2">&quot;r_chol&quot;</span><span class="p">:</span> <span class="n">r_chol</span><span class="p">,</span>
+        <span class="p">}</span>
         <span class="k">if</span> <span class="n">grad</span><span class="p">:</span>
             <span class="n">data</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;dz&quot;</span><span class="p">:</span> <span class="n">dz</span><span class="p">,</span> <span class="s2">&quot;dg&quot;</span><span class="p">:</span> <span class="n">dg</span><span class="p">,</span> <span class="s2">&quot;dr&quot;</span><span class="p">:</span> <span class="n">dr</span><span class="p">})</span>
         <span class="k">return</span> <span class="n">data</span></div>
@@ -817,7 +873,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">eligible</span><span class="p">(</span><span class="n">model</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;CForm requires at least one random-effect term with free parameters.&quot;</span><span class="p">)</span>
-        <span class="n">tensor_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preprocess_input</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">free_params</span><span class="p">)</span>
+        <span class="n">tensor_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">preprocess_input</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">free_params</span><span class="p">,</span> <span class="n">require_loglik</span><span class="o">=</span><span class="n">require_loglik</span><span class="p">)</span>
         <span class="n">score</span><span class="p">,</span> <span class="n">ai</span><span class="p">,</span> <span class="n">loglik</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ai_step_from_tensors</span><span class="p">(</span><span class="o">**</span><span class="n">tensor_dict</span><span class="p">,</span> <span class="n">require_loglik</span><span class="o">=</span><span class="n">require_loglik</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">score</span><span class="p">,</span> <span class="n">ai</span><span class="p">,</span> <span class="n">loglik</span></div>
 
@@ -825,7 +881,7 @@
 <div class="viewcode-block" id="CForm.ai_step_from_tensors">
 <a class="viewcode-back" href="../../../generated/torch_openreml.methods.CForm.html#torch_openreml.methods.CForm.ai_step_from_tensors">[docs]</a>
     <span class="nd">@torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">()</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">ai_step_from_tensors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">dz</span><span class="p">,</span> <span class="n">dg</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">g_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">require_loglik</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ai_step_from_tensors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">dz</span><span class="p">,</span> <span class="n">dg</span><span class="p">,</span> <span class="n">dr</span><span class="p">,</span> <span class="n">g_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r_inv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">require_loglik</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">g_chol</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">r_chol</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Compute the REML score and average information for one AI step.</span>
 
 <span class="sd">        The parameters are ordered as ``[Z, G, R]``.  With</span>
@@ -887,14 +943,24 @@
 <span class="sd">            dg: Derivatives of ``g`` with shape ``(kg, q, q)``.</span>
 <span class="sd">            dr: Derivatives of ``r`` with shape ``(kr, n, n)``.</span>
 <span class="sd">            g_inv: Optional precomputed inverse of ``g``.  If ``None``,</span>
-<span class="sd">                it is computed from a Cholesky factorisation.  A</span>
-<span class="sd">                supplied value is used as given.</span>
+<span class="sd">                it is computed from the Cholesky factorisation (using</span>
+<span class="sd">                ``g_chol`` when supplied).  A supplied value is used as given.</span>
 <span class="sd">            r_inv: Optional precomputed inverse of ``r``.  If ``None``,</span>
-<span class="sd">                it is computed from a Cholesky factorisation.  A</span>
-<span class="sd">                supplied value is used as given.</span>
+<span class="sd">                it is computed from the Cholesky factorisation (using</span>
+<span class="sd">                ``r_chol`` when supplied).  A supplied value is used as given.</span>
 <span class="sd">            require_loglik: If ``True``, return the restricted</span>
 <span class="sd">                log-likelihood.  If ``False``, return ``torch.nan`` and skip</span>
 <span class="sd">                the log-determinant calculations.</span>
+<span class="sd">            g_chol: Optional precomputed lower-triangular Cholesky factor of</span>
+<span class="sd">                ``g`` (``g_chol @ g_chol.T == g``).  When supplied it is</span>
+<span class="sd">                used for the log-determinant and, if ``g_inv`` is ``None``,</span>
+<span class="sd">                for the inverse; otherwise the factorisation is computed</span>
+<span class="sd">                when needed.</span>
+<span class="sd">            r_chol: Optional precomputed lower-triangular Cholesky factor of</span>
+<span class="sd">                ``r`` (``r_chol @ r_chol.T == r``).  When supplied it is</span>
+<span class="sd">                used for the log-determinant and, if ``r_inv`` is ``None``,</span>
+<span class="sd">                for the inverse; otherwise the factorisation is computed</span>
+<span class="sd">                when needed.</span>
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If ``dz``, ``dg`` and ``dr`` all have a</span>
 <span class="sd">                zero-length parameter dimension.</span>
@@ -932,7 +998,7 @@
 
         <span class="c1"># P = R^{-1} - U C^{-1} U&#39;,  U = R^{-1} W,  W = [X, Z]</span>
         <span class="k">if</span> <span class="n">r_inv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;R&quot;</span><span class="p">])</span>
+            <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">r_chol</span> <span class="k">if</span> <span class="n">r_chol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;R&quot;</span><span class="p">])</span>
             <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;R^{-1}&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_inverse</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">])</span>
             <span class="k">if</span> <span class="n">require_loglik</span><span class="p">:</span>
                 <span class="n">scalar</span><span class="p">[</span><span class="s2">&quot;logdet_R&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">diagonal</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">]))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
@@ -941,13 +1007,13 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;R^{-1}&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">r_inv</span>
             <span class="k">if</span> <span class="n">require_loglik</span><span class="p">:</span>
-                <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;R&quot;</span><span class="p">])</span>
+                <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">r_chol</span> <span class="k">if</span> <span class="n">r_chol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;R&quot;</span><span class="p">])</span>
                 <span class="n">scalar</span><span class="p">[</span><span class="s2">&quot;logdet_R&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">diagonal</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_R&quot;</span><span class="p">]))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">scalar</span><span class="p">[</span><span class="s2">&quot;logdet_R&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="k">if</span> <span class="n">g_inv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">])</span>
+            <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">g_chol</span> <span class="k">if</span> <span class="n">g_chol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">])</span>
             <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G^{-1}&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_solve</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">device</span><span class="p">),</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">])</span>
             <span class="k">if</span> <span class="n">require_loglik</span><span class="p">:</span>
                 <span class="n">scalar</span><span class="p">[</span><span class="s2">&quot;logdet_G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">diagonal</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">]))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
@@ -956,7 +1022,7 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G^{-1}&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">g_inv</span>
             <span class="k">if</span> <span class="n">require_loglik</span><span class="p">:</span>
-                <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">])</span>
+                <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">g_chol</span> <span class="k">if</span> <span class="n">g_chol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">])</span>
                 <span class="n">scalar</span><span class="p">[</span><span class="s2">&quot;logdet_G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">diagonal</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_G&quot;</span><span class="p">]))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">scalar</span><span class="p">[</span><span class="s2">&quot;logdet_G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>

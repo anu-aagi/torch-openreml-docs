@@ -501,9 +501,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">factors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">operands_manual_cholesky</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
 
-        <span class="c1"># torch.kron views its inputs and rejects a transposed layout, which</span>
-        <span class="c1"># torch.linalg.cholesky can return (a transposed upper factor).</span>
-        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">factors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">contiguous</span><span class="p">(),</span> <span class="n">factors</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">contiguous</span><span class="p">())</span></div>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">factors</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">factors</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span></div>
 
 
 <div class="viewcode-block" id="KroneckerProduct.manual_grad">
