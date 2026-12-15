@@ -389,6 +389,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">allow_operand_inverse_fallback</span> <span class="o">=</span> <span class="kc">True</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">operands</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;At least two operands are required&quot;</span><span class="p">)</span>
@@ -447,7 +448,10 @@
 <span class="sd">        each operand is inverted through its own</span>
 <span class="sd">        :meth:`~torch_openreml.covariance.matrix.Matrix.manual_inverse` and the</span>
 <span class="sd">        results are placed back on the diagonal, so the composite is never</span>
-<span class="sd">        inverted densely.</span>
+<span class="sd">        inverted densely. When :attr:`allow_operand_inverse_fallback` is</span>
+<span class="sd">        ``True``, a direct operand without a closed-form inverse is built and</span>
+<span class="sd">        inverted densely instead; the composite is still assembled from the</span>
+<span class="sd">        per-operand inverses.</span>
 
 <span class="sd">        .. warning::</span>
 

@@ -680,19 +680,20 @@ is not available.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  1] ∥∇∥:       3.1741, ∥Δ∥: 0.6063, η: 1.00, ∥Δᶜ∥: 0.6063, accepted: True , log 𝓛:  -5.5535
-[  2] ∥∇∥:       2.8018, ∥Δ∥: 0.1767, η: 1.00, ∥Δᶜ∥: 0.1767, accepted: True , log 𝓛:  -5.3007
-[  3] ∥∇∥:       0.4058, ∥Δ∥: 0.0318, η: 1.00, ∥Δᶜ∥: 0.0318, accepted: True , log 𝓛:  -5.2941
-[  4] ∥∇∥:       0.0131, ∥Δ∥: 0.0011, η: 1.00, ∥Δᶜ∥: 0.0011, accepted: True , log 𝓛:  -5.2941
-[  5] ∥∇∥:       0.0000, ∥Δ∥: 0.0000, η: 0.25, ∥Δᶜ∥: 0.0000, accepted: True , log 𝓛:  -5.2941
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  1] ∥∇∥:       5.6863, ∥Δ∥: 4.3023, η: 0.25, ∥Δᶜ∥: 1.0756, accepted: True , log 𝓛:  -0.4728
+[  2] ∥∇∥:       1.2153, ∥Δ∥: 0.5523, η: 1.00, ∥Δᶜ∥: 0.5523, accepted: True , log 𝓛:  -0.3056
+[  3] ∥∇∥:       0.7428, ∥Δ∥: 0.1517, η: 1.00, ∥Δᶜ∥: 0.1517, accepted: True , log 𝓛:  -0.2448
+[  4] ∥∇∥:       0.0884, ∥Δ∥: 0.0233, η: 1.00, ∥Δᶜ∥: 0.0233, accepted: True , log 𝓛:  -0.2438
+[  5] ∥∇∥:       0.0014, ∥Δ∥: 0.0003, η: 1.00, ∥Δᶜ∥: 0.0003, accepted: True , log 𝓛:  -0.2438
+[  6] ∥∇∥:       0.0000, ∥Δ∥: 0.0000, η: 0.06, ∥Δᶜ∥: 0.0000, accepted: True , log 𝓛:  -0.2438
 
 [∇: score, Δ: 𝐉⁻¹∇, η: step length, Δᶜ: clip(𝛉 + ηΔ, lb, ub) - 𝛉, 𝓛: restricted likelihood]
 
-✓ Converged at iteration 5, total time: 0.00s
+✓ Converged at iteration 6, total time: 0.01s
 
 </pre></div>
 </div>
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>([&#39;G/sigma^2&#39;, &#39;R/sigma^2&#39;], tensor([ 0.1080, -0.3845]))
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>([&#39;G/sigma^2&#39;, &#39;R/sigma^2&#39;], tensor([-0.2468, -1.1266]))
 </pre></div>
 </div>
 </div>
@@ -906,11 +907,12 @@ fallback step.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>[tensor(-5.5535),
- tensor(-5.3007),
- tensor(-5.2941),
- tensor(-5.2941),
- tensor(-5.2941)]
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>[tensor(-0.4728),
+ tensor(-0.3056),
+ tensor(-0.2448),
+ tensor(-0.2438),
+ tensor(-0.2438),
+ tensor(-0.2438)]
 </pre></div>
 </div>
 </div>
@@ -923,7 +925,7 @@ fallback step.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([-5.5535, -5.3007, -5.2941, -5.2941, -5.2941])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([-0.4728, -0.3056, -0.2448, -0.2438, -0.2438, -0.2438])
 </pre></div>
 </div>
 </div>
@@ -936,11 +938,12 @@ fallback step.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[ 0.1872, -0.5767],
-        [ 0.1109, -0.4173],
-        [ 0.1083, -0.3856],
-        [ 0.1080, -0.3845],
-        [ 0.1080, -0.3845]])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[ 0.1268, -1.0681],
+        [-0.4221, -1.1295],
+        [-0.2704, -1.1271],
+        [-0.2471, -1.1266],
+        [-0.2468, -1.1266],
+        [-0.2468, -1.1266]])
 </pre></div>
 </div>
 </div>
@@ -965,7 +968,7 @@ optimisation overshoots or oscillates near convergence.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>([&#39;G/sigma^2&#39;, &#39;R/sigma^2&#39;], tensor([ 0.1080, -0.3845]))
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>([&#39;G/sigma^2&#39;, &#39;R/sigma^2&#39;], tensor([-0.2468, -1.1266]))
 </pre></div>
 </div>
 </div>
@@ -987,7 +990,7 @@ on the model scale.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;G/sigma^2&#39;: tensor([1.2410]), &#39;R/sigma^2&#39;: tensor([0.4635])}
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;G/sigma^2&#39;: tensor([0.6105]), &#39;R/sigma^2&#39;: tensor([0.1051])}
 </pre></div>
 </div>
 </div>
@@ -1017,26 +1020,26 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;/&#39;: tensor([[1.7045, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.2410,
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;/&#39;: tensor([[0.7155, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.6105,
           0.0000],
-         [0.0000, 1.7045, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000,
-          1.2410],
-         [1.2410, 0.0000, 1.7045, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.2410,
+         [0.0000, 0.7155, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000,
+          0.6105],
+         [0.6105, 0.0000, 0.7155, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.6105,
           0.0000],
-         [0.0000, 1.2410, 0.0000, 1.7045, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000,
-          1.2410],
-         [1.2410, 0.0000, 1.2410, 0.0000, 1.7045, 0.0000, 1.2410, 0.0000, 1.2410,
+         [0.0000, 0.6105, 0.0000, 0.7155, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000,
+          0.6105],
+         [0.6105, 0.0000, 0.6105, 0.0000, 0.7155, 0.0000, 0.6105, 0.0000, 0.6105,
           0.0000],
-         [0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.7045, 0.0000, 1.2410, 0.0000,
-          1.2410],
-         [1.2410, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.7045, 0.0000, 1.2410,
+         [0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.7155, 0.0000, 0.6105, 0.0000,
+          0.6105],
+         [0.6105, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.7155, 0.0000, 0.6105,
           0.0000],
-         [0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.7045, 0.0000,
-          1.2410],
-         [1.2410, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.7045,
+         [0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.7155, 0.0000,
+          0.6105],
+         [0.6105, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.7155,
           0.0000],
-         [0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000, 1.2410, 0.0000,
-          1.7045]]),
+         [0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000, 0.6105, 0.0000,
+          0.7155]]),
  &#39;Z&#39;: tensor([[1., 0.],
          [0., 1.],
          [1., 0.],
@@ -1047,28 +1050,28 @@ random-effect terms, the tree contains only <code class="docutils literal notran
          [0., 1.],
          [1., 0.],
          [0., 1.]]),
- &#39;G&#39;: tensor([[1.2410, 0.0000],
-         [0.0000, 1.2410]]),
- &#39;R&#39;: tensor([[0.4635, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+ &#39;G&#39;: tensor([[0.6105, 0.0000],
+         [0.0000, 0.6105]]),
+ &#39;R&#39;: tensor([[0.1051, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.4635, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+         [0.0000, 0.1051, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.4635, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+         [0.0000, 0.0000, 0.1051, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.4635, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+         [0.0000, 0.0000, 0.0000, 0.1051, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.0000, 0.4635, 0.0000, 0.0000, 0.0000, 0.0000,
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.1051, 0.0000, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.4635, 0.0000, 0.0000, 0.0000,
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.1051, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.4635, 0.0000, 0.0000,
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.1051, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.4635, 0.0000,
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.1051, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.4635,
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.1051,
           0.0000],
          [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
-          0.4635]])}
+          0.1051]])}
 </pre></div>
 </div>
 </div>
@@ -1095,7 +1098,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.4194, -0.9187])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.2543, -0.8491])
 </pre></div>
 </div>
 </div>
@@ -1112,8 +1115,8 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[ 0.0702, -0.0251],
-        [-0.0251,  0.1104]])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[0.0234, 0.0225],
+        [0.0225, 0.0332]])
 </pre></div>
 </div>
 </div>
@@ -1130,7 +1133,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([0.2649, 0.3322])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([0.1531, 0.1821])
 </pre></div>
 </div>
 </div>
@@ -1159,7 +1162,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.8879, -1.2234])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.9053, -0.5804])
 </pre></div>
 </div>
 </div>
@@ -1176,8 +1179,8 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[1.1532, 0.0013],
-        [0.0013, 1.1317]])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[5.8983e-01, 1.1324e-04],
+        [1.1324e-04, 5.6666e-01]])
 </pre></div>
 </div>
 </div>
@@ -1194,7 +1197,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([1.1532, 1.1317])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([0.5898, 0.5667])
 </pre></div>
 </div>
 </div>
@@ -1211,7 +1214,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([ 0.8879, -1.2234])}
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([ 0.9053, -0.5804])}
 </pre></div>
 </div>
 </div>
@@ -1228,8 +1231,8 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([[1.1532, 0.0013],
-         [0.0013, 1.1317]])}
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([[5.8983e-01, 1.1324e-04],
+         [1.1324e-04, 5.6666e-01]])}
 </pre></div>
 </div>
 </div>
@@ -1246,7 +1249,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([1.1532, 1.1317])}
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([0.5898, 0.5667])}
 </pre></div>
 </div>
 </div>
@@ -1266,8 +1269,8 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.0573, -0.2957,  0.3518, -0.9532, -0.3095,  0.7220, -0.4514,  0.3332,
-         0.8493,  1.1402])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([-0.5932,  0.2959, -0.7883, -2.0105,  1.1680, -0.7485, -0.3750, -1.0923,
+         1.4970,  1.3002])
 </pre></div>
 </div>
 </div>
@@ -1287,8 +1290,8 @@ For a model with no random-effect terms this reduces to
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.9452, -1.5191,  1.2397, -2.1765,  0.5784, -0.5013,  0.4365, -0.8902,
-         1.7372, -0.0832])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.3121, -0.2846,  0.1170, -2.5909,  2.0733, -1.3290,  0.5303, -1.6727,
+         2.4023,  0.7198])
 </pre></div>
 </div>
 </div>
@@ -1319,7 +1322,7 @@ one-row batch.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.9452, -1.5191])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.3121, -0.2846])
 </pre></div>
 </div>
 </div>
@@ -1337,7 +1340,7 @@ one-row batch.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.9452, -1.5191])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.3121, -0.2846])
 </pre></div>
 </div>
 </div>
@@ -1358,8 +1361,8 @@ one-row batch.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.8984, -0.3664,  0.7449, -2.0238,  0.3801, -0.9402,  1.4554, -1.2230,
-         1.2920, -2.0204])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.8470, -0.5985,  1.1047, -0.3655,  1.3079, -0.3205,  0.6840, -1.0714,
+         0.7386, -0.6461])
 </pre></div>
 </div>
 </div>
@@ -1379,8 +1382,8 @@ For a model with no random-effect terms this reduces to
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 1.0579e-02,  8.5700e-01, -1.4298e-01, -8.0047e-01, -5.0777e-01,
-         2.8320e-01,  5.6755e-01,  3.8958e-04,  4.0419e-01, -7.9699e-01])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([-0.0583, -0.0181,  0.1994,  0.2149,  0.4026,  0.2599, -0.2213, -0.4910,
+        -0.1667, -0.0657])
 </pre></div>
 </div>
 </div>
@@ -1414,14 +1417,14 @@ must have random-effect terms.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(tensor([[ 0.0702, -0.0251],
-         [-0.0251,  0.1104]]),
- tensor([[-0.0098,  0.0219],
-         [ 0.0080,  0.0327]]),
- tensor([[-0.0098,  0.0080],
-         [ 0.0219,  0.0327]]),
- tensor([[ 0.0878, -0.0013],
-         [-0.0013,  0.1093]]))
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(tensor([[0.0234, 0.0225],
+         [0.0225, 0.0332]]),
+ tensor([[-0.0010, -0.0212],
+         [ 0.0007, -0.0274]]),
+ tensor([[-0.0010,  0.0007],
+         [-0.0212, -0.0274]]),
+ tensor([[ 0.0206, -0.0001],
+         [-0.0001,  0.0438]]))
 </pre></div>
 </div>
 </div>
@@ -1445,7 +1448,7 @@ method when the C-form is not applicable.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(tensor(-5.2941), &#39;cform&#39;)
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(tensor(-0.2438), &#39;cform&#39;)
 </pre></div>
 </div>
 </div>

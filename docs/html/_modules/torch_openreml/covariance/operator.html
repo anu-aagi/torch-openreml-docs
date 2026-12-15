@@ -382,8 +382,9 @@
 <span class="sd">    a :class:`ValueError` is raised. :class:`Matrix` operands follow the</span>
 <span class="sd">    resolved dtype and device through the parameter tensor they receive, and</span>
 <span class="sd">    fixed tensor operands are cast to it.</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
-  
+
     <span class="n">_repr_single_line</span> <span class="o">=</span> <span class="kc">False</span>
     
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
@@ -452,6 +453,14 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_operands</span> <span class="o">=</span> <span class="n">operands</span>
         
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="p">{})</span>
+
+        <span class="c1">#: bool: Whether :meth:`operands_manual_inverse` may invert a direct</span>
+        <span class="c1">#: :class:`Matrix` operand densely when its</span>
+        <span class="c1">#: :meth:`~torch_openreml.covariance.matrix.Matrix.manual_inverse`</span>
+        <span class="c1">#: raises :class:`NotImplementedError`. The base operator initializes</span>
+        <span class="c1">#: this to ``False``; operators whose algebra supports dense operand</span>
+        <span class="c1">#: inverses set it to ``True`` in their own ``__init__``.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">allow_operand_inverse_fallback</span> <span class="o">=</span> <span class="kc">False</span>
         
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_operands</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operands</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
@@ -1010,10 +1019,13 @@
 <span class="sd">        :meth:`~torch_openreml.covariance.matrix.Matrix.manual_inverse` on each</span>
 <span class="sd">        :class:`~torch_openreml.covariance.matrix.Matrix` operand, and casts</span>
 <span class="sd">        and inverts each fixed tensor operand. A</span>
-<span class="sd">        :class:`~torch_openreml.covariance.matrix.Matrix` operand is never</span>
-<span class="sd">        built here, so an analytic inverse — or a nested operator&#39;s own</span>
+<span class="sd">        :class:`~torch_openreml.covariance.matrix.Matrix` operand is normally</span>
+<span class="sd">        not built here, so an analytic inverse — or a nested operator&#39;s own</span>
 <span class="sd">        structured inverse — is used instead of inverting the operand</span>
-<span class="sd">        densely.</span>
+<span class="sd">        densely. When :attr:`allow_operand_inverse_fallback` is ``True``, a</span>
+<span class="sd">        direct operand whose ``manual_inverse`` raises any exception is built</span>
+<span class="sd">        and inverted densely instead; the composite itself is still not built</span>
+<span class="sd">        or inverted as a whole.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            free_params (torch.Tensor or dict): Flat 1D parameter tensor or</span>
@@ -1029,8 +1041,11 @@
 <span class="sd">            ValueError: If ``free_params`` is not a 1D tensor or has the</span>
 <span class="sd">                wrong length, or if ``free_params`` is a dict with missing</span>
 <span class="sd">                or unexpected keys.</span>
-<span class="sd">            NotImplementedError: If a :class:`Matrix` operand has no</span>
-<span class="sd">                closed-form inverse of its own.</span>
+<span class="sd">            NotImplementedError: If a :class:`Matrix` operand&#39;s</span>
+<span class="sd">                ``manual_inverse`` raises while</span>
+<span class="sd">                :attr:`allow_operand_inverse_fallback` is ``False``, if the</span>
+<span class="sd">                dense fallback for an operand fails, or if a fixed tensor</span>
+<span class="sd">                operand cannot be inverted.</span>
 
 <span class="sd">        Example:</span>
 <span class="sd">            .. jupyter-execute::</span>
@@ -1055,9 +1070,30 @@
                 <span class="n">operand_params</span> <span class="o">=</span> <span class="n">free_params</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">operand</span><span class="o">.</span><span class="n">num_free_params</span><span class="p">]</span>
                 <span class="n">free_params</span> <span class="o">=</span> <span class="n">free_params</span><span class="p">[</span><span class="n">operand</span><span class="o">.</span><span class="n">num_free_params</span><span class="p">:]</span>
 
-                <span class="n">inverses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">operand</span><span class="o">.</span><span class="n">manual_inverse</span><span class="p">(</span><span class="n">operand_params</span><span class="p">))</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">inverse</span> <span class="o">=</span> <span class="n">operand</span><span class="o">.</span><span class="n">manual_inverse</span><span class="p">(</span><span class="n">operand_params</span><span class="p">)</span>
+                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">allow_operand_inverse_fallback</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does not provide a closed-form inverse; &quot;</span>
+                            <span class="s2">&quot;use torch.linalg.inv(self(free_params)) instead.&quot;</span>
+                        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="n">inverse</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">operand</span><span class="p">(</span><span class="n">operand_params</span><span class="p">))</span>
+                    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does not provide a closed-form inverse; &quot;</span>
+                            <span class="s2">&quot;use torch.linalg.inv(self(free_params)) instead.&quot;</span>
+                        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+                <span class="n">inverses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">inverse</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">inverses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">operand</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)))</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">inverses</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">operand</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)))</span>
+                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does not provide a closed-form inverse; &quot;</span>
+                        <span class="s2">&quot;use torch.linalg.inv(self(free_params)) instead.&quot;</span>
+                    <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
 
         <span class="k">return</span> <span class="n">inverses</span></div>
 
@@ -1076,7 +1112,9 @@
 <span class="sd">        :class:`~torch_openreml.covariance.matrix.Matrix` operand is never</span>
 <span class="sd">        built here, so an analytic factor — or a nested operator&#39;s own</span>
 <span class="sd">        structured factor — is used instead of factorising the operand</span>
-<span class="sd">        densely.</span>
+<span class="sd">        densely. Any exception from an operand&#39;s ``manual_cholesky``, or from</span>
+<span class="sd">        factorising a fixed tensor operand, is reported as</span>
+<span class="sd">        :class:`NotImplementedError`.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            free_params (torch.Tensor or dict): Flat 1D parameter tensor or</span>
@@ -1092,8 +1130,9 @@
 <span class="sd">            ValueError: If ``free_params`` is not a 1D tensor or has the</span>
 <span class="sd">                wrong length, or if ``free_params`` is a dict with missing</span>
 <span class="sd">                or unexpected keys.</span>
-<span class="sd">            NotImplementedError: If a :class:`Matrix` operand has no</span>
-<span class="sd">                closed-form Cholesky factor of its own.</span>
+<span class="sd">            NotImplementedError: If a :class:`Matrix` operand&#39;s</span>
+<span class="sd">                ``manual_cholesky`` raises, or if a fixed tensor operand</span>
+<span class="sd">                cannot be factorised.</span>
 
 <span class="sd">        Example:</span>
 <span class="sd">            .. jupyter-execute::</span>
@@ -1118,9 +1157,21 @@
                 <span class="n">operand_params</span> <span class="o">=</span> <span class="n">free_params</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">operand</span><span class="o">.</span><span class="n">num_free_params</span><span class="p">]</span>
                 <span class="n">free_params</span> <span class="o">=</span> <span class="n">free_params</span><span class="p">[</span><span class="n">operand</span><span class="o">.</span><span class="n">num_free_params</span><span class="p">:]</span>
 
-                <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">operand</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">operand_params</span><span class="p">))</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">operand</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">operand_params</span><span class="p">))</span>
+                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does not provide a closed-form Cholesky factor; &quot;</span>
+                        <span class="s2">&quot;use torch.linalg.cholesky(self(free_params)) instead.&quot;</span>
+                    <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">operand</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)))</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">factors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">operand</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)))</span>
+                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> does not provide a closed-form Cholesky factor; &quot;</span>
+                        <span class="s2">&quot;use torch.linalg.cholesky(self(free_params)) instead.&quot;</span>
+                    <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
 
         <span class="k">return</span> <span class="n">factors</span></div>
 

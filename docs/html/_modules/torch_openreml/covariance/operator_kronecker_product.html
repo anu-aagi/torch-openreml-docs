@@ -385,6 +385,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">allow_operand_inverse_fallback</span> <span class="o">=</span> <span class="kc">True</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">operands</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Two operands are required&quot;</span><span class="p">)</span>
@@ -398,7 +399,7 @@
 
             <span class="n">a</span> <span class="o">=</span> <span class="n">v_groups</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="n">b</span> <span class="o">=</span> <span class="n">v_groups</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-            <span class="n">v</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">contiguous</span><span class="p">(),</span> <span class="n">b</span><span class="o">.</span><span class="n">contiguous</span><span class="p">())</span>
 
             <span class="n">cache</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="n">b</span><span class="p">,</span> <span class="s2">&quot;v&quot;</span><span class="p">:</span> <span class="n">v</span><span class="p">}</span>
 
@@ -428,7 +429,10 @@
 <span class="sd">        each operand is inverted through its own</span>
 <span class="sd">        :meth:`~torch_openreml.covariance.matrix.Matrix.manual_inverse`, so the</span>
 <span class="sd">        composite is never inverted densely and its</span>
-<span class="sd">        :math:`(mp) \\times (mp)` inverse is never formed in full.</span>
+<span class="sd">        :math:`(mp) \\times (mp)` inverse is never formed in full. When</span>
+<span class="sd">        :attr:`allow_operand_inverse_fallback` is ``True``, a direct operand</span>
+<span class="sd">        without a closed-form inverse is built and inverted densely instead;</span>
+<span class="sd">        the composite is still assembled from the per-operand inverses.</span>
 
 <span class="sd">        .. warning::</span>
 
@@ -456,7 +460,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">inverses</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">operands_manual_inverse</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">inverses</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">inverses</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span></div>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">inverses</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">contiguous</span><span class="p">(),</span> <span class="n">inverses</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">contiguous</span><span class="p">())</span></div>
 
 
 <div class="viewcode-block" id="KroneckerProduct.manual_cholesky">
@@ -501,7 +505,7 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">factors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">operands_manual_cholesky</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">factors</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">factors</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span></div>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">factors</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">contiguous</span><span class="p">(),</span> <span class="n">factors</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">contiguous</span><span class="p">())</span></div>
 
 
 <div class="viewcode-block" id="KroneckerProduct.manual_grad">
@@ -562,12 +566,12 @@
 
         <span class="n">da</span> <span class="o">=</span> <span class="n">grad_groups</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">da</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">grad</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">da</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+            <span class="n">grad</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">da</span><span class="o">.</span><span class="n">contiguous</span><span class="p">(),</span> <span class="n">b</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()))</span>
             <span class="n">grad_names</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">grad_name_groups</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 
         <span class="n">db</span> <span class="o">=</span> <span class="n">grad_groups</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">db</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">grad</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">db</span><span class="p">))</span>
+            <span class="n">grad</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">contiguous</span><span class="p">(),</span> <span class="n">db</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()))</span>
             <span class="n">grad_names</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">grad_name_groups</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">grad</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>

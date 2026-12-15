@@ -612,21 +612,40 @@ and must not contain <code class="docutils literal notranslate"><span class="pre
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code></p></td>
 <td><p>Output matrix shape.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad_mode</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.Operator.allow_operand_inverse_fallback" title="torch_openreml.covariance.Operator.allow_operand_inverse_fallback"><code class="xref py py-obj docutils literal notranslate"><span class="pre">allow_operand_inverse_fallback</span></code></a></p></td>
+<td><p>Whether <a class="reference internal" href="#torch_openreml.covariance.Operator.operands_manual_inverse" title="torch_openreml.covariance.Operator.operands_manual_inverse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">operands_manual_inverse()</span></code></a> may invert a direct <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand densely when its <code class="xref py py-meth docutils literal notranslate"><span class="pre">manual_inverse()</span></code> raises <code class="xref py py-class docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad_mode</span></code></p></td>
 <td><p>Gradient computation mode.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_method</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_method</span></code></p></td>
 <td><p>Jacobian method used by <code class="xref py py-meth docutils literal notranslate"><span class="pre">auto_grad()</span></code>, one of <code class="docutils literal notranslate"><span class="pre">&quot;jacrev&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;jacfwd&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;jacobian&quot;</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_chunk_size</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_chunk_size</span></code></p></td>
 <td><p>Number of outputs held per batch when <code class="xref py py-meth docutils literal notranslate"><span class="pre">auto_grad()</span></code> differentiates with <code class="docutils literal notranslate"><span class="pre">&quot;jacrev&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> to compute the Jacobian in a single batch.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cache</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cache</span></code></p></td>
 <td><p>Whether intermediate computation results are cached, toggled by <a class="reference internal" href="#torch_openreml.covariance.Operator.enable_cache" title="torch_openreml.covariance.Operator.enable_cache"><code class="xref py py-meth docutils literal notranslate"><span class="pre">enable_cache()</span></code></a> and <a class="reference internal" href="#torch_openreml.covariance.Operator.disable_cache" title="torch_openreml.covariance.Operator.disable_cache"><code class="xref py py-meth docutils literal notranslate"><span class="pre">disable_cache()</span></code></a>.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="torch_openreml.covariance.Operator.allow_operand_inverse_fallback">
+<span class="sig-name descname"><span class="pre">allow_operand_inverse_fallback</span></span><a class="headerlink" href="#torch_openreml.covariance.Operator.allow_operand_inverse_fallback" title="Link to this definition">¶</a></dt>
+<dd><p>Whether <a class="reference internal" href="#torch_openreml.covariance.Operator.operands_manual_inverse" title="torch_openreml.covariance.Operator.operands_manual_inverse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">operands_manual_inverse()</span></code></a> may invert a direct
+<a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand densely when its
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">manual_inverse()</span></code>
+raises <code class="xref py py-class docutils literal notranslate"><span class="pre">NotImplementedError</span></code>. The base operator initializes
+this to <code class="docutils literal notranslate"><span class="pre">False</span></code>; operators whose algebra supports dense operand
+inverses set it to <code class="docutils literal notranslate"><span class="pre">True</span></code> in their own <code class="docutils literal notranslate"><span class="pre">__init__</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.covariance.Operator.build_params">
 <span class="sig-name descname"><span class="pre">build_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_fixed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trans</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'tensor'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/operator.html#Operator.build_params"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.Operator.build_params" title="Link to this definition">¶</a></dt>
@@ -1243,10 +1262,13 @@ tensor([[[109.1963,   0.0000],
 <code class="xref py py-meth docutils literal notranslate"><span class="pre">manual_inverse()</span></code> on each
 <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand, and casts
 and inverts each fixed tensor operand. A
-<a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand is never
-built here, so an analytic inverse — or a nested operator’s own
+<a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand is normally
+not built here, so an analytic inverse — or a nested operator’s own
 structured inverse — is used instead of inverting the operand
-densely.</p>
+densely. When <a class="reference internal" href="#torch_openreml.covariance.Operator.allow_operand_inverse_fallback" title="torch_openreml.covariance.Operator.allow_operand_inverse_fallback"><code class="xref py py-attr docutils literal notranslate"><span class="pre">allow_operand_inverse_fallback</span></code></a> is <code class="docutils literal notranslate"><span class="pre">True</span></code>, a
+direct operand whose <code class="docutils literal notranslate"><span class="pre">manual_inverse</span></code> raises any exception is built
+and inverted densely instead; the composite itself is still not built
+or inverted as a whole.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>dict</em>) – Flat 1D parameter tensor or
@@ -1266,8 +1288,11 @@ If omitted, default values are used. Default: <code class="docutils literal notr
 <li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">free_params</span></code> is not a 1D tensor or has the
     wrong length, or if <code class="docutils literal notranslate"><span class="pre">free_params</span></code> is a dict with missing
     or unexpected keys.</p></li>
-<li><p><strong>NotImplementedError</strong> – If a <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand has no
-    closed-form inverse of its own.</p></li>
+<li><p><strong>NotImplementedError</strong> – If a <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand’s
+    <code class="docutils literal notranslate"><span class="pre">manual_inverse</span></code> raises while
+    <a class="reference internal" href="#torch_openreml.covariance.Operator.allow_operand_inverse_fallback" title="torch_openreml.covariance.Operator.allow_operand_inverse_fallback"><code class="xref py py-attr docutils literal notranslate"><span class="pre">allow_operand_inverse_fallback</span></code></a> is <code class="docutils literal notranslate"><span class="pre">False</span></code>, if the
+    dense fallback for an operand fails, or if a fixed tensor
+    operand cannot be inverted.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1307,7 +1332,9 @@ and factorises each fixed tensor operand. A
 <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand is never
 built here, so an analytic factor — or a nested operator’s own
 structured factor — is used instead of factorising the operand
-densely.</p>
+densely. Any exception from an operand’s <code class="docutils literal notranslate"><span class="pre">manual_cholesky</span></code>, or from
+factorising a fixed tensor operand, is reported as
+<code class="xref py py-class docutils literal notranslate"><span class="pre">NotImplementedError</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>dict</em>) – Flat 1D parameter tensor or
@@ -1327,8 +1354,9 @@ the order of <a class="reference internal" href="#torch_openreml.covariance.Oper
 <li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">free_params</span></code> is not a 1D tensor or has the
     wrong length, or if <code class="docutils literal notranslate"><span class="pre">free_params</span></code> is a dict with missing
     or unexpected keys.</p></li>
-<li><p><strong>NotImplementedError</strong> – If a <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand has no
-    closed-form Cholesky factor of its own.</p></li>
+<li><p><strong>NotImplementedError</strong> – If a <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> operand’s
+    <code class="docutils literal notranslate"><span class="pre">manual_cholesky</span></code> raises, or if a fixed tensor operand
+    cannot be factorised.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1493,6 +1521,7 @@ override, so disabling a node disables everything below it.</p>
             <ul>
 <li><a class="reference internal" href="#">torch_openreml.covariance.Operator</a><ul>
 <li><a class="reference internal" href="#torch_openreml.covariance.Operator"><code class="docutils literal notranslate"><span class="pre">Operator</span></code></a><ul>
+<li><a class="reference internal" href="#torch_openreml.covariance.Operator.allow_operand_inverse_fallback"><code class="docutils literal notranslate"><span class="pre">Operator.allow_operand_inverse_fallback</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Operator.build_params"><code class="docutils literal notranslate"><span class="pre">Operator.build_params()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Operator.build_operands"><code class="docutils literal notranslate"><span class="pre">Operator.build_operands()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.Operator.walk"><code class="docutils literal notranslate"><span class="pre">Operator.walk()</span></code></a></li>
