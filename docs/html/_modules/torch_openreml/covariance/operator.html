@@ -8,7 +8,7 @@
         <title>torch_openreml.covariance.operator - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=56b1aa1a" />
@@ -623,6 +623,9 @@
 <span class="sd">                x = Sum(ScalarMatrix(2), ScalarMatrix(2))</span>
 <span class="sd">                v_groups = x.build_operands(torch.tensor([1.0, 2.0]))</span>
 <span class="sd">                print(v_groups[0])</span>
+
+<span class="sd">            .. jupyter-execute::</span>
+
 <span class="sd">                print(v_groups[1])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">free_params</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -976,8 +979,17 @@
 <span class="sd">                x = Sum(ScalarMatrix(2), ScalarMatrix(2))</span>
 <span class="sd">                grad_groups, grad_name_groups = x.operands_grad(torch.tensor([1.0, 2.0]))</span>
 <span class="sd">                print(grad_groups[0])</span>
+
+<span class="sd">            .. jupyter-execute::</span>
+
 <span class="sd">                print(grad_groups[1])</span>
+
+<span class="sd">            .. jupyter-execute::</span>
+
 <span class="sd">                print(grad_name_groups[0])</span>
+
+<span class="sd">            .. jupyter-execute::</span>
+
 <span class="sd">                print(grad_name_groups[1])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">free_params</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1055,6 +1067,9 @@
 <span class="sd">                x = Sum(ScalarMatrix(2), ScalarMatrix(2))</span>
 <span class="sd">                inverses = x.operands_manual_inverse(torch.tensor([1.0, 2.0]))</span>
 <span class="sd">                print(inverses[0])</span>
+
+<span class="sd">            .. jupyter-execute::</span>
+
 <span class="sd">                print(inverses[1])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">free_params</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1147,6 +1162,9 @@
 <span class="sd">                x = Sum(ScalarMatrix(2), ScalarMatrix(2))</span>
 <span class="sd">                factors = x.operands_manual_cholesky(torch.tensor([1.0, 2.0]))</span>
 <span class="sd">                print(factors[0])</span>
+
+<span class="sd">            .. jupyter-execute::</span>
+
 <span class="sd">                print(factors[1])</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">free_params</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>

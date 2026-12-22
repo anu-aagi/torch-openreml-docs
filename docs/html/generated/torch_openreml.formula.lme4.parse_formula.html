@@ -9,7 +9,7 @@
         <title>torch_openreml.formula.lme4.parse_formula - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
@@ -405,15 +405,35 @@ selection such as <code class="docutils literal notranslate"><span class="pre">~
 
 <span class="n">spec</span> <span class="o">=</span> <span class="n">parse_formula</span><span class="p">(</span><span class="s2">&quot;y ~ a*b + (1 | g/h)&quot;</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">fixed</span><span class="o">.</span><span class="n">terms</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">([</span><span class="n">term</span><span class="o">.</span><span class="n">group</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">random</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">([</span><span class="n">term</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">parse_formula</span><span class="p">(</span><span class="s2">&quot;y ~ x + (x || g)&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>((&#39;a&#39;,), (&#39;b&#39;,), (&#39;a&#39;, &#39;b&#39;))
-[(&#39;g&#39;,), (&#39;g&#39;, &#39;h&#39;)]
-[&#39;(1 | g)&#39;, &#39;(0 + x | g)&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">([</span><span class="n">term</span><span class="o">.</span><span class="n">group</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">random</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[(&#39;g&#39;,), (&#39;g&#39;, &#39;h&#39;)]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">([</span><span class="n">term</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">parse_formula</span><span class="p">(</span><span class="s2">&quot;y ~ x + (x || g)&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[&#39;(1 | g)&#39;, &#39;(0 + x | g)&#39;]
 </pre></div>
 </div>
 </div>

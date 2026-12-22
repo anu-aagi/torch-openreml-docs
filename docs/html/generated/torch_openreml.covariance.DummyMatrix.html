@@ -9,7 +9,7 @@
         <title>torch_openreml.covariance.DummyMatrix - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
@@ -413,7 +413,6 @@ zeros. Defaults to <code class="docutils literal notranslate"><span class="pre">
 
 <span class="n">mat</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">rep</span><span class="p">,</span> <span class="n">block</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">colnames</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -421,7 +420,18 @@ zeros. Defaults to <code class="docutils literal notranslate"><span class="pre">
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[1., 0., 0., 0.],
         [0., 0., 0., 1.],
         [0., 0., 1., 0.]])
-[&#39;rep1⋈block1&#39;, &#39;rep1⋈block2&#39;, &#39;rep2⋈block1&#39;, &#39;rep2⋈block2&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">colnames</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[&#39;rep1⋈block1&#39;, &#39;rep1⋈block2&#39;, &#39;rep2⋈block1&#39;, &#39;rep2⋈block2&#39;]
 </pre></div>
 </div>
 </div>
@@ -430,7 +440,6 @@ zeros. Defaults to <code class="docutils literal notranslate"><span class="pre">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mat</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">rep</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">drop_first</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">colnames</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -438,7 +447,18 @@ zeros. Defaults to <code class="docutils literal notranslate"><span class="pre">
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[0., 0., 0.],
         [0., 0., 1.],
         [0., 1., 0.]])
-[&#39;rep1⋈block2&#39;, &#39;rep2⋈block1&#39;, &#39;rep2⋈block2&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">colnames</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[&#39;rep1⋈block2&#39;, &#39;rep2⋈block1&#39;, &#39;rep2⋈block2&#39;]
 </pre></div>
 </div>
 </div>
@@ -447,7 +467,6 @@ zeros. Defaults to <code class="docutils literal notranslate"><span class="pre">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mat</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">rep</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;rep1&quot;</span><span class="p">,</span> <span class="s2">&quot;rep2&quot;</span><span class="p">,</span> <span class="s2">&quot;rep3&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;block1&quot;</span><span class="p">,</span> <span class="s2">&quot;block2&quot;</span><span class="p">]])</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">colnames</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -455,7 +474,18 @@ zeros. Defaults to <code class="docutils literal notranslate"><span class="pre">
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[1., 0., 0., 0., 0., 0.],
         [0., 0., 0., 1., 0., 0.],
         [0., 0., 1., 0., 0., 0.]])
-[&#39;rep1⋈block1&#39;, &#39;rep1⋈block2&#39;, &#39;rep2⋈block1&#39;, &#39;rep2⋈block2&#39;, &#39;rep3⋈block1&#39;, &#39;rep3⋈block2&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">colnames</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[&#39;rep1⋈block1&#39;, &#39;rep1⋈block2&#39;, &#39;rep2⋈block1&#39;, &#39;rep2⋈block2&#39;, &#39;rep3⋈block1&#39;, &#39;rep3⋈block2&#39;]
 </pre></div>
 </div>
 </div>
@@ -466,7 +496,6 @@ zeros. Defaults to <code class="docutils literal notranslate"><span class="pre">
 <span class="n">levels</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;rep3&quot;</span><span class="p">,</span> <span class="s2">&quot;rep1&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;block1&quot;</span><span class="p">,</span> <span class="s2">&quot;block2&quot;</span><span class="p">]]</span>
 <span class="n">mat</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">rep</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="p">,</span> <span class="n">lex_order</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">colnames</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -474,7 +503,18 @@ zeros. Defaults to <code class="docutils literal notranslate"><span class="pre">
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[0., 0., 1., 0.],
         [0., 0., 0., 0.],
         [0., 0., 0., 0.]])
-[&#39;rep3⋈block1&#39;, &#39;rep3⋈block2&#39;, &#39;rep1⋈block1&#39;, &#39;rep1⋈block2&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">colnames</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[&#39;rep3⋈block1&#39;, &#39;rep3⋈block2&#39;, &#39;rep1⋈block1&#39;, &#39;rep1⋈block2&#39;]
 </pre></div>
 </div>
 </div>
@@ -483,7 +523,6 @@ zeros. Defaults to <code class="docutils literal notranslate"><span class="pre">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mat</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">rep</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;rep2&quot;</span><span class="p">,</span> <span class="s2">&quot;rep1&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;block1&quot;</span><span class="p">,</span> <span class="s2">&quot;block2&quot;</span><span class="p">]],</span> <span class="n">lex_order</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">drop_empty_cols</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">colnames</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -491,7 +530,18 @@ zeros. Defaults to <code class="docutils literal notranslate"><span class="pre">
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[0., 0., 1.],
         [0., 1., 0.],
         [1., 0., 0.]])
-[&#39;rep2⋈block1&#39;, &#39;rep2⋈block2&#39;, &#39;rep1⋈block1&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">colnames</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[&#39;rep2⋈block1&#39;, &#39;rep2⋈block2&#39;, &#39;rep1⋈block1&#39;]
 </pre></div>
 </div>
 </div>

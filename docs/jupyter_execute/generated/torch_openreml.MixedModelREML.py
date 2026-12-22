@@ -19,10 +19,15 @@ y = 3.0 + z() @ torch.randn(20) + 0.5 * torch.randn(n)
 reml = MixedModelREML(group=(z, ScalarMatrix(20)))
 names, estimates = reml.optimize(y, x)
 print(reml.is_converged())
-reml.blup_per_term()["group"]
 
 
 # In[2]:
+
+
+reml.blup_per_term()["group"]
+
+
+# In[3]:
 
 
 import torch
@@ -38,7 +43,7 @@ reml = MixedModelREML((z, ScalarMatrix(5)), R=ScalarMatrix(n))
 reml.blue(y, x, torch.zeros(2))
 
 
-# In[3]:
+# In[4]:
 
 
 import torch
@@ -53,7 +58,7 @@ reml = MixedModelREML((z, ScalarMatrix(5)), R=ScalarMatrix(n))
 reml.cov_blue(x, torch.zeros(2))
 
 
-# In[4]:
+# In[5]:
 
 
 import torch
@@ -68,7 +73,7 @@ reml = MixedModelREML((z, ScalarMatrix(5)), R=ScalarMatrix(n))
 reml.var_blue(x, torch.zeros(2))
 
 
-# In[5]:
+# In[6]:
 
 
 import torch
@@ -84,7 +89,7 @@ c11, c12, c21, c22 = reml.c_inverse_blocks(x, torch.zeros(2))
 print(c11.shape, c12.shape, c21.shape, c22.shape)
 
 
-# In[6]:
+# In[7]:
 
 
 import torch
@@ -100,7 +105,7 @@ reml = MixedModelREML((z, ScalarMatrix(5)), R=ScalarMatrix(n))
 reml.blup(y, x, torch.zeros(2))
 
 
-# In[7]:
+# In[8]:
 
 
 import torch
@@ -115,7 +120,7 @@ reml = MixedModelREML((z, ScalarMatrix(5)), R=ScalarMatrix(n))
 reml.cov_blup(x, torch.zeros(2))
 
 
-# In[8]:
+# In[9]:
 
 
 import torch
@@ -130,7 +135,7 @@ reml = MixedModelREML((z, ScalarMatrix(5)), R=ScalarMatrix(n))
 reml.var_blup(x, torch.zeros(2))
 
 
-# In[9]:
+# In[10]:
 
 
 import torch
@@ -151,7 +156,7 @@ reml = MixedModelREML(
 reml.blup_per_term(y, x, torch.zeros(3))
 
 
-# In[10]:
+# In[11]:
 
 
 import torch
@@ -171,7 +176,7 @@ reml = MixedModelREML(
 reml.cov_blup_per_term(x, torch.zeros(3))
 
 
-# In[11]:
+# In[12]:
 
 
 import torch
@@ -191,7 +196,7 @@ reml = MixedModelREML(
 reml.var_blup_per_term(x, torch.zeros(3))
 
 
-# In[12]:
+# In[13]:
 
 
 import torch
@@ -207,7 +212,7 @@ reml = MixedModelREML((z, ScalarMatrix(5)), R=ScalarMatrix(n))
 reml.predict(y, x, torch.zeros(2))
 
 
-# In[13]:
+# In[14]:
 
 
 import torch
@@ -228,7 +233,7 @@ z_new = z.transform(["g0", "new_group"])
 reml.predict_new(x_new, z_new)
 
 
-# In[14]:
+# In[15]:
 
 
 import torch
@@ -245,7 +250,7 @@ reml.predict(y, x, torch.zeros(2))
 reml.residual(y, x, torch.zeros(2))
 
 
-# In[15]:
+# In[16]:
 
 
 import torch
@@ -263,7 +268,7 @@ names, values = reml.get_free_params("best")
 names, values
 
 
-# In[16]:
+# In[17]:
 
 
 import torch
@@ -281,7 +286,7 @@ model_scale = reml.build_params(torch.zeros(2), trans=True)
 raw, model_scale
 
 
-# In[17]:
+# In[18]:
 
 
 import torch

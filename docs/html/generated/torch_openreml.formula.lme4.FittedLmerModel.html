@@ -9,10 +9,10 @@
         <title>torch_openreml.formula.lme4.FittedLmerModel - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -569,7 +569,6 @@ names. A fixed-only model returns an empty dictionary.</p>
 
 <span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">ranef</span><span class="p">()[</span><span class="s2">&quot;gen&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">ranef</span><span class="p">()[</span><span class="s2">&quot;rep:block&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -580,7 +579,18 @@ names. A fixed-only model returns an empty dictionary.</p>
 2  G03    -0.784561
 3  G04     0.006125
 4  G05     0.474949
-  rep block  (Intercept)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">ranef</span><span class="p">()[</span><span class="s2">&quot;rep:block&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>  rep block  (Intercept)
 0  R1    B1     0.123136
 1  R1    B2    -0.141225
 2  R1    B3    -0.150393
@@ -653,8 +663,8 @@ Gaussian normalisation constant omitted from the optimisation history:</p>
 </div>
 <p>Each fixed-effect t ratio is the estimate divided by its standard
 error. The standard error is the square root of the corresponding
-diagonal entry of <a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.vcov" title="torch_openreml.formula.lme4.FittedLmerModel.vcov"><code class="xref py py-meth docutils literal notranslate"><span class="pre">vcov()</span></code></a>. The summary does not assign
-denominator degrees of freedom or p-values.</p>
+diagonal entry of <a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.vcov" title="torch_openreml.formula.lme4.FittedLmerModel.vcov"><code class="xref py py-meth docutils literal notranslate"><span class="pre">vcov()</span></code></a>. The summary reports the t ratio
+only; it does not compute p-values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Printable summary with named tables and fit statistics.
@@ -674,16 +684,34 @@ you can export them with <code class="docutils literal notranslate"><span class=
 <span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
 <span class="n">report</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">convergence</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">fit_statistics</span><span class="p">[</span><span class="s2">&quot;restricted_log_likelihood&quot;</span><span class="p">])</span>
-<span class="n">report</span><span class="o">.</span><span class="n">fixed_effects</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;method&#39;: &#39;cform&#39;, &#39;converged&#39;: True, &#39;iterations&#39;: 5}
--46.59690868473581
 </pre></div>
 </div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">fit_statistics</span><span class="p">[</span><span class="s2">&quot;restricted_log_likelihood&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>-46.59690868473581
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span><span class="o">.</span><span class="n">fixed_effects</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
 <div class="output text_html"><div>
 <style scoped>
     .dataframe tbody tr th:only-of-type {

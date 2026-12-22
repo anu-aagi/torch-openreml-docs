@@ -8,7 +8,7 @@
         <title>torch_openreml.mixed_model_reml - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=56b1aa1a" />
@@ -491,6 +491,9 @@
 <span class="sd">        reml = MixedModelREML(group=(z, ScalarMatrix(20)))</span>
 <span class="sd">        names, estimates = reml.optimize(y, x)</span>
 <span class="sd">        print(reml.is_converged())</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
 <span class="sd">        reml.blup_per_term()[&quot;group&quot;]</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 

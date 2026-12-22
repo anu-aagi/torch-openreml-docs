@@ -19,10 +19,15 @@ from torch_openreml.example_data import john_alpha
 
 fit = lmer("yield ~ rep + (1 | gen) + (1 | rep:block)", john_alpha)
 print(fit.ranef()["gen"].head())
-print(fit.ranef()["rep:block"].head())
 
 
 # In[3]:
+
+
+print(fit.ranef()["rep:block"].head())
+
+
+# In[4]:
 
 
 from torch_openreml import lmer
@@ -31,11 +36,21 @@ from torch_openreml.example_data import john_alpha
 fit = lmer("yield ~ rep + (1 | gen) + (1 | rep:block)", john_alpha)
 report = fit.summary()
 print(report.convergence)
+
+
+# In[5]:
+
+
 print(report.fit_statistics["restricted_log_likelihood"])
+
+
+# In[6]:
+
+
 report.fixed_effects
 
 
-# In[4]:
+# In[7]:
 
 
 from torch_openreml import lmer

@@ -9,7 +9,7 @@
         <title>torch_openreml.formula.lme4.DesignInfo - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
@@ -400,13 +400,23 @@ reduction. Initially empty.</p></li>
 <span class="n">design</span> <span class="o">=</span> <span class="n">LmerModel</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen)&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">john_alpha</span><span class="p">)</span>
 <span class="n">info</span> <span class="o">=</span> <span class="n">design</span><span class="o">.</span><span class="n">fixed_info</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">levels</span><span class="p">[</span><span class="s2">&quot;rep&quot;</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">column_names</span><span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">term_slices</span><span class="p">[</span><span class="s2">&quot;rep&quot;</span><span class="p">]])</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>(&#39;R1&#39;, &#39;R2&#39;, &#39;R3&#39;)
-(&#39;repR2&#39;, &#39;repR3&#39;)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">column_names</span><span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">term_slices</span><span class="p">[</span><span class="s2">&quot;rep&quot;</span><span class="p">]])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>(&#39;repR2&#39;, &#39;repR3&#39;)
 </pre></div>
 </div>
 </div>

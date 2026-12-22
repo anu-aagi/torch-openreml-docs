@@ -8,7 +8,7 @@
         <title>torch_openreml.formula.lme4.parser - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=56b1aa1a" />
@@ -566,7 +566,13 @@
 
 <span class="sd">        spec = parse_formula(&quot;y ~ a*b + (1 | g/h)&quot;)</span>
 <span class="sd">        print(spec.fixed.terms)</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
 <span class="sd">        print([term.group for term in spec.random])</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
 <span class="sd">        print([term.label for term in parse_formula(&quot;y ~ x + (x || g)&quot;).random])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">parser</span> <span class="o">=</span> <span class="n">_Parser</span><span class="p">(</span><span class="n">_tokenize</span><span class="p">(</span><span class="n">formula</span><span class="p">))</span>

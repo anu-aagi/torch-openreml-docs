@@ -75,10 +75,15 @@ from torch_openreml.covariance import Sum, ScalarMatrix
 x = Sum(ScalarMatrix(2), ScalarMatrix(2))
 v_groups = x.build_operands(torch.tensor([1.0, 2.0]))
 print(v_groups[0])
-print(v_groups[1])
 
 
 # In[11]:
+
+
+print(v_groups[1])
+
+
+# In[12]:
 
 
 import torch
@@ -89,13 +94,13 @@ op = Sum(inner=BlockDiagonal(DiagonalMatrix(2), ScalarMatrix(2)),
 nodes = op.walk(torch.tensor([0.0, 0.5, 1.0, 0.5]))
 
 
-# In[12]:
+# In[13]:
 
 
 [(path, operand, free_params) for path, operand, free_params in nodes]
 
 
-# In[13]:
+# In[14]:
 
 
 import torch
@@ -106,25 +111,25 @@ op = Sum(inner=BlockDiagonal(DiagonalMatrix(2), ScalarMatrix(2)),
 results = op.tree(torch.tensor([0.0, 0.5, 1.0, 0.5]))
 
 
-# In[14]:
+# In[15]:
 
 
 results
 
 
-# In[15]:
+# In[16]:
 
 
 results["inner/op_0"]
 
 
-# In[16]:
+# In[17]:
 
 
 op.free_param_tree(torch.tensor([0.0, 0.5, 1.0, 0.5]))
 
 
-# In[17]:
+# In[18]:
 
 
 import torch
@@ -135,13 +140,13 @@ op = Sum(inner=BlockDiagonal(DiagonalMatrix(2), ScalarMatrix(2)),
 free_params_by_path = op.free_param_tree(torch.tensor([0.0, 0.5, 1.0, 0.5]))
 
 
-# In[18]:
+# In[19]:
 
 
 free_params_by_path["inner"]
 
 
-# In[19]:
+# In[20]:
 
 
 import torch
@@ -152,19 +157,19 @@ op = Sum(inner=BlockDiagonal(DiagonalMatrix(2), ScalarMatrix(2)),
 grads = op.grad_tree(torch.tensor([0.0, 0.5, 1.0, 0.5]))
 
 
-# In[20]:
+# In[21]:
 
 
 grads["inner/op_0"]
 
 
-# In[21]:
+# In[22]:
 
 
 grads["inner"][1]
 
 
-# In[22]:
+# In[23]:
 
 
 import torch
@@ -173,12 +178,27 @@ from torch_openreml.covariance import Sum, ScalarMatrix
 x = Sum(ScalarMatrix(2), ScalarMatrix(2))
 grad_groups, grad_name_groups = x.operands_grad(torch.tensor([1.0, 2.0]))
 print(grad_groups[0])
+
+
+# In[24]:
+
+
 print(grad_groups[1])
+
+
+# In[25]:
+
+
 print(grad_name_groups[0])
+
+
+# In[26]:
+
+
 print(grad_name_groups[1])
 
 
-# In[23]:
+# In[27]:
 
 
 import torch
@@ -187,10 +207,15 @@ from torch_openreml.covariance import ScalarMatrix, Sum
 x = Sum(ScalarMatrix(2), ScalarMatrix(2))
 inverses = x.operands_manual_inverse(torch.tensor([1.0, 2.0]))
 print(inverses[0])
+
+
+# In[28]:
+
+
 print(inverses[1])
 
 
-# In[24]:
+# In[29]:
 
 
 import torch
@@ -199,5 +224,10 @@ from torch_openreml.covariance import ScalarMatrix, Sum
 x = Sum(ScalarMatrix(2), ScalarMatrix(2))
 factors = x.operands_manual_cholesky(torch.tensor([1.0, 2.0]))
 print(factors[0])
+
+
+# In[30]:
+
+
 print(factors[1])
 

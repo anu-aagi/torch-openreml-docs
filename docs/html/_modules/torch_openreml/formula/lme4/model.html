@@ -8,10 +8,10 @@
         <title>torch_openreml.formula.lme4.model - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -406,7 +406,13 @@
 <span class="sd">            model = LmerModel(&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;)</span>
 <span class="sd">            design = model.build(john_alpha)</span>
 <span class="sd">            print(design.fixed_info.column_names)</span>
+
+<span class="sd">        .. jupyter-execute::</span>
+
 <span class="sd">            print({k: z.shape for k, z in design.Z_terms.items()})</span>
+
+<span class="sd">        .. jupyter-execute::</span>
+
 <span class="sd">            fit = model.fit(john_alpha)</span>
 <span class="sd">            print(fit.is_converged())</span>
 <span class="sd">        &quot;&quot;&quot;</span>
@@ -606,7 +612,13 @@
 
 <span class="sd">        fit = lmer(&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;, john_alpha)</span>
 <span class="sd">        print(fit.summary())</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
 <span class="sd">        print(fit.ranef()[&quot;gen&quot;].head())</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
 <span class="sd">        fit.predict(john_alpha.head(3))</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">LmerModel</span><span class="p">(</span><span class="n">formula</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">rank_deficient</span><span class="o">=</span><span class="n">rank_deficient</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span></div>
@@ -766,6 +778,9 @@
 
 <span class="sd">            fit = lmer(&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;, john_alpha)</span>
 <span class="sd">            print(fit.ranef()[&quot;gen&quot;].head())</span>
+
+<span class="sd">        .. jupyter-execute::</span>
+
 <span class="sd">            print(fit.ranef()[&quot;rep:block&quot;].head())</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">groups</span> <span class="o">=</span> <span class="p">{}</span>
@@ -861,8 +876,8 @@
 
 <span class="sd">        Each fixed-effect t ratio is the estimate divided by its standard</span>
 <span class="sd">        error. The standard error is the square root of the corresponding</span>
-<span class="sd">        diagonal entry of :meth:`vcov`. The summary does not assign</span>
-<span class="sd">        denominator degrees of freedom or p-values.</span>
+<span class="sd">        diagonal entry of :meth:`vcov`. The summary reports the t ratio</span>
+<span class="sd">        only; it does not compute p-values.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            LmerSummary: Printable summary with named tables and fit statistics.</span>
@@ -879,7 +894,13 @@
 <span class="sd">            fit = lmer(&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;, john_alpha)</span>
 <span class="sd">            report = fit.summary()</span>
 <span class="sd">            print(report.convergence)</span>
+
+<span class="sd">        .. jupyter-execute::</span>
+
 <span class="sd">            print(report.fit_statistics[&quot;restricted_log_likelihood&quot;])</span>
+
+<span class="sd">        .. jupyter-execute::</span>
+
 <span class="sd">            report.fixed_effects</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">fixed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fixef</span><span class="p">()</span>

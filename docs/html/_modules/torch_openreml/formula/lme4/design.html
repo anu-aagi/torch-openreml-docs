@@ -8,7 +8,7 @@
         <title>torch_openreml.formula.lme4.design - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=56b1aa1a" />
@@ -464,6 +464,9 @@
 <span class="sd">        design = LmerModel(&quot;yield ~ rep + (1 | gen)&quot;).build(john_alpha)</span>
 <span class="sd">        info = design.fixed_info</span>
 <span class="sd">        print(info.levels[&quot;rep&quot;])</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
 <span class="sd">        print(info.column_names[info.term_slices[&quot;rep&quot;]])</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 

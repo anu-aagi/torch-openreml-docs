@@ -9,7 +9,7 @@
         <title>torch_openreml.MixedModelREML - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
@@ -440,7 +440,6 @@ The keywords <code class="docutils literal notranslate"><span class="pre">R</spa
 <span class="n">reml</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">(</span><span class="n">group</span><span class="o">=</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">ScalarMatrix</span><span class="p">(</span><span class="mi">20</span><span class="p">)))</span>
 <span class="n">names</span><span class="p">,</span> <span class="n">estimates</span> <span class="o">=</span> <span class="n">reml</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">reml</span><span class="o">.</span><span class="n">is_converged</span><span class="p">())</span>
-<span class="n">reml</span><span class="o">.</span><span class="n">blup_per_term</span><span class="p">()[</span><span class="s2">&quot;group&quot;</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
@@ -448,6 +447,15 @@ The keywords <code class="docutils literal notranslate"><span class="pre">R</spa
 <div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>True
 </pre></div>
 </div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">reml</span><span class="o">.</span><span class="n">blup_per_term</span><span class="p">()[</span><span class="s2">&quot;group&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
 <div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([-1.5611, -1.4236, -0.4000, -0.8361,  0.2296, -1.6511, -0.8015,  1.3557,
          0.3508, -0.3882,  1.2098,  0.1886,  0.9270,  1.3326,  0.2321, -1.6285,
          0.6162,  0.6303,  1.5245,  0.0930])
