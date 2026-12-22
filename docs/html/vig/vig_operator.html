@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Random-Intercept Models" href="vig_random_intercept.html"><link rel="prev" title="The Matrix Interface" href="vig_matrix.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>The Operator Interface - torch-openreml 1.1.0 documentation</title>
+        <title>The Operator Interface - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">torch-openreml 1.1.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">torch-openreml 1.1.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -185,7 +185,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">torch-openreml 1.1.0 documentation</span>
+  <span class="sidebar-brand-text">torch-openreml 1.1.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,6 +195,7 @@
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="../vig.html">Vignettes</a><input aria-label="Toggle navigation of Vignettes" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="vig_formula.html">Fitting Mixed Models with Formulas</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_mixed_model_reml.html">Introduction to Mixed Model REML Estimation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_matrix.html">The Matrix Interface</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">The Operator Interface</a></li>
@@ -210,16 +211,28 @@
 <li class="toctree-l1"><a class="reference internal" href="../r_user.html">For R Users</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tech.html">Technical Documentation</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/formula.html">Formula interfaces</a><input aria-label="Toggle navigation of Formula interfaces" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.lmer.html">torch_openreml.lmer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.LmerModel.html">torch_openreml.LmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.FittedLmerModel.html">torch_openreml.formula.lme4.FittedLmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html">torch_openreml.MixedModelREML</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.methods.CForm.html">torch_openreml.methods.CForm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.methods.Marginal.html">torch_openreml.methods.Marginal</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Matrix.html">torch_openreml.covariance.Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.AR1Matrix.html">torch_openreml.covariance.AR1Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.CompoundSymmetricMatrix.html">torch_openreml.covariance.CompoundSymmetricMatrix</a></li>
@@ -238,7 +251,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Operator.html">torch_openreml.covariance.Operator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.BlockDiagonal.html">torch_openreml.covariance.BlockDiagonal</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.HadamardProduct.html">torch_openreml.covariance.HadamardProduct</a></li>
@@ -253,11 +266,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Stack.html">torch_openreml.covariance.Stack</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Adapter.html">torch_openreml.covariance.Adapter</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.Transform.html">torch_openreml.covariance.transform.Transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformChain.html">torch_openreml.covariance.transform.TransformChain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformExp.html">torch_openreml.covariance.transform.TransformExp</a></li>
@@ -270,7 +283,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformSigmoid.html">torch_openreml.covariance.transform.TransformSigmoid</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
@@ -284,7 +297,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.loglik.html">torch_openreml.post.loglik</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utils</a><input aria-label="Toggle navigation of Utils" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utilities</a><input aria-label="Toggle navigation of Utilities" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.get_device.html">torch_openreml.utils.get_device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.get_dtype.html">torch_openreml.utils.get_dtype</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.numeric_to_design_matrix.html">torch_openreml.utils.numeric_to_design_matrix</a></li>
@@ -341,21 +354,18 @@
         <article role="main" id="furo-main-content">
           <section id="the-operator-interface">
 <span id="vig-operator"></span><h1>The Operator Interface<a class="headerlink" href="#the-operator-interface" title="Link to this heading">¶</a></h1>
-<p>A single matrix class describes one covariance structure. An
-<a class="reference internal" href="../generated/torch_openreml.covariance.Operator.html#torch_openreml.covariance.Operator" title="torch_openreml.covariance.Operator"><code class="xref py py-class docutils literal notranslate"><span class="pre">Operator</span></code></a> builds a matrix from other
-matrices. It is itself a
-<a class="reference internal" href="../generated/torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a>, so it has the same
-<code class="docutils literal notranslate"><span class="pre">shape</span></code>, parameters, <code class="docutils literal notranslate"><span class="pre">build_params</span></code>, <code class="docutils literal notranslate"><span class="pre">grad</span></code>, and inverse interface
-as any other matrix.</p>
-<p>This page assumes the interface introduced in <a class="reference internal" href="vig_matrix.html#vig-matrix"><span class="std std-ref">The Matrix Interface</span></a>. It is
-about the generic behaviour of an operator, not a catalogue of the
-concrete operators. <code class="docutils literal notranslate"><span class="pre">Sum</span></code> and <code class="docutils literal notranslate"><span class="pre">BlockDiagonal</span></code> appear below only as
-vehicles for that behaviour; the same interface applies to every
-operator.</p>
-<section id="a-first-composite">
-<h2>A first composite<a class="headerlink" href="#a-first-composite" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">Sum</span></code> adds operands of the same shape. Its result is easy to read,
-which makes it a convenient first composite:</p>
+<p>An <a class="reference internal" href="../generated/torch_openreml.covariance.Operator.html#torch_openreml.covariance.Operator" title="torch_openreml.covariance.Operator"><code class="xref py py-class docutils literal notranslate"><span class="pre">Operator</span></code></a> combines several
+matrices into one. For example, <code class="docutils literal notranslate"><span class="pre">Sum</span></code> adds the covariance contributions
+from different sources of variation. <code class="docutils literal notranslate"><span class="pre">BlockDiagonal</span></code> places independent
+groups of effects in separate blocks along the diagonal.</p>
+<p>Every operator is also a <a class="reference internal" href="../generated/torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a>.
+You can inspect its shape, build its parameters, calculate derivatives
+and request an inverse using the methods introduced in <a class="reference internal" href="vig_matrix.html#vig-matrix"><span class="std std-ref">The Matrix Interface</span></a>.</p>
+<section id="add-two-covariance-matrices">
+<h2>Add two covariance matrices<a class="headerlink" href="#add-two-covariance-matrices" title="Link to this heading">¶</a></h2>
+<p>Here <code class="docutils literal notranslate"><span class="pre">Sum</span></code> adds two matrices of the same shape. The genetic component
+has one shared variance. The environmental component has three separate
+variances, one for each diagonal entry.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
@@ -391,15 +401,14 @@ shape: (3, 3)
 </div>
 </div>
 </div>
-<p>The operator has one parameter namespace per operand. <code class="docutils literal notranslate"><span class="pre">genetic</span></code>
-contributes <code class="docutils literal notranslate"><span class="pre">genetic/sigma^2</span></code>; <code class="docutils literal notranslate"><span class="pre">environment</span></code> contributes
-<code class="docutils literal notranslate"><span class="pre">environment/sigma^2_0</span></code>, <code class="docutils literal notranslate"><span class="pre">environment/sigma^2_1</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">environment/sigma^2_2</span></code>. At the default values both matrices are
-identity, so the sum is <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">I</span></code>.</p>
-<p>The operator’s shape is resolved when it is built. Calling it before
-reading <code class="docutils literal notranslate"><span class="pre">shape</span></code> avoids an empty placeholder.</p>
-<p><code class="docutils literal notranslate"><span class="pre">build_params</span></code> behaves exactly as it does for a single matrix, except
-that the names are namespaced:</p>
+<p>The names show where each parameter comes from. The genetic variance
+is <code class="docutils literal notranslate"><span class="pre">genetic/sigma^2</span></code>. The three environmental variances are
+<code class="docutils literal notranslate"><span class="pre">environment/sigma^2_0</span></code>, <code class="docutils literal notranslate"><span class="pre">environment/sigma^2_1</span></code> and
+<code class="docutils literal notranslate"><span class="pre">environment/sigma^2_2</span></code>. Both matrices default to the identity, so
+the sum has twos on the diagonal and zeros elsewhere.</p>
+<p>Call <code class="docutils literal notranslate"><span class="pre">op(theta)</span></code> before inspecting <code class="docutils literal notranslate"><span class="pre">op.shape</span></code>. The first call
+determines the dimensions of the result.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">out_format=&quot;dict&quot;</span></code> to see each value alongside its full name.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">op</span><span class="o">.</span><span class="n">build_params</span><span class="p">(</span><span class="n">theta</span><span class="p">,</span> <span class="n">out_format</span><span class="o">=</span><span class="s2">&quot;dict&quot;</span><span class="p">)</span>
@@ -415,8 +424,9 @@ that the names are namespaced:</p>
 </div>
 </div>
 </div>
-<p>The free parameters are concatenated in operand order. Inside <code class="docutils literal notranslate"><span class="pre">Sum</span></code>,
-that order is the order in which the operands were written.</p>
+<p>The parameter vector follows the order of the inputs to <code class="docutils literal notranslate"><span class="pre">Sum</span></code>.
+Here the genetic variance comes first, followed by the three
+environmental variances.</p>
 </section>
 <section id="operands-and-names">
 <h2>Operands and names<a class="headerlink" href="#operands-and-names" title="Link to this heading">¶</a></h2>
@@ -436,8 +446,8 @@ or positionally. Positional operands receive the names <code class="docutils lit
 </div>
 </div>
 </div>
-<p>Keyword names are the readable form, and a single dictionary is
-equivalent to keywords:</p>
+<p>Naming the inputs makes the parameter names easier to read. You can
+pass the names as keywords or use a dictionary.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">named</span> <span class="o">=</span> <span class="n">Sum</span><span class="p">({</span><span class="s2">&quot;left&quot;</span><span class="p">:</span> <span class="n">ScalarMatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="s2">&quot;right&quot;</span><span class="p">:</span> <span class="n">DiagonalMatrix</span><span class="p">(</span><span class="mi">2</span><span class="p">)})</span>
@@ -479,7 +489,10 @@ tensor([[2., 0.],
 </section>
 <section id="one-dtype-and-device">
 <h2>One dtype and device<a class="headerlink" href="#one-dtype-and-device" title="Link to this heading">¶</a></h2>
-<p>The composite resolves a single dtype and device for all operands. Explicitly supplied input parameters take precedence. Otherwise, the matrix operands’ defaults are used. Fixed tensors are then cast to match the resolved dtype and device:</p>
+<p>All inputs must share one data type and device. If you supply a
+parameter tensor, its data type and device determine those of the
+result. Otherwise, the operator uses the matrix defaults. It converts
+fixed tensors to match.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mixed</span> <span class="o">=</span> <span class="n">Sum</span><span class="p">(</span>
@@ -537,9 +550,10 @@ extra            ScalarMatrix           tensor([0.500])
 </div>
 </div>
 </div>
-<p>The root receives all four parameters. Each child receives only its own
-slice, in operand order. <code class="docutils literal notranslate"><span class="pre">tree</span></code> evaluates every node and uses the same
-paths as keys:</p>
+<p>The outer <code class="docutils literal notranslate"><span class="pre">Sum</span></code> receives all four parameters. The inner
+<code class="docutils literal notranslate"><span class="pre">BlockDiagonal</span></code> receives the first three, and <code class="docutils literal notranslate"><span class="pre">extra</span></code> receives the
+last one. Use <code class="docutils literal notranslate"><span class="pre">tree</span></code> to evaluate the matrices and look them up by
+the paths shown by <code class="docutils literal notranslate"><span class="pre">walk</span></code>.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">results</span> <span class="o">=</span> <span class="n">nested</span><span class="o">.</span><span class="n">tree</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
@@ -557,14 +571,13 @@ tensor([[1.000, 0.000],
 </div>
 </div>
 </div>
-<p>Only nested operators are descended into. A plain matrix is a leaf, even
-if it contains its own internal structure.</p>
+<p>The tree shows the inputs of each nested operator. It stops at
+individual matrices, even if they use other matrices internally.</p>
 </section>
 <section id="gradients">
 <h2>Gradients<a class="headerlink" href="#gradients" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">grad</span></code> works on the composite as a whole. The parameter names and the
-first dimension of the Jacobian follow the same namespaced order as
-<code class="docutils literal notranslate"><span class="pre">free_param_names</span></code>:</p>
+<p>Call <code class="docutils literal notranslate"><span class="pre">grad</span></code> to see how the result changes with each free parameter.
+The derivative matrices follow the same order as <code class="docutils literal notranslate"><span class="pre">free_param_names</span></code>.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">grad</span><span class="p">,</span> <span class="n">names</span> <span class="o">=</span> <span class="n">op</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
@@ -649,7 +662,7 @@ Jacobian has shape <code class="docutils literal notranslate"><span class="pre">
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">The Operator Interface</a><ul>
-<li><a class="reference internal" href="#a-first-composite">A first composite</a></li>
+<li><a class="reference internal" href="#add-two-covariance-matrices">Add two covariance matrices</a></li>
 <li><a class="reference internal" href="#operands-and-names">Operands and names</a></li>
 <li><a class="reference internal" href="#one-dtype-and-device">One dtype and device</a></li>
 <li><a class="reference internal" href="#the-operator-tree">The operator tree</a></li>
@@ -665,7 +678,7 @@ Jacobian has shape <code class="docutils literal notranslate"><span class="pre">
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=58fbf978"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

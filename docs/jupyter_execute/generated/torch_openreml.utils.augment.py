@@ -4,10 +4,11 @@
 # In[1]:
 
 
-import torch
-from torch_openreml.utils import augment
+from torch_openreml.covariance import DummyMatrix
+from torch_openreml.utils import augment, numeric_to_design_matrix
 
-x1 = torch.ones(4, 2)
-x2 = torch.zeros(4, 3)
-augment(x1, x2)
+# The three plots have both a rainfall measurement and a soil type.
+rainfall = numeric_to_design_matrix([45, 38, 52])
+soil = DummyMatrix(["clay", "sand", "clay"])
+augment(rainfall, soil())
 

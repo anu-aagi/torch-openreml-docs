@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Nonlinear Design Matrices" href="vig_nonlinear_design.html"><link rel="prev" title="Random Effects with a Known Covariance" href="vig_known_covariance.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Linear and Quadratic Kernel Models - torch-openreml 1.1.0 documentation</title>
+        <title>Linear and Quadratic Kernel Models - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">torch-openreml 1.1.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">torch-openreml 1.1.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -185,7 +185,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">torch-openreml 1.1.0 documentation</span>
+  <span class="sidebar-brand-text">torch-openreml 1.1.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,6 +195,7 @@
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="../vig.html">Vignettes</a><input aria-label="Toggle navigation of Vignettes" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="vig_formula.html">Fitting Mixed Models with Formulas</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_mixed_model_reml.html">Introduction to Mixed Model REML Estimation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_matrix.html">The Matrix Interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_operator.html">The Operator Interface</a></li>
@@ -210,16 +211,28 @@
 <li class="toctree-l1"><a class="reference internal" href="../r_user.html">For R Users</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tech.html">Technical Documentation</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/formula.html">Formula interfaces</a><input aria-label="Toggle navigation of Formula interfaces" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.lmer.html">torch_openreml.lmer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.LmerModel.html">torch_openreml.LmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.FittedLmerModel.html">torch_openreml.formula.lme4.FittedLmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html">torch_openreml.MixedModelREML</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.methods.CForm.html">torch_openreml.methods.CForm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.methods.Marginal.html">torch_openreml.methods.Marginal</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Matrix.html">torch_openreml.covariance.Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.AR1Matrix.html">torch_openreml.covariance.AR1Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.CompoundSymmetricMatrix.html">torch_openreml.covariance.CompoundSymmetricMatrix</a></li>
@@ -238,7 +251,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Operator.html">torch_openreml.covariance.Operator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.BlockDiagonal.html">torch_openreml.covariance.BlockDiagonal</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.HadamardProduct.html">torch_openreml.covariance.HadamardProduct</a></li>
@@ -253,11 +266,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Stack.html">torch_openreml.covariance.Stack</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Adapter.html">torch_openreml.covariance.Adapter</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.Transform.html">torch_openreml.covariance.transform.Transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformChain.html">torch_openreml.covariance.transform.TransformChain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformExp.html">torch_openreml.covariance.transform.TransformExp</a></li>
@@ -270,7 +283,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformSigmoid.html">torch_openreml.covariance.transform.TransformSigmoid</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
@@ -284,7 +297,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.loglik.html">torch_openreml.post.loglik</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utils</a><input aria-label="Toggle navigation of Utils" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utilities</a><input aria-label="Toggle navigation of Utilities" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.get_device.html">torch_openreml.utils.get_device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.get_dtype.html">torch_openreml.utils.get_dtype</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.numeric_to_design_matrix.html">torch_openreml.utils.numeric_to_design_matrix</a></li>
@@ -341,11 +354,10 @@
         <article role="main" id="furo-main-content">
           <section id="linear-and-quadratic-kernel-models">
 <span id="vig-kernel-linear-quadratic"></span><h1>Linear and Quadratic Kernel Models<a class="headerlink" href="#linear-and-quadratic-kernel-models" title="Link to this heading">¶</a></h1>
-<p>A kernel model treats the genetic values as a random effect whose
-covariance is a kernel matrix. The simplest kernel is the linear
-kernel, which is equivalent to an additive marker-effect model. A
-quadratic kernel adds pairwise marker products, so it can capture
-non-additive interaction effects.</p>
+<p>A genomic kernel describes how closely genotypes are related based
+on their marker scores. We use it to model the covariance of their
+genetic values. A linear kernel captures additive marker effects.
+A quadratic kernel also captures interactions between markers.</p>
 <p>Both models can be written as</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
@@ -360,9 +372,12 @@ non-additive interaction effects.</p>
 \qquad
 \boldsymbol{R} = \sigma_e^2 \boldsymbol{I}.\]</div>
 </div>
-<p>The linear kernel is the standard VanRaden genomic relationship
-matrix. Starting from the raw marker matrix <span class="math notranslate nohighlight">\(\boldsymbol{M}\)</span>,
-convert the allele scores to dosages and centre them:</p>
+<p>We use the VanRaden genomic relationship matrix for the linear kernel.
+Each row of <span class="math notranslate nohighlight">\(\boldsymbol{M}\)</span> represents one genotype and each
+column represents one marker. Add one to convert the raw scores to
+dosages, then subtract the mean dosage of each marker. In the kernel
+calculation, <span class="math notranslate nohighlight">\(\boldsymbol{Z}\)</span> denotes these centred dosages.
+Later, <code class="docutils literal notranslate"><span class="pre">Z_obs</span></code> will link the observations to their genotypes.</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\boldsymbol{D} = \boldsymbol{M} + 1,
@@ -387,11 +402,10 @@ definition.</p>
 <div class="math notranslate nohighlight">
 \[\boldsymbol{K}_2 = \boldsymbol{K}_1 \odot \boldsymbol{K}_1.\]</div>
 </div>
-<p>The quadratic kernel includes the squared marker terms and all
-pairwise products between markers. It is a single variance component:
-the model does not estimate one parameter per marker pair. No
-normalization of <span class="math notranslate nohighlight">\(\boldsymbol{K}_2\)</span> is needed; the variance
-component absorbs its scale.</p>
+<p>Squaring the entries of the linear kernel includes both squared
+marker terms and products of marker pairs. One variance component
+scales the entire quadratic kernel, so we can use
+<span class="math notranslate nohighlight">\(\boldsymbol{K}_2\)</span> directly without normalising it.</p>
 <section id="simulate-the-data">
 <h2>Simulate the data<a class="headerlink" href="#simulate-the-data" title="Link to this heading">¶</a></h2>
 <p>The example uses 100 genotypes from the Roseworthy 2014 field trial.
@@ -439,8 +453,8 @@ authors do not endorse this derived work. The docstring of
 <code class="docutils literal notranslate"><span class="pre">load_wheat_marker_100</span></code> records the attribution and the list of
 modifications.</p>
 </div>
-<p>The raw marker scores are converted to dosages, centred, and divided
-by the standard VanRaden denominator.</p>
+<p>Convert the marker scores to dosages and centre each marker column.
+Then divide the matrix of cross-products by the VanRaden denominator.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">genotype</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;genotype&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
@@ -576,9 +590,10 @@ residual, all on the VanRaden kernel scales.</p>
 </table>
 </div></div></div>
 </div>
-<p>The random-effects design has one indicator column per genotype. Each
-row of <code class="docutils literal notranslate"><span class="pre">Z_obs</span></code> selects the genetic value of the genotype observed on
-that record.</p>
+<p>The design matrix <code class="docutils literal notranslate"><span class="pre">Z_obs</span></code> has 300 rows, one per observation,
+and 100 columns, one per genotype. The three observations of each
+genotype share the same genetic effect. The order of the columns must
+match the order of the genotypes in both kernels.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Z_obs</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">obs_genotype</span><span class="p">)()</span>
@@ -599,9 +614,9 @@ observations: 300
 </section>
 <section id="fit-the-linear-kernel-only">
 <h2>Fit the linear kernel only<a class="headerlink" href="#fit-the-linear-kernel-only" title="Link to this heading">¶</a></h2>
-<p>The linear model has one genetic variance component. <code class="docutils literal notranslate"><span class="pre">ScalarMatrix</span></code>
-takes the genotype labels directly, so its dimension matches the
-number of genotype columns in <code class="docutils literal notranslate"><span class="pre">Z_obs</span></code>.</p>
+<p>First fit a model with one genetic variance component. Passing
+<code class="docutils literal notranslate"><span class="pre">obs_genotype</span></code> to <code class="docutils literal notranslate"><span class="pre">ScalarMatrix</span></code> counts the 100 distinct genotypes,
+so the scale matrix has the same dimensions as the linear kernel.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G_linear</span> <span class="o">=</span> <span class="n">Product</span><span class="p">(</span>
@@ -628,8 +643,9 @@ it absorbs the interaction variance into the additive component.</p>
 </section>
 <section id="fit-the-linear-and-quadratic-kernels">
 <h2>Fit the linear and quadratic kernels<a class="headerlink" href="#fit-the-linear-and-quadratic-kernels" title="Link to this heading">¶</a></h2>
-<p>The joint model has two genetic variance components. Use <code class="docutils literal notranslate"><span class="pre">Sum</span></code> to add
-two <code class="docutils literal notranslate"><span class="pre">(Z,</span> <span class="pre">G)</span></code> blocks, each with its own scale.</p>
+<p>Now give each kernel its own variance component. <code class="docutils literal notranslate"><span class="pre">Product</span></code> scales
+each kernel and <code class="docutils literal notranslate"><span class="pre">Sum</span></code> adds the two scaled matrices to form <code class="docutils literal notranslate"><span class="pre">G_joint</span></code>.
+Both kernels use the same design matrix, <code class="docutils literal notranslate"><span class="pre">Z_obs</span></code>.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G_joint</span> <span class="o">=</span> <span class="n">Sum</span><span class="p">(</span>
@@ -684,12 +700,10 @@ gain: tensor(2.679)
 </div>
 </div>
 </div>
-<p>The joint model improves the log-likelihood by about 2.68 in this
-simulated sample. Because the two kernels are correlated and the
-quadratic component is weakly identified, one data set is not enough
-to estimate the interaction variance precisely. The important
-distinction is that the linear-only model has no parameter for the
-quadratic kernel.</p>
+<p>Adding the quadratic kernel increases the restricted log-likelihood
+by about 2.68 in this sample. The two kernels are correlated, so
+different combinations of the two variance estimates can give similar
+fits. This makes the interaction variance difficult to estimate precisely.</p>
 </section>
 </section>
 
@@ -771,7 +785,7 @@ quadratic kernel.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=58fbf978"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

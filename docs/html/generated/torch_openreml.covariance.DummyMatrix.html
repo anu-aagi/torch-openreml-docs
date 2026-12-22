@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="torch_openreml.covariance.EqualEntryMatrix" href="torch_openreml.covariance.EqualEntryMatrix.html"><link rel="prev" title="torch_openreml.covariance.DiagonalMatrix" href="torch_openreml.covariance.DiagonalMatrix.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>torch_openreml.covariance.DummyMatrix - torch-openreml 1.1.0 documentation</title>
+        <title>torch_openreml.covariance.DummyMatrix - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">torch-openreml 1.1.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">torch-openreml 1.1.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -185,7 +185,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">torch-openreml 1.1.0 documentation</span>
+  <span class="sidebar-brand-text">torch-openreml 1.1.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,6 +195,7 @@
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../vig.html">Vignettes</a><input aria-label="Toggle navigation of Vignettes" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_formula.html">Fitting Mixed Models with Formulas</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vig/vig_mixed_model_reml.html">Introduction to Mixed Model REML Estimation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vig/vig_matrix.html">The Matrix Interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vig/vig_operator.html">The Operator Interface</a></li>
@@ -210,16 +211,28 @@
 <li class="toctree-l1"><a class="reference internal" href="../r_user.html">For R Users</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tech.html">Technical Documentation</a></li>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="../api.html">API Reference</a><input aria-label="Toggle navigation of API Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/formula.html">Formula interfaces</a><input aria-label="Toggle navigation of Formula interfaces" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.lmer.html">torch_openreml.lmer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.LmerModel.html">torch_openreml.LmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.FittedLmerModel.html">torch_openreml.formula.lme4.FittedLmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.MixedModelREML.html">torch_openreml.MixedModelREML</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.methods.CForm.html">torch_openreml.methods.CForm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.methods.Marginal.html">torch_openreml.methods.Marginal</a></li>
 </ul>
 </li>
-<li class="toctree-l2 current has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Matrix.html">torch_openreml.covariance.Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.AR1Matrix.html">torch_openreml.covariance.AR1Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.CompoundSymmetricMatrix.html">torch_openreml.covariance.CompoundSymmetricMatrix</a></li>
@@ -238,7 +251,7 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Operator.html">torch_openreml.covariance.Operator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.BlockDiagonal.html">torch_openreml.covariance.BlockDiagonal</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.HadamardProduct.html">torch_openreml.covariance.HadamardProduct</a></li>
@@ -253,11 +266,11 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Stack.html">torch_openreml.covariance.Stack</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Adapter.html">torch_openreml.covariance.Adapter</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.Transform.html">torch_openreml.covariance.transform.Transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformChain.html">torch_openreml.covariance.transform.TransformChain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformExp.html">torch_openreml.covariance.transform.TransformExp</a></li>
@@ -270,7 +283,7 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformSigmoid.html">torch_openreml.covariance.transform.TransformSigmoid</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
@@ -284,7 +297,7 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.loglik.html">torch_openreml.post.loglik</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utils</a><input aria-label="Toggle navigation of Utils" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utilities</a><input aria-label="Toggle navigation of Utilities" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.get_device.html">torch_openreml.utils.get_device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.get_dtype.html">torch_openreml.utils.get_dtype</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.numeric_to_design_matrix.html">torch_openreml.utils.numeric_to_design_matrix</a></li>
@@ -345,37 +358,49 @@
 <dt class="sig sig-object py" id="torch_openreml.covariance.DummyMatrix">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">torch_openreml.covariance.</span></span><span class="sig-name descname"><span class="pre">DummyMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lex_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drop_first</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drop_empty_cols</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/dummy_matrix.html#DummyMatrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.DummyMatrix" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a></p>
-<p>Fixed dummy matrix constructed from categorical input.</p>
-<div class="math-wrapper docutils container">
-<div class="math notranslate nohighlight">
-\[\symbf{V} = \symbf{X}\]</div>
-</div>
-<p>where <span class="math notranslate nohighlight">\(\symbf{X}\)</span> is constructed from <code class="docutils literal notranslate"><span class="pre">*args</span></code> at initialisation
-and remains fixed thereafter. This matrix has no trainable parameters,
-so <code class="xref py py-meth docutils literal notranslate"><span class="pre">grad()</span></code> always returns <code class="docutils literal notranslate"><span class="pre">(None,</span> <span class="pre">[])</span></code>.</p>
-<p><a class="reference internal" href="#torch_openreml.covariance.DummyMatrix.__call__" title="torch_openreml.covariance.DummyMatrix.__call__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__call__()</span></code></a> follows the dtype and the device of its input; when it
-receives none, the PyTorch default dtype and device are used.</p>
-<p><a class="reference internal" href="#torch_openreml.covariance.DummyMatrix.transform" title="torch_openreml.covariance.DummyMatrix.transform"><code class="xref py py-meth docutils literal notranslate"><span class="pre">transform()</span></code></a> encodes new observations onto the same columns, so a
-model fitted with this matrix can be predicted on categorical data it
-did not see.</p>
-<p>Initialize a fixed dummy matrix from numeric or categorical input.</p>
+<p>Encode categorical variables as columns of a design matrix.</p>
+<p>With one factor, each column represents a level. With several factors,
+each column represents a combination of levels. A row has a one in the
+matching column and zeros elsewhere. Inspect <code class="docutils literal notranslate"><span class="pre">colnames</span></code> to check the
+column order. Use <a class="reference internal" href="#torch_openreml.covariance.DummyMatrix.transform" title="torch_openreml.covariance.DummyMatrix.transform"><code class="xref py py-meth docutils literal notranslate"><span class="pre">transform()</span></code></a> to encode new observations with
+the same columns.</p>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">DummyMatrix([&quot;A&quot;,</span> <span class="pre">&quot;B&quot;,</span> <span class="pre">&quot;A&quot;])</span></code> has three rows, one per
+observation, and two columns, one per group. The first and third
+observations both belong to group A, so their rows are identical.</p>
+<p>The matrix has no free parameters, so <code class="xref py py-meth docutils literal notranslate"><span class="pre">grad()</span></code> returns <code class="docutils literal notranslate"><span class="pre">(None,</span> <span class="pre">[])</span></code>.
+Pass an empty tensor to select the output dtype and device or omit it
+to use the PyTorch defaults.</p>
+<p>Supply one sequence of labels per factor.</p>
+<p>For example, in <code class="docutils literal notranslate"><span class="pre">DummyMatrix(rep,</span> <span class="pre">block)</span></code>, the first values of
+<code class="docutils literal notranslate"><span class="pre">rep</span></code> and <code class="docutils literal notranslate"><span class="pre">block</span></code> must describe the same plot. The same applies
+to the second plot and every plot that follows. If you supply
+pandas Series, their indexes are ignored.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>*args</strong> (<em>list</em><em>, </em><em>tuple</em><em>, or </em><em>pandas.Series</em>) – Input data. One or many lists
-of strings for categorical data.</p></li>
-<li><p><strong>levels</strong> (<em>list</em><em> or </em><em>tuple</em><em>, </em><em>optional</em>) – Levels of each list of strings.
-Defaults to a list of sorted unique elements in each list of
-strings.</p></li>
-<li><p><strong>lex_order</strong> (<em>bool</em><em>, </em><em>optional</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, the result columns are
-lexically ordered.</p></li>
-<li><p><strong>drop_first</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to drop the first column.
-Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
-<li><p><strong>drop_empty_cols</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to drop empty columns.</p></li>
+<li><p><strong>*args</strong> (<em>list</em><em>, </em><em>tuple</em><em> or </em><em>pandas.Series</em>) – One sequence of strings
+per factor. All sequences must have the same length and
+list the observations in the same order.</p></li>
+<li><p><strong>levels</strong> (<em>list</em><em> or </em><em>tuple</em><em>, </em><em>optional</em>) – One sequence of levels per factor.
+Defaults to the sorted unique values of each factor.</p></li>
+<li><p><strong>lex_order</strong> (<em>bool</em><em>, </em><em>optional</em>) – Sort level combinations alphabetically
+by factor (default). Set to <code class="docutils literal notranslate"><span class="pre">False</span></code> to follow the supplied
+level order.</p></li>
+<li><p><strong>drop_first</strong> (<em>bool</em><em>, </em><em>optional</em>) – Drop the first column to use its
+combination as a reference. Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>drop_empty_cols</strong> (<em>bool</em><em>, </em><em>optional</em>) – Remove columns containing only
+zeros. Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>TypeError</strong> – If any <code class="docutils literal notranslate"><span class="pre">args</span></code> is not a :class: list or tuple.</p>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If a factor is not a list, tuple or pandas Series.</p></li>
+<li><p><strong>ValueError</strong> – If the factors have different lengths.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Warns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeWarning</strong> – If a row contains a combination missing from
+<code class="docutils literal notranslate"><span class="pre">levels</span></code>. The row remains in the matrix with all entries zero.</p>
 </dd>
 </dl>
 <p>Example:</p>
@@ -437,7 +462,9 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">False</
 </div>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mat</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">rep</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[[</span><span class="s2">&quot;rep3&quot;</span><span class="p">,</span> <span class="s2">&quot;rep1&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;block1&quot;</span><span class="p">,</span> <span class="s2">&quot;block2&quot;</span><span class="p">]],</span> <span class="n">lex_order</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The supplied levels exclude rep2, so those rows trigger a warning.</span>
+<span class="n">levels</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">&quot;rep3&quot;</span><span class="p">,</span> <span class="s2">&quot;rep1&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;block1&quot;</span><span class="p">,</span> <span class="s2">&quot;block2&quot;</span><span class="p">]]</span>
+<span class="n">mat</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">rep</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="p">,</span> <span class="n">lex_order</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">mat</span><span class="o">.</span><span class="n">colnames</span><span class="p">)</span>
 </pre></div>
@@ -474,13 +501,13 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">False</
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.DummyMatrix.__call__" title="torch_openreml.covariance.DummyMatrix.__call__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__call__</span></code></a>([free_params])</p></td>
-<td><p>Return the dummy matrix, on the dtype and device of the input.</p></td>
+<td><p>Return a copy of the design matrix for the original observations.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">auto_grad</span></code>([free_params])</p></td>
-<td><p>Compute the Jacobian of <code class="xref py py-meth docutils literal notranslate"><span class="pre">build()</span></code> with respect to free parameters using automatic differentiation.</p></td>
+<td><p>Differentiate <a class="reference internal" href="#torch_openreml.covariance.DummyMatrix.__call__" title="torch_openreml.covariance.DummyMatrix.__call__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__call__()</span></code></a> with respect to each free parameter.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_params</span></code>([free_params, include_fixed, ...])</p></td>
-<td><p>Construct the full parameter tensor from free parameters.</p></td>
+<td><p>Prepare the parameter values used to construct the matrix.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">disable_cache</span></code>()</p></td>
 <td><p>Disable caching of intermediate computation results.</p></td>
@@ -495,7 +522,7 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">False</
 <td><p>Retrieve cached intermediate computation results if still valid.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad</span></code>([free_params])</p></td>
-<td><p>Compute the Jacobian of <a class="reference internal" href="#torch_openreml.covariance.DummyMatrix.__call__" title="torch_openreml.covariance.DummyMatrix.__call__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__call__()</span></code></a> with respect to trainable parameters.</p></td>
+<td><p>Return the derivative of the matrix with respect to each free parameter.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_cholesky</span></code>([free_params])</p></td>
 <td><p>Return the lower-triangular Cholesky factor from a closed form.</p></td>
@@ -510,7 +537,7 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">False</
 <td><p>Clear the intermediate computation cache.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_dim</span></code>(n)</p></td>
-<td><p>Resolve a matrix dimension from an integer or a vector of levels.</p></td>
+<td><p>Determine the matrix size from a number or a sequence of group labels.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_intermediates</span></code>(params, intermediates)</p></td>
 <td><p>Cache intermediate computation results keyed by the parameter values.</p></td>
@@ -522,7 +549,7 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">False</
 <td><p>Compute the element-wise derivative of the free parameter transforms.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.DummyMatrix.transform" title="torch_openreml.covariance.DummyMatrix.transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transform</span></code></a>(*args[, dtype, device])</p></td>
-<td><p>Build the design matrix of new observations from the fixed columns.</p></td>
+<td><p>Encode new observations using the original columns and their order.</p></td>
 </tr>
 </tbody>
 </table>
@@ -603,16 +630,12 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">False</
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.covariance.DummyMatrix.__call__">
 <span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/dummy_matrix.html#DummyMatrix.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.DummyMatrix.__call__" title="Link to this definition">¶</a></dt>
-<dd><p>Return the dummy matrix, on the dtype and device of the input.</p>
-<p>The dummy matrix has no parameters, so <code class="docutils literal notranslate"><span class="pre">free_params</span></code> carries no
-values: only its dtype and device are used. When it is omitted, the
-PyTorch default dtype and device are used.</p>
+<dd><p>Return a copy of the design matrix for the original observations.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>dict</em><em>, </em><em>optional</em>) – Empty 1D parameter
-tensor whose dtype and device are followed, or an empty
-parameter dict. If omitted, the PyTorch default dtype and
-device are used. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<dd class="field-odd"><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>dict</em><em>, </em><em>optional</em>) – Pass an empty
+one-dimensional tensor to set the dtype and device. An empty
+dictionary or <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the PyTorch defaults.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The fixed dummy matrix.</p>
@@ -667,16 +690,17 @@ device are used. Default: <code class="docutils literal notranslate"><span class
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.covariance.DummyMatrix.transform">
 <span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/dummy_matrix.html#DummyMatrix.transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.DummyMatrix.transform" title="Link to this definition">¶</a></dt>
-<dd><p>Build the design matrix of new observations from the fixed columns.</p>
-<p>The columns are the ones fixed at initialisation, in the same order:
-no new levels are learned. Each row is encoded by joining its factor
-values with <code class="docutils literal notranslate"><span class="pre">&quot;⋈&quot;</span></code> and matching that key against <a class="reference internal" href="#torch_openreml.covariance.DummyMatrix.colnames" title="torch_openreml.covariance.DummyMatrix.colnames"><code class="xref py py-attr docutils literal notranslate"><span class="pre">colnames</span></code></a>,
-so the arguments must follow the same positional order, and the same
-number of factors, as at initialisation.</p>
-<p>A combination that does not match a column is left as an all-zero
-row, and unlike the constructor no warning is emitted. That covers
-unseen levels as well as the reference combination dropped by
-<code class="docutils literal notranslate"><span class="pre">drop_first</span></code>.</p>
+<dd><p>Encode new observations using the original columns and their order.</p>
+<p>If you created <code class="docutils literal notranslate"><span class="pre">mat</span></code> with <code class="docutils literal notranslate"><span class="pre">DummyMatrix(rep,</span> <span class="pre">block)</span></code>, call
+<code class="docutils literal notranslate"><span class="pre">mat.transform(new_rep,</span> <span class="pre">new_block)</span></code>. List the new observations
+in the same order in both inputs. Each row of the result represents
+one new observation. The columns keep their original order even
+if the groups appear in a different order in the new data.</p>
+<p>The method ignores pandas Series indexes. It joins each observation’s
+labels with <code class="docutils literal notranslate"><span class="pre">&quot;⋈&quot;</span></code> and looks up the result in <code class="docutils literal notranslate"><span class="pre">colnames</span></code>.</p>
+<p>A combination with no matching column produces an all-zero row without
+a warning. This includes unseen levels and the reference combination
+removed by <code class="docutils literal notranslate"><span class="pre">drop_first</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -727,7 +751,8 @@ initialisation.</p>
 </div>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mat</span><span class="o">.</span><span class="n">transform</span><span class="p">([</span><span class="s2">&quot;rep2&quot;</span><span class="p">,</span> <span class="s2">&quot;rep3&quot;</span><span class="p">])</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># The first row selects rep2. The new group rep3 gets a zero row.</span>
+<span class="n">mat</span><span class="o">.</span><span class="n">transform</span><span class="p">([</span><span class="s2">&quot;rep2&quot;</span><span class="p">,</span> <span class="s2">&quot;rep3&quot;</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -860,13 +885,12 @@ initialisation.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=58fbf978"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/thebelab-helper.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

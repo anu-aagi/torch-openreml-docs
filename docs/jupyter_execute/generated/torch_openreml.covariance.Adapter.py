@@ -13,9 +13,9 @@ from torch_openreml.covariance.transform import TransformIdentity
 adaptee = DiagonalMatrix(2)
 
 def param_map(params):
-    # params[0] drives one variance; the other is 1 - params[0]
+    # DiagonalMatrix expects log standard deviations.
     p = torch.sigmoid(params[0])
-    return torch.stack([p, 1 - p])
+    return 0.5 * torch.log(torch.stack([p, 1 - p]))
 
 param_specs = {
     "logit": {
@@ -40,7 +40,7 @@ adaptee = DiagonalMatrix(2)
 
 def param_map(params):
     p = torch.sigmoid(params[0])
-    return torch.stack([p, 1 - p])
+    return 0.5 * torch.log(torch.stack([p, 1 - p]))
 
 param_specs = {
     "logit": {
@@ -65,7 +65,7 @@ adaptee = DiagonalMatrix(2)
 
 def param_map(params):
     p = torch.sigmoid(params[0])
-    return torch.stack([p, 1 - p])
+    return 0.5 * torch.log(torch.stack([p, 1 - p]))
 
 param_specs = {
     "logit": {

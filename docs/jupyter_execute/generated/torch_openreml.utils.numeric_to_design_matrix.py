@@ -4,10 +4,10 @@
 # In[1]:
 
 
-import torch
 from torch_openreml.utils import numeric_to_design_matrix
 
-x1 = torch.tensor([1.0, 2.0, 3.0])
-x2 = torch.tensor([4.0, 5.0, 6.0])
-numeric_to_design_matrix(x1, x2)
+# Each row contains one person's height and weight.
+height = [170, 165, 180]
+weight = [65, 55, 80]
+numeric_to_design_matrix(height, weight)
 

@@ -217,6 +217,7 @@ grad, grad_names
 
 from torch_openreml.covariance import ScalarMatrix
 
-mat = ScalarMatrix(3)
-mat.resolve_dim(["a", "b", "a", "c"])
+groups = ["A", "B", "A"]
+mat = ScalarMatrix(groups)
+mat.resolve_dim(groups)
 

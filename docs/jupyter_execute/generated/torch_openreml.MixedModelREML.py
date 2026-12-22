@@ -8,13 +8,18 @@ import torch
 from torch_openreml import MixedModelREML
 from torch_openreml.covariance import ScalarMatrix, DummyMatrix
 
-n, p = 100, 3
-y = torch.randn(n)
-x = torch.randn(n, p)
+torch.manual_seed(0)
+n = 100
+x = torch.ones(n, 1)
 group = [f"g{i % 20}" for i in range(n)]
 z = DummyMatrix(group)
-reml = MixedModelREML((z, ScalarMatrix(20)), R=ScalarMatrix(n))
-free_param_names, free_params_hat = reml.optimize(y, x, torch.tensor([0.0, 0.0]), verbose=1)
+# Simulate a common intercept, a group effect and independent noise.
+y = 3.0 + z() @ torch.randn(20) + 0.5 * torch.randn(n)
+
+reml = MixedModelREML(group=(z, ScalarMatrix(20)))
+names, estimates = reml.optimize(y, x)
+print(reml.is_converged())
+reml.blup_per_term()["group"]
 
 
 # In[2]:
@@ -217,9 +222,9 @@ z = DummyMatrix([f"g{i % 5}" for i in range(n)])
 reml = MixedModelREML((z, ScalarMatrix(5)), R=ScalarMatrix(n))
 reml.optimize(y, x, torch.zeros(2))
 
-x_new = torch.zeros(2, 2)
-z_new = torch.zeros(2, 5)
-z_new[0, 0] = 1.0
+# Two observations with the same predictors, in different groups.
+x_new = torch.tensor([[1.0, 0.5], [1.0, 0.5]])
+z_new = z.transform(["g0", "new_group"])
 reml.predict_new(x_new, z_new)
 
 

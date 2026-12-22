@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="The Matrix Interface" href="vig_matrix.html"><link rel="prev" title="Vignettes" href="../vig.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="The Matrix Interface" href="vig_matrix.html"><link rel="prev" title="Fitting Mixed Models with Formulas" href="vig_formula.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Introduction to Mixed Model REML Estimation - torch-openreml 1.1.0 documentation</title>
+        <title>Introduction to Mixed Model REML Estimation - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">torch-openreml 1.1.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">torch-openreml 1.1.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -185,7 +185,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">torch-openreml 1.1.0 documentation</span>
+  <span class="sidebar-brand-text">torch-openreml 1.1.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,6 +195,7 @@
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="../vig.html">Vignettes</a><input aria-label="Toggle navigation of Vignettes" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="vig_formula.html">Fitting Mixed Models with Formulas</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Introduction to Mixed Model REML Estimation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_matrix.html">The Matrix Interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_operator.html">The Operator Interface</a></li>
@@ -210,16 +211,28 @@
 <li class="toctree-l1"><a class="reference internal" href="../r_user.html">For R Users</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tech.html">Technical Documentation</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/formula.html">Formula interfaces</a><input aria-label="Toggle navigation of Formula interfaces" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.lmer.html">torch_openreml.lmer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.LmerModel.html">torch_openreml.LmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.FittedLmerModel.html">torch_openreml.formula.lme4.FittedLmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html">torch_openreml.MixedModelREML</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.methods.CForm.html">torch_openreml.methods.CForm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.methods.Marginal.html">torch_openreml.methods.Marginal</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Matrix.html">torch_openreml.covariance.Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.AR1Matrix.html">torch_openreml.covariance.AR1Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.CompoundSymmetricMatrix.html">torch_openreml.covariance.CompoundSymmetricMatrix</a></li>
@@ -238,7 +251,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Operator.html">torch_openreml.covariance.Operator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.BlockDiagonal.html">torch_openreml.covariance.BlockDiagonal</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.HadamardProduct.html">torch_openreml.covariance.HadamardProduct</a></li>
@@ -253,11 +266,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Stack.html">torch_openreml.covariance.Stack</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Adapter.html">torch_openreml.covariance.Adapter</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.Transform.html">torch_openreml.covariance.transform.Transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformChain.html">torch_openreml.covariance.transform.TransformChain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformExp.html">torch_openreml.covariance.transform.TransformExp</a></li>
@@ -270,7 +283,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformSigmoid.html">torch_openreml.covariance.transform.TransformSigmoid</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
@@ -284,7 +297,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.loglik.html">torch_openreml.post.loglik</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utils</a><input aria-label="Toggle navigation of Utils" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utilities</a><input aria-label="Toggle navigation of Utilities" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.get_device.html">torch_openreml.utils.get_device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.get_dtype.html">torch_openreml.utils.get_dtype</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.numeric_to_design_matrix.html">torch_openreml.utils.numeric_to_design_matrix</a></li>
@@ -341,16 +354,13 @@
         <article role="main" id="furo-main-content">
           <section id="introduction-to-mixed-model-reml-estimation">
 <span id="vig-mixed-model-reml"></span><h1>Introduction to Mixed Model REML Estimation<a class="headerlink" href="#introduction-to-mixed-model-reml-estimation" title="Link to this heading">¶</a></h1>
-<p>The <a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.MixedModelREML"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModelREML</span></code></a> class implements restricted
-maximum likelihood (REML) estimation for linear mixed models, using the
-average information (AI) algorithm. The AI algorithm combines the stability of
-the expected information matrix with the curvature information of the observed
-information matrix, leading to efficient and robust estimation of covariance
-parameters.</p>
-<p>This vignette introduces the mixed model formulation, explains how to specify
-random-effect and residual terms, demonstrates optimisation workflows, and
-covers post-estimation utilities such as BLUEs, BLUPs, marginal predictions,
-residuals, and convergence diagnostics.</p>
+<p>Use <a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.MixedModelREML"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModelREML</span></code></a> to fit a linear mixed model
+when you have design matrices or want to specify your own covariance
+structure. The model estimates variance components by restricted
+maximum likelihood (REML) using the average information (AI) algorithm.</p>
+<p>We start with the model equations, then build a model from its random
+effects and residual covariance. The final sections show how to check
+convergence, interpret the estimates and predict new observations.</p>
 <section id="the-model">
 <h2>The model<a class="headerlink" href="#the-model" title="Link to this heading">¶</a></h2>
 <p>The <a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.MixedModelREML"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModelREML</span></code></a> class assumes the linear mixed
@@ -402,9 +412,9 @@ has the marginal distribution</p>
 \mathbf{G}_i(\boldsymbol{\theta})
 \mathbf{Z}_i(\boldsymbol{\theta})^\top,\]</div>
 </div>
-<p>with <span class="math notranslate nohighlight">\(\boldsymbol{\theta}\)</span> the variance-component vector collecting the
-parameters of the random-effect covariances, the residual covariance, and any
-parameterised incidence matrices.</p>
+<p>where <span class="math notranslate nohighlight">\(\boldsymbol{\theta}\)</span> contains the free parameters of the
+random-effect designs, the random-effect covariances and the residual
+covariance.</p>
 <p>The REML estimator maximises the restricted log-likelihood</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
@@ -431,10 +441,11 @@ parameterised incidence matrices.</p>
 \mathbf{X}^\top \mathbf{V}^{-1}\]</div>
 </div>
 <p>is the residual projection matrix.</p>
-<p>The C-form evaluates the same log-likelihood without forming
-<span class="math notranslate nohighlight">\(\mathbf{V}\)</span>.  Write <span class="math notranslate nohighlight">\(\mathbf{Z}\)</span> for the combined incidence
-matrix of all <span class="math notranslate nohighlight">\(b\)</span> terms and <span class="math notranslate nohighlight">\(\mathbf{G}\)</span> for the block-diagonal
-covariance of their random effects, and let</p>
+<p>The C-form evaluates the same log-likelihood without building
+<span class="math notranslate nohighlight">\(\mathbf{V}\)</span>. Join the designs for the <span class="math notranslate nohighlight">\(b\)</span> random terms
+side by side to form <span class="math notranslate nohighlight">\(\mathbf{Z}\)</span>. Place their covariance
+matrices along the diagonal of <span class="math notranslate nohighlight">\(\mathbf{G}\)</span>. Using these
+matrices, define</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\mathbf{W} = [\mathbf{X}, \mathbf{Z}],
@@ -477,36 +488,51 @@ covariance of their random effects, and let</p>
 <a class="reference internal" href="../generated/torch_openreml.methods.CForm.html#torch_openreml.methods.CForm" title="torch_openreml.methods.CForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">CForm</span></code></a>.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>Internally, <a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.MixedModelREML"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModelREML</span></code></a> repeatedly evaluates</p>
-<ul class="simple">
-<li><p>the score vector,</p></li>
-<li><p>and the average information matrix,</p></li>
-</ul>
-<p>until convergence criteria are satisfied.  The default
-<a class="reference internal" href="../generated/torch_openreml.methods.CForm.html#torch_openreml.methods.CForm" title="torch_openreml.methods.CForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">CForm</span></code></a> method derives these from the
-random-effect and residual covariances
-<span class="math notranslate nohighlight">\(\mathbf{Z}_i\)</span>, <span class="math notranslate nohighlight">\(\mathbf{G}_i\)</span> and <span class="math notranslate nohighlight">\(\mathbf{R}\)</span> and
-their derivatives, forming the projection <span class="math notranslate nohighlight">\(\mathbf{P}\)</span> from that
-block structure without ever assembling the <span class="math notranslate nohighlight">\(n \times n\)</span> marginal
-covariance <span class="math notranslate nohighlight">\(\mathbf{V}\)</span>.  The alternative
-<a class="reference internal" href="../generated/torch_openreml.methods.Marginal.html#torch_openreml.methods.Marginal" title="torch_openreml.methods.Marginal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Marginal</span></code></a> method instead evaluates
-<span class="math notranslate nohighlight">\(\mathbf{V}\)</span> and its derivatives
+<p>At each iteration, <a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.MixedModelREML"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModelREML</span></code></a> calculates
+the score vector and the average information matrix. The score tells
+us how the restricted log-likelihood changes with each parameter.
+The information matrix helps determine the size and direction of
+the next step.</p>
+<p><a class="reference internal" href="../generated/torch_openreml.methods.CForm.html#torch_openreml.methods.CForm" title="torch_openreml.methods.CForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">CForm</span></code></a> uses the design and covariance
+matrices <span class="math notranslate nohighlight">\(\mathbf{Z}_i\)</span>, <span class="math notranslate nohighlight">\(\mathbf{G}_i\)</span> and <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>
+and their derivatives. <a class="reference internal" href="../generated/torch_openreml.methods.Marginal.html#torch_openreml.methods.Marginal" title="torch_openreml.methods.Marginal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Marginal</span></code></a>
+uses the marginal covariance <span class="math notranslate nohighlight">\(\mathbf{V}\)</span> and its derivatives
 <span class="math notranslate nohighlight">\(\partial \mathbf{V} / \partial \theta_k\)</span> directly.</p>
 </div>
 </section>
-<section id="constructing-the-reml-object">
-<h2>Constructing the REML object<a class="headerlink" href="#constructing-the-reml-object" title="Link to this heading">¶</a></h2>
-<p>The <a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.MixedModelREML"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModelREML</span></code></a> constructor accepts random-effect terms as <code class="docutils literal notranslate"><span class="pre">(design,</span> <span class="pre">covariance)</span></code> pairs, where <code class="docutils literal notranslate"><span class="pre">design</span></code> is the incidence matrix <span class="math notranslate nohighlight">\(\mathbf{Z}_i\)</span> and <code class="docutils literal notranslate"><span class="pre">covariance</span></code> represents <span class="math notranslate nohighlight">\(\mathbf{G}_i\)</span>. Terms can be supplied positionally or by keyword. Positional terms are named <code class="docutils literal notranslate"><span class="pre">random_term_0</span></code>, <code class="docutils literal notranslate"><span class="pre">random_term_1</span></code>, and so on, in the order supplied, and precede keyword terms. Keyword names must be unique and cannot be <code class="docutils literal notranslate"><span class="pre">R</span></code> or <code class="docutils literal notranslate"><span class="pre">method</span></code>. Each term name defines a namespace for its parameters and serves as the key in post-estimation methods that report results by term, such as <a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML.blup_per_term" title="torch_openreml.MixedModelREML.blup_per_term"><code class="xref py py-meth docutils literal notranslate"><span class="pre">blup_per_term()</span></code></a>.</p>
-<p>Both <code class="docutils literal notranslate"><span class="pre">design</span></code> and <code class="docutils literal notranslate"><span class="pre">covariance</span></code> can be specified as either a tensor or a <a class="reference internal" href="../generated/torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a>. Tensors are treated as fixed matrices, while <a class="reference internal" href="../generated/torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> objects may contain free parameters that are estimated jointly with the other model parameters.</p>
-<p>The residual covariance <code class="docutils literal notranslate"><span class="pre">R</span></code> accepts either a <a class="reference internal" href="../generated/torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> or a two-dimensional tensor. If omitted, it defaults to <span class="math notranslate nohighlight">\(\sigma^2 \mathbf{I}\)</span>, with its dimension inferred from the random-effect design. It must be supplied explicitly when the model has no random-effect terms.</p>
+<section id="specify-the-random-effects-and-residuals">
+<h2>Specify the random effects and residuals<a class="headerlink" href="#specify-the-random-effects-and-residuals" title="Link to this heading">¶</a></h2>
+<p>Pass one <code class="docutils literal notranslate"><span class="pre">(design,</span> <span class="pre">covariance)</span></code> pair to <a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.MixedModelREML"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModelREML</span></code></a>
+for each random term. For example, a random intercept for each site
+needs a design <span class="math notranslate nohighlight">\(\mathbf{Z}_i\)</span> that identifies the site of each
+observation and a covariance <span class="math notranslate nohighlight">\(\mathbf{G}_i\)</span> that describes how
+the site intercepts vary.</p>
+<p>Name a term with a keyword such as <code class="docutils literal notranslate"><span class="pre">site=(Z,</span> <span class="pre">G)</span></code>. You can then retrieve
+its predictions with <code class="docutils literal notranslate"><span class="pre">reml.blup_per_term()[&quot;site&quot;]</span></code>. The method
+<a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML.blup_per_term" title="torch_openreml.MixedModelREML.blup_per_term"><code class="xref py py-meth docutils literal notranslate"><span class="pre">blup_per_term()</span></code></a> uses these names
+as dictionary keys. Positional terms come first and receive names
+such as <code class="docutils literal notranslate"><span class="pre">random_term_0</span></code> and <code class="docutils literal notranslate"><span class="pre">random_term_1</span></code>. Names must be unique.
+The keywords <code class="docutils literal notranslate"><span class="pre">R</span></code> and <code class="docutils literal notranslate"><span class="pre">method</span></code> are reserved.</p>
+<p>For either part of the pair, supply a fixed tensor or a
+<a class="reference internal" href="../generated/torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a>. If the matrix has
+free parameters, the optimiser estimates them along with the other
+model parameters.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">R</span></code> to supply the residual covariance as a matrix object or a
+two-dimensional tensor. If you omit <code class="docutils literal notranslate"><span class="pre">R</span></code>, the model counts the rows
+of the random-effect design and assumes independent residuals with a
+common variance, <span class="math notranslate nohighlight">\(\sigma^2 \mathbf{I}\)</span>. Without a random-effect
+design, you must supply <code class="docutils literal notranslate"><span class="pre">R</span></code> explicitly.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixedModelREML</span>
 
 <span class="n">reml</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">G</span><span class="p">),</span> <span class="n">R</span><span class="o">=</span><span class="n">R</span><span class="p">)</span>
 </pre></div>
 </div>
-<section id="via-simplematrix-function-based">
-<h3>Via <code class="docutils literal notranslate"><span class="pre">SimpleMatrix</span></code> (function-based)<a class="headerlink" href="#via-simplematrix-function-based" title="Link to this heading">¶</a></h3>
-<p>For quick prototyping, <a class="reference internal" href="../generated/torch_openreml.covariance.SimpleMatrix.html#torch_openreml.covariance.SimpleMatrix" title="torch_openreml.covariance.SimpleMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleMatrix</span></code></a> provides a convenient way to define a matrix through a user-supplied function. All parameters are free and unconstrained, so transformations can be applied within the function to enforce parameter constraints.</p>
+<section id="define-a-matrix-with-a-function">
+<h3>Define a matrix with a function<a class="headerlink" href="#define-a-matrix-with-a-function" title="Link to this heading">¶</a></h3>
+<p>Use <a class="reference internal" href="../generated/torch_openreml.covariance.SimpleMatrix.html#torch_openreml.covariance.SimpleMatrix" title="torch_openreml.covariance.SimpleMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleMatrix</span></code></a> when you can
+describe a matrix with a Python function. The function receives a
+vector of unconstrained parameters. Apply any transforms you need
+inside the function.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixedModelREML</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleMatrix</span>
@@ -526,19 +552,26 @@ covariance <span class="math notranslate nohighlight">\(\mathbf{V}\)</span>.  Th
 <span class="n">reml</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">(</span><span class="n">R</span><span class="o">=</span><span class="n">R</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>In this example:</p>
+<p>The two parameters play different roles in this covariance.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">theta[0]</span></code> controls the variance scale through an exponential transformation.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">theta[1]</span></code> controls the correlation parameter through a sigmoid transformation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">theta[0]</span></code> sets the overall scale through an exponential transform.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">theta[1]</span></code> sets the weight of the shared component through a sigmoid
+transform.</p></li>
 </ul>
 <p>The resulting residual covariance matrix is</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\mathbf{R} = \sigma^2 (\mathbf{I} + \rho \mathbf{J}),\]</div>
 </div>
-<p>where <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> is the all-ones matrix.</p>
-<p>The supplied function is automatically differentiated by PyTorch, so no derivative code is required.</p>
-<p><a class="reference internal" href="../generated/torch_openreml.covariance.SimpleMatrix.html#torch_openreml.covariance.SimpleMatrix" title="torch_openreml.covariance.SimpleMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleMatrix</span></code></a> can also be used to define design matrices <span class="math notranslate nohighlight">\(\mathbf{Z}_i\)</span> and random-effect covariance matrices <span class="math notranslate nohighlight">\(\mathbf{G}_i\)</span>. For example, the following defines a diagonal random-effect covariance matrix with an estimated variance parameter:</p>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> is a matrix of ones. Each observation has
+variance <span class="math notranslate nohighlight">\(\sigma^2(1+\rho)\)</span> and each distinct pair has covariance
+<span class="math notranslate nohighlight">\(\sigma^2\rho\)</span>. The correlation is therefore
+<span class="math notranslate nohighlight">\(\rho/(1+\rho)\)</span>.</p>
+<p>PyTorch differentiates the function automatically.</p>
+<p>You can also use <a class="reference internal" href="../generated/torch_openreml.covariance.SimpleMatrix.html#torch_openreml.covariance.SimpleMatrix" title="torch_openreml.covariance.SimpleMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">SimpleMatrix</span></code></a> for
+a random-effect design <span class="math notranslate nohighlight">\(\mathbf{Z}_i\)</span> or covariance
+<span class="math notranslate nohighlight">\(\mathbf{G}_i\)</span>. The next function builds a diagonal covariance
+matrix for three independent effects with a common variance.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">my_g</span><span class="p">(</span><span class="n">theta</span><span class="p">):</span>
     <span class="n">sigma2</span> <span class="o">=</span> <span class="n">theta</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">exp</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">sigma2</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
@@ -549,7 +582,9 @@ covariance <span class="math notranslate nohighlight">\(\mathbf{V}\)</span>.  Th
 <span class="n">reml</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">G</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>The gradient can also be supplied manually through the <code class="docutils literal notranslate"><span class="pre">manual_grad</span></code> argument. This is useful when analytical derivatives are available and can be computed more efficiently than automatic differentiation, particularly for computationally expensive matrix constructions. For the diagonal covariance matrix above, the analytical gradient is:</p>
+<p>If you have an analytical derivative, you can supply it through
+<code class="docutils literal notranslate"><span class="pre">manual_grad</span></code>. For this diagonal matrix, differentiating the
+exponential leaves the diagonal entries unchanged.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">my_g_grad</span><span class="p">(</span><span class="n">theta</span><span class="p">):</span>
     <span class="n">sigma2</span> <span class="o">=</span> <span class="n">theta</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">exp</span><span class="p">()</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">sigma2</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
@@ -559,12 +594,17 @@ covariance <span class="math notranslate nohighlight">\(\mathbf{V}\)</span>.  Th
 <span class="n">reml</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">((</span><span class="n">Z</span><span class="p">,</span> <span class="n">G</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>The gradient function returns a tensor of shape <code class="docutils literal notranslate"><span class="pre">(num_free_params,</span> <span class="pre">*matrix_shape)</span></code>, where each slice along the first dimension contains the derivative of the matrix with respect to the corresponding parameter. Here, the shape is <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">3,</span> <span class="pre">3)</span></code>.</p>
+<p>Here the derivative tensor has shape <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">3,</span> <span class="pre">3)</span></code> because there is
+one free parameter and the matrix has three rows and three columns.
+In general, the shape is <code class="docutils literal notranslate"><span class="pre">(num_free_params,</span> <span class="pre">*matrix_shape)</span></code>, with one
+derivative matrix per free parameter.</p>
 </section>
-<section id="via-a-covariance-matrix-builder">
-<h3>Via a covariance Matrix builder<a class="headerlink" href="#via-a-covariance-matrix-builder" title="Link to this heading">¶</a></h3>
-<p>When a covariance structure matches one of the built-in structures, it is generally clearer to construct it using the covariance builders rather than defining it manually.</p>
-<p>The covariance builder API provides reusable components, including:</p>
+<section id="use-built-in-matrices">
+<h3>Use built-in matrices<a class="headerlink" href="#use-built-in-matrices" title="Link to this heading">¶</a></h3>
+<p>Many common covariance structures already have a matrix class.
+For example, use <code class="docutils literal notranslate"><span class="pre">ScalarMatrix</span></code> for the shared variance in the
+previous example.</p>
+<p>The following classes cover several common patterns of variation.</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="../generated/torch_openreml.covariance.ScalarMatrix.html#torch_openreml.covariance.ScalarMatrix" title="torch_openreml.covariance.ScalarMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarMatrix</span></code></a></p></li>
 <li><p><a class="reference internal" href="../generated/torch_openreml.covariance.IdentityMatrix.html#torch_openreml.covariance.IdentityMatrix" title="torch_openreml.covariance.IdentityMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">IdentityMatrix</span></code></a></p></li>
@@ -572,14 +612,15 @@ covariance <span class="math notranslate nohighlight">\(\mathbf{V}\)</span>.  Th
 <li><p><a class="reference internal" href="../generated/torch_openreml.covariance.AR1Matrix.html#torch_openreml.covariance.AR1Matrix" title="torch_openreml.covariance.AR1Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">AR1Matrix</span></code></a></p></li>
 <li><p><a class="reference internal" href="../generated/torch_openreml.covariance.CompoundSymmetricMatrix.html#torch_openreml.covariance.CompoundSymmetricMatrix" title="torch_openreml.covariance.CompoundSymmetricMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">CompoundSymmetricMatrix</span></code></a></p></li>
 </ul>
-<p>These components can be combined using composition operators, including:</p>
+<p>Use operators to combine these matrices into more complex structures.</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="../generated/torch_openreml.covariance.Sum.html#torch_openreml.covariance.Sum" title="torch_openreml.covariance.Sum"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sum</span></code></a></p></li>
 <li><p><a class="reference internal" href="../generated/torch_openreml.covariance.BlockDiagonal.html#torch_openreml.covariance.BlockDiagonal" title="torch_openreml.covariance.BlockDiagonal"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockDiagonal</span></code></a></p></li>
 <li><p><a class="reference internal" href="../generated/torch_openreml.covariance.KroneckerProduct.html#torch_openreml.covariance.KroneckerProduct" title="torch_openreml.covariance.KroneckerProduct"><code class="xref py py-class docutils literal notranslate"><span class="pre">KroneckerProduct</span></code></a></p></li>
 <li><p><a class="reference internal" href="../generated/torch_openreml.covariance.Gram.html#torch_openreml.covariance.Gram" title="torch_openreml.covariance.Gram"><code class="xref py py-class docutils literal notranslate"><span class="pre">Gram</span></code></a></p></li>
 </ul>
-<p>For example:</p>
+<p>For example, this field trial has a random intercept for each genotype
+and another for each block within a replicate.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">IdentityMatrix</span><span class="p">,</span> <span class="n">KroneckerProduct</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
 
@@ -594,12 +635,9 @@ covariance <span class="math notranslate nohighlight">\(\mathbf{V}\)</span>.  Th
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>The covariance builders handle the underlying implementation, including:</p>
-<ul class="simple">
-<li><p>Parameter bookkeeping and transformations.</p></li>
-<li><p>Construction of the design matrices <span class="math notranslate nohighlight">\(\mathbf{Z}_i\)</span>, random-effect covariance matrices <span class="math notranslate nohighlight">\(\mathbf{G}_i\)</span>, and residual covariance matrix <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>.</p></li>
-<li><p>Computation of component derivatives.</p></li>
-</ul>
+<p>The matrix classes keep track of parameter names and transforms,
+build <span class="math notranslate nohighlight">\(\mathbf{Z}_i\)</span>, <span class="math notranslate nohighlight">\(\mathbf{G}_i\)</span> and <span class="math notranslate nohighlight">\(\mathbf{R}\)</span>,
+and compute the derivatives needed for fitting.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Internally, <a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.MixedModelREML"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModelREML</span></code></a> calls
@@ -613,7 +651,9 @@ is not available.</p>
 </section>
 <section id="parameter-names-and-ordering">
 <h3>Parameter names and ordering<a class="headerlink" href="#parameter-names-and-ordering" title="Link to this heading">¶</a></h3>
-<p>The free parameters in <span class="math notranslate nohighlight">\(\boldsymbol{\theta}\)</span> are named according to their associated term and matrix. Since these are the same parameters used to construct the marginal covariance matrix, their names can be inspected before fitting:</p>
+<p>Before fitting, inspect <code class="docutils literal notranslate"><span class="pre">reml.V.free_param_names</span></code> to see which
+parameters the model will estimate and in what order. Each name tells
+you which matrix and term a parameter belongs to.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">n</span><span class="p">,</span> <span class="n">n_env</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">5</span>
 <span class="n">environment</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;env</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">n_env</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
 <span class="n">genotype</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="mi">25</span>
@@ -625,7 +665,8 @@ is not available.</p>
 <span class="n">reml</span><span class="o">.</span><span class="n">V</span><span class="o">.</span><span class="n">free_param_names</span>
 </pre></div>
 </div>
-<p>which returns:</p>
+<p>The environment contributes two parameters, the genotype contributes
+one and the residual contributes one.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[&#39;G/env/sigma^2&#39;, &#39;G/env/rho&#39;, &#39;G/gen/sigma^2&#39;, &#39;R/sigma^2&#39;]
 </pre></div>
 </div>
@@ -634,14 +675,19 @@ is not available.</p>
 </section>
 <section id="choosing-the-numerical-method">
 <h3>Choosing the numerical method<a class="headerlink" href="#choosing-the-numerical-method" title="Link to this heading">¶</a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">method</span></code> argument controls how the score vector and average information matrix are computed. By default, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> uses the C-form when applicable and falls back to the <span class="math notranslate nohighlight">\(\mathbf{V}\)</span>-based marginal method otherwise. The <code class="docutils literal notranslate"><span class="pre">&quot;cform&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;marginal&quot;</span></code> options force the corresponding method:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">method</span></code> argument selects how to calculate the score and average
+information. With <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>, the model tries the C-form when there are
+random effects. It uses the marginal method for models without random
+effects or if the C-form raises a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>. Set <code class="docutils literal notranslate"><span class="pre">method</span></code> to
+<code class="docutils literal notranslate"><span class="pre">&quot;cform&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;marginal&quot;</span></code> to use only that method.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reml</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">(</span>
     <span class="n">genotype</span><span class="o">=</span><span class="p">(</span><span class="n">DummyMatrix</span><span class="p">(</span><span class="n">genotype</span><span class="p">),</span> <span class="n">ScalarMatrix</span><span class="p">(</span><span class="n">genotype</span><span class="p">)),</span>
     <span class="n">method</span><span class="o">=</span><span class="s2">&quot;marginal&quot;</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>You can also pass a configured method instance to customise its options, such as the trace approximation used by the marginal method:</p>
+<p>To change how a method works, pass a configured instance. Here the
+marginal method chooses when to approximate the trace in the score.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.methods</span><span class="w"> </span><span class="kn">import</span> <span class="n">Marginal</span>
 
 <span class="n">reml</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">(</span>
@@ -654,8 +700,10 @@ is not available.</p>
 </section>
 <section id="running-the-optimiser">
 <h2>Running the optimiser<a class="headerlink" href="#running-the-optimiser" title="Link to this heading">¶</a></h2>
-<p>Once the REML object is constructed, optimisation is performed with
-<a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>:</p>
+<p>Pass the response and the fixed-effect design to
+<a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>. In this example, each
+of the ten rows of <code class="docutils literal notranslate"><span class="pre">X</span></code> describes the same observation as the
+corresponding entry in <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">group</span></code>.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
@@ -681,19 +729,18 @@ is not available.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  1] ∥∇∥:       5.0497, ∥Δ∥: 2.4312, η: 0.50, ∥Δᶜ∥: 1.2156, accepted: True , log 𝓛:  -3.4136
-[  2] ∥∇∥:       5.4153, ∥Δ∥: 0.3638, η: 1.00, ∥Δᶜ∥: 0.3638, accepted: True , log 𝓛:  -2.6119
-[  3] ∥∇∥:       1.1195, ∥Δ∥: 0.0893, η: 1.00, ∥Δᶜ∥: 0.0893, accepted: True , log 𝓛:  -2.5627
-[  4] ∥∇∥:       0.0812, ∥Δ∥: 0.0069, η: 1.00, ∥Δᶜ∥: 0.0069, accepted: True , log 𝓛:  -2.5625
-[  5] ∥∇∥:       0.0005, ∥Δ∥: 0.0000, η: 1.00, ∥Δᶜ∥: 0.0000, accepted: True , log 𝓛:  -2.5625
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  1] ∥∇∥:       2.9418, ∥Δ∥: 0.4894, η: 1.00, ∥Δᶜ∥: 0.4894, accepted: True , log 𝓛:  -5.9061
+[  2] ∥∇∥:       1.9973, ∥Δ∥: 0.1368, η: 1.00, ∥Δᶜ∥: 0.1368, accepted: True , log 𝓛:  -5.7681
+[  3] ∥∇∥:       0.2270, ∥Δ∥: 0.0182, η: 1.00, ∥Δᶜ∥: 0.0182, accepted: True , log 𝓛:  -5.7660
+[  4] ∥∇∥:       0.0037, ∥Δ∥: 0.0003, η: 0.25, ∥Δᶜ∥: 0.0001, accepted: True , log 𝓛:  -5.7660
 
 [∇: score, Δ: 𝐉⁻¹∇, η: step length, Δᶜ: clip(𝛉 + ηΔ, lb, ub) - 𝛉, 𝓛: restricted likelihood]
 
-✓ Converged at iteration 5, total time: 0.01s
+✓ Converged at iteration 4, total time: 0.00s
 
 </pre></div>
 </div>
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>([&#39;G/sigma^2&#39;, &#39;R/sigma^2&#39;], tensor([-0.0336, -0.8795]))
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>([&#39;G/sigma^2&#39;, &#39;R/sigma^2&#39;], tensor([ 0.0503, -0.3344]))
 </pre></div>
 </div>
 </div>
@@ -789,7 +836,8 @@ c \, \eta \, \mathbf{s}^{\top} \boldsymbol{\delta}
 \[\eta \leftarrow \texttt{eta\_shrink} \times \eta,\]</div>
 </div>
 <p>and the candidate is evaluated again. This backtracking continues for at most <code class="docutils literal notranslate"><span class="pre">armijo_trials</span></code> attempts and stops if <span class="math notranslate nohighlight">\(\eta\)</span> falls below <code class="docutils literal notranslate"><span class="pre">eta_min</span></code>.</p>
-<p>If no candidate is accepted, the optimiser takes a single normalised gradient step as a fallback:</p>
+<p>If all trials fail, the optimiser takes a small step in the direction
+of the score. It scales that direction to have a norm of at most one.</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\boldsymbol{\theta}^{(t+1)}
@@ -803,7 +851,8 @@ c \, \eta \, \mathbf{s}^{\top} \boldsymbol{\delta}
     \mathrm{ub}
 \right).\]</div>
 </div>
-<p>This fallback step is recorded as not accepted. After each iteration, the step length is reset to <code class="docutils literal notranslate"><span class="pre">eta_max</span></code>.</p>
+<p>The history records <code class="docutils literal notranslate"><span class="pre">accepted=False</span></code> for this fallback, even though
+the parameters change. Each new iteration starts at <code class="docutils literal notranslate"><span class="pre">eta_max</span></code>.</p>
 </section>
 <section id="optimisation-controls">
 <h3>Optimisation controls<a class="headerlink" href="#optimisation-controls" title="Link to this heading">¶</a></h3>
@@ -847,7 +896,8 @@ accepted.</p>
 </section>
 <section id="convergence-criteria">
 <h3>Convergence criteria<a class="headerlink" href="#convergence-criteria" title="Link to this heading">¶</a></h3>
-<p>Two checks are available.</p>
+<p>The optimiser checks how much the estimates and the restricted
+log-likelihood changed during the last iteration.</p>
 <dl>
 <dt>Parameter update</dt><dd><p>The largest absolute component of the clipped step must satisfy</p>
 <div class="math-wrapper docutils container">
@@ -862,20 +912,21 @@ accepted.</p>
 </div>
 </dd>
 </dl>
-<p>The defaults are <code class="docutils literal notranslate"><span class="pre">tol_update</span> <span class="pre">=</span> <span class="pre">1e-4</span></code> and <code class="docutils literal notranslate"><span class="pre">tol_loglik</span> <span class="pre">=</span> <span class="pre">1e-4</span></code>.  Both
-enabled checks must pass simultaneously, and at least two iterations are
-required before convergence can be declared.  Either check can be disabled
-with <code class="docutils literal notranslate"><span class="pre">check_update=False</span></code> or <code class="docutils literal notranslate"><span class="pre">check_loglik=False</span></code>.
-<a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML.is_converged" title="torch_openreml.MixedModelREML.is_converged"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_converged()</span></code></a> reports whether the last
-recorded iteration met the criteria.</p>
+<p>By default, both changes must be smaller than their tolerances in
+the same iteration. Both <code class="docutils literal notranslate"><span class="pre">tol_update</span></code> and <code class="docutils literal notranslate"><span class="pre">tol_loglik</span></code> default to
+<code class="docutils literal notranslate"><span class="pre">1e-4</span></code>. The optimiser needs at least two iterations to check convergence.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">check_update=False</span></code> or <code class="docutils literal notranslate"><span class="pre">check_loglik=False</span></code> to disable a check.
+Call <a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML.is_converged" title="torch_openreml.MixedModelREML.is_converged"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_converged()</span></code></a> to see whether
+the latest iteration passed all enabled checks.</p>
 </section>
 </section>
 <section id="optimisation-history">
 <h2>Optimisation history<a class="headerlink" href="#optimisation-history" title="Link to this heading">¶</a></h2>
-<p>Every iteration of <a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a> is
-appended to <code class="docutils literal notranslate"><span class="pre">reml.history</span></code>, a dict of lists that is reset when a new
-optimisation starts; it is <code class="docutils literal notranslate"><span class="pre">None</span></code> until <code class="docutils literal notranslate"><span class="pre">optimize</span></code> has run.  Each list
-holds one entry per iteration, where <code class="docutils literal notranslate"><span class="pre">k</span></code> is the number of free parameters:</p>
+<p>Before fitting, <code class="docutils literal notranslate"><span class="pre">reml.history</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>. Each call to
+<a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a> starts a new history.
+It stores one list per quantity, with one entry per iteration.
+For example, <code class="docutils literal notranslate"><span class="pre">reml.history[&quot;loglik&quot;][-1]</span></code> gives the restricted
+log-likelihood after the last step. Here <code class="docutils literal notranslate"><span class="pre">k</span></code> counts the free parameters.</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">free_params</span></code></dt><dd><p>Covariance parameters after the step, shape <code class="docutils literal notranslate"><span class="pre">(k,)</span></code>.</p>
 </dd>
@@ -907,16 +958,12 @@ fallback step.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>[tensor(-3.4136),
- tensor(-2.6119),
- tensor(-2.5627),
- tensor(-2.5625),
- tensor(-2.5625)]
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>[tensor(-5.9061), tensor(-5.7681), tensor(-5.7660), tensor(-5.7660)]
 </pre></div>
 </div>
 </div>
 </div>
-<p>Stacking a list gives the trajectory, for example the log-likelihood:</p>
+<p>Stack the recorded values to see how the log-likelihood changed during fitting.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">history</span><span class="p">[</span><span class="s2">&quot;loglik&quot;</span><span class="p">])</span>
@@ -924,12 +971,12 @@ fallback step.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([-3.4136, -2.6119, -2.5627, -2.5625, -2.5625])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([-5.9061, -5.7681, -5.7660, -5.7660])
 </pre></div>
 </div>
 </div>
 </div>
-<p>or the covariance parameters:</p>
+<p>You can also follow the estimates of each parameter across iterations.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">history</span><span class="p">[</span><span class="s2">&quot;free_params&quot;</span><span class="p">])</span>
@@ -937,11 +984,10 @@ fallback step.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[ 0.1961, -1.1997],
-        [-0.0805, -0.9633],
-        [-0.0356, -0.8861],
-        [-0.0336, -0.8795],
-        [-0.0336, -0.8795]])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[ 0.1069, -0.4776],
+        [ 0.0513, -0.3527],
+        [ 0.0502, -0.3345],
+        [ 0.0503, -0.3344]])
 </pre></div>
 </div>
 </div>
@@ -949,13 +995,15 @@ fallback step.</p>
 </section>
 <section id="post-estimation-methods">
 <h2>Post-estimation methods<a class="headerlink" href="#post-estimation-methods" title="Link to this heading">¶</a></h2>
-<p>After optimisation, the fitted REML object provides several utilities for extracting estimates and predictions.</p>
+<p>After fitting, the model reuses the response, fixed-effect design and
+last parameter estimates. You can also select the iteration with the
+highest recorded restricted log-likelihood.</p>
 <section id="retrieving-parameter-estimates">
 <h3>Retrieving parameter estimates<a class="headerlink" href="#retrieving-parameter-estimates" title="Link to this heading">¶</a></h3>
 <dl class="simple">
-<dt><cite>get_free_params(select=”last”)</cite></dt><dd><p>Return <code class="docutils literal notranslate"><span class="pre">(names,</span> <span class="pre">free_params)</span></code>.  <code class="docutils literal notranslate"><span class="pre">select=&quot;best&quot;</span></code> selects the iterate
-with the largest recorded log-likelihood, which is useful when
-optimisation overshoots or oscillates near convergence.</p>
+<dt><cite>get_free_params(select=”last”)</cite></dt><dd><p>Return the names and estimates of the free parameters. The default
+selects the last iteration. Use <code class="docutils literal notranslate"><span class="pre">select=&quot;best&quot;</span></code> for the iteration
+with the highest recorded restricted log-likelihood.</p>
 </dd>
 </dl>
 <div class="jupyter_cell jupyter_container docutils container">
@@ -966,7 +1014,7 @@ optimisation overshoots or oscillates near convergence.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>([&#39;G/sigma^2&#39;, &#39;R/sigma^2&#39;], tensor([-0.0336, -0.8795]))
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>([&#39;G/sigma^2&#39;, &#39;R/sigma^2&#39;], tensor([ 0.0503, -0.3344]))
 </pre></div>
 </div>
 </div>
@@ -988,7 +1036,7 @@ on the model scale.
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;G/sigma^2&#39;: tensor([0.9350]), &#39;R/sigma^2&#39;: tensor([0.1722])}
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;G/sigma^2&#39;: tensor([1.1058]), &#39;R/sigma^2&#39;: tensor([0.5123])}
 </pre></div>
 </div>
 </div>
@@ -1018,26 +1066,26 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;/&#39;: tensor([[1.1072, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 0.9350,
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;/&#39;: tensor([[1.6180, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.1058,
           0.0000],
-         [0.0000, 1.1072, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000,
-          0.9350],
-         [0.9350, 0.0000, 1.1072, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 0.9350,
+         [0.0000, 1.6180, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000,
+          1.1058],
+         [1.1058, 0.0000, 1.6180, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.1058,
           0.0000],
-         [0.0000, 0.9350, 0.0000, 1.1072, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000,
-          0.9350],
-         [0.9350, 0.0000, 0.9350, 0.0000, 1.1072, 0.0000, 0.9350, 0.0000, 0.9350,
+         [0.0000, 1.1058, 0.0000, 1.6180, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000,
+          1.1058],
+         [1.1058, 0.0000, 1.1058, 0.0000, 1.6180, 0.0000, 1.1058, 0.0000, 1.1058,
           0.0000],
-         [0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 1.1072, 0.0000, 0.9350, 0.0000,
-          0.9350],
-         [0.9350, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 1.1072, 0.0000, 0.9350,
+         [0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.6180, 0.0000, 1.1058, 0.0000,
+          1.1058],
+         [1.1058, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.6180, 0.0000, 1.1058,
           0.0000],
-         [0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 1.1072, 0.0000,
-          0.9350],
-         [0.9350, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 1.1072,
+         [0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.6180, 0.0000,
+          1.1058],
+         [1.1058, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.6180,
           0.0000],
-         [0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000, 0.9350, 0.0000,
-          1.1072]]),
+         [0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000, 1.1058, 0.0000,
+          1.6180]]),
  &#39;Z&#39;: tensor([[1., 0.],
          [0., 1.],
          [1., 0.],
@@ -1048,28 +1096,28 @@ random-effect terms, the tree contains only <code class="docutils literal notran
          [0., 1.],
          [1., 0.],
          [0., 1.]]),
- &#39;G&#39;: tensor([[0.9350, 0.0000],
-         [0.0000, 0.9350]]),
- &#39;R&#39;: tensor([[0.1722, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+ &#39;G&#39;: tensor([[1.1058, 0.0000],
+         [0.0000, 1.1058]]),
+ &#39;R&#39;: tensor([[0.5123, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.1722, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+         [0.0000, 0.5123, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.1722, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+         [0.0000, 0.0000, 0.5123, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.1722, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+         [0.0000, 0.0000, 0.0000, 0.5123, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.0000, 0.1722, 0.0000, 0.0000, 0.0000, 0.0000,
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.5123, 0.0000, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.1722, 0.0000, 0.0000, 0.0000,
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.5123, 0.0000, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.1722, 0.0000, 0.0000,
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.5123, 0.0000, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.1722, 0.0000,
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.5123, 0.0000,
           0.0000],
-         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.1722,
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.5123,
           0.0000],
          [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
-          0.1722]])}
+          0.5123]])}
 </pre></div>
 </div>
 </div>
@@ -1077,7 +1125,8 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </section>
 <section id="fixed-effects">
 <h3>Fixed effects<a class="headerlink" href="#fixed-effects" title="Link to this heading">¶</a></h3>
-<p>The BLUE of the fixed effects is</p>
+<p>The best linear unbiased estimator (BLUE) gives one fixed-effect
+estimate per column of the design matrix.</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\widehat{\boldsymbol{\beta}}
@@ -1096,7 +1145,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.4428, -0.0787])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.4073, -0.8177])
 </pre></div>
 </div>
 </div>
@@ -1113,8 +1162,8 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[0.0239, 0.0038],
-        [0.0038, 0.0141]])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[0.0508, 0.0239],
+        [0.0239, 0.1113]])
 </pre></div>
 </div>
 </div>
@@ -1131,7 +1180,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([0.1546, 0.1187])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([0.2253, 0.3337])
 </pre></div>
 </div>
 </div>
@@ -1139,7 +1188,8 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </section>
 <section id="random-effects">
 <h3>Random effects<a class="headerlink" href="#random-effects" title="Link to this heading">¶</a></h3>
-<p>The BLUP of the random effects is</p>
+<p>The best linear unbiased predictor (BLUP) gives one predicted random
+effect per column of the random-effect design.</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\widehat{\mathbf{b}}
@@ -1160,7 +1210,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.5466, -1.2232])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.9935, -1.0054])
 </pre></div>
 </div>
 </div>
@@ -1177,8 +1227,8 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[0.8971, 0.0016],
-        [0.0016, 0.8979]])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[ 1.0055, -0.0070],
+        [-0.0070,  0.9921]])
 </pre></div>
 </div>
 </div>
@@ -1195,7 +1245,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([0.8971, 0.8979])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([1.0055, 0.9921])
 </pre></div>
 </div>
 </div>
@@ -1212,7 +1262,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([ 0.5466, -1.2232])}
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([ 0.9935, -1.0054])}
 </pre></div>
 </div>
 </div>
@@ -1229,8 +1279,8 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([[0.8971, 0.0016],
-         [0.0016, 0.8979]])}
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([[ 1.0055, -0.0070],
+         [-0.0070,  0.9921]])}
 </pre></div>
 </div>
 </div>
@@ -1247,7 +1297,7 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([0.8971, 0.8979])}
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;genotype&#39;: tensor([1.0055, 0.9921])}
 </pre></div>
 </div>
 </div>
@@ -1267,8 +1317,8 @@ random-effect terms, the tree contains only <code class="docutils literal notran
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([-0.2526,  0.4041,  0.7342, -0.6507, -0.2746, -0.3369, -0.0645,  0.1621,
-         0.4767, -0.5706])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.2127,  0.3424,  2.0280,  0.4331, -1.4714,  0.1174,  0.2512,  1.1226,
+         0.2213,  0.7484])
 </pre></div>
 </div>
 </div>
@@ -1288,25 +1338,24 @@ For a model with no random-effect terms this reduces to
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.2939, -0.8191,  1.2808, -1.8739,  0.2720, -1.5602,  0.4820, -1.0612,
-         1.0232, -1.7938])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 1.2062, -0.6630,  3.0215, -0.5723, -0.4779, -0.8880,  1.2447,  0.1172,
+         1.2148, -0.2570])
 </pre></div>
 </div>
 </div>
 </div>
 <dl>
-<dt><cite>predict_new(x, z=None, free_params=None)</cite></dt><dd><p>Predict responses for new observations using pre-built design matrices.
-The <code class="docutils literal notranslate"><span class="pre">z</span></code> argument accepts a full <code class="docutils literal notranslate"><span class="pre">(n_new,</span> <span class="pre">q)</span></code> tensor, a list of
-design blocks (one per random-effect term), or a dictionary keyed by
-term name. Terms omitted from a dictionary contribute zero. If
-<code class="docutils literal notranslate"><span class="pre">z=None</span></code>, predictions use only the fixed effects, giving the
-population-level predictions.</p>
-<p>The random-effect predictions use BLUPs computed from the stored
-training data, so <code class="docutils literal notranslate"><span class="pre">optimize</span></code> must have been called. Construct the
-design matrices using the same column order as the training data.
-<code class="docutils literal notranslate"><span class="pre">DummyMatrix.transform</span></code> encodes new factor levels against the
-training columns. A single new observation should be supplied as a
-one-row batch.</p>
+<dt><cite>predict_new(x, z=None, free_params=None)</cite></dt><dd><p>Call <code class="docutils literal notranslate"><span class="pre">optimize</span></code> first so that the model can use the training data
+to estimate the fixed effects and predict the random effects.</p>
+<p>Supply one row of <code class="docutils literal notranslate"><span class="pre">x</span></code> per new observation, with the columns in the
+same order as in the training design. For one observation, supply
+a matrix with one row. With <code class="docutils literal notranslate"><span class="pre">z=None</span></code>, the prediction uses only
+fixed effects.</p>
+<p>To include random effects, supply <code class="docutils literal notranslate"><span class="pre">z</span></code> as an <code class="docutils literal notranslate"><span class="pre">(n_new,</span> <span class="pre">q)</span></code> tensor,
+a list of matrices in model order or a dictionary keyed by term
+name. Terms you leave out of the dictionary contribute zero.
+Use <code class="docutils literal notranslate"><span class="pre">DummyMatrix.transform</span></code> to encode new group labels in the
+original column order. An unseen group gets a row of zeros.</p>
 </dd>
 </dl>
 <div class="jupyter_cell jupyter_container docutils container">
@@ -1320,7 +1369,7 @@ one-row batch.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.2939, -0.8191])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 1.2062, -0.6630])
 </pre></div>
 </div>
 </div>
@@ -1338,7 +1387,7 @@ one-row batch.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.2939, -0.8191])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 1.2062, -0.6630])
 </pre></div>
 </div>
 </div>
@@ -1359,8 +1408,8 @@ one-row batch.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.3438, -0.8761,  0.3172, -0.8658,  0.9344, -1.2248,  0.7283, -1.4757,
-         0.5099, -1.8990])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 1.5439, -0.9513,  0.6713, -1.4196,  0.1485, -0.1253,  1.6659, -1.4604,
+         1.3980, -1.5362])
 </pre></div>
 </div>
 </div>
@@ -1380,8 +1429,8 @@ For a model with no random-effect terms this reduces to
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([-0.2028,  0.3472, -0.2294,  0.3574,  0.3878, -0.0016,  0.1817, -0.2525,
-        -0.0367, -0.6758])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([ 0.5504,  0.0541, -0.3221, -0.4142, -0.8450,  0.8801,  0.6724, -0.4550,
+         0.4046, -0.5308])
 </pre></div>
 </div>
 </div>
@@ -1415,14 +1464,14 @@ must have random-effect terms.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(tensor([[0.0239, 0.0038],
-         [0.0038, 0.0141]]),
- tensor([[-0.0090,  0.0078],
-         [-0.0057, -0.0030]]),
- tensor([[-0.0090, -0.0057],
-         [ 0.0078, -0.0030]]),
- tensor([[ 0.0379, -0.0016],
-         [-0.0016,  0.0371]]))
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(tensor([[0.0508, 0.0239],
+         [0.0239, 0.1113]]),
+ tensor([[-0.0170, -0.0095],
+         [ 0.0010,  0.0381]]),
+ tensor([[-0.0170,  0.0010],
+         [-0.0095,  0.0381]]),
+ tensor([[0.1003, 0.0070],
+         [0.0070, 0.1137]]))
 </pre></div>
 </div>
 </div>
@@ -1446,7 +1495,7 @@ method when the C-form is not applicable.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(tensor(-2.5625), &#39;cform&#39;)
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(tensor(-5.7660), &#39;cform&#39;)
 </pre></div>
 </div>
 </div>
@@ -1485,14 +1534,14 @@ method when the C-form is not applicable.</p>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="../vig.html">
+          <a class="prev-page" href="vig_formula.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Vignettes</div>
+                <div class="title">Fitting Mixed Models with Formulas</div>
                 
               </div>
             </a>
@@ -1535,9 +1584,9 @@ method when the C-form is not applicable.</p>
             <ul>
 <li><a class="reference internal" href="#">Introduction to Mixed Model REML Estimation</a><ul>
 <li><a class="reference internal" href="#the-model">The model</a></li>
-<li><a class="reference internal" href="#constructing-the-reml-object">Constructing the REML object</a><ul>
-<li><a class="reference internal" href="#via-simplematrix-function-based">Via <code class="docutils literal notranslate"><span class="pre">SimpleMatrix</span></code> (function-based)</a></li>
-<li><a class="reference internal" href="#via-a-covariance-matrix-builder">Via a covariance Matrix builder</a></li>
+<li><a class="reference internal" href="#specify-the-random-effects-and-residuals">Specify the random effects and residuals</a><ul>
+<li><a class="reference internal" href="#define-a-matrix-with-a-function">Define a matrix with a function</a></li>
+<li><a class="reference internal" href="#use-built-in-matrices">Use built-in matrices</a></li>
 <li><a class="reference internal" href="#parameter-names-and-ordering">Parameter names and ordering</a></li>
 <li><a class="reference internal" href="#choosing-the-numerical-method">Choosing the numerical method</a></li>
 </ul>
@@ -1572,7 +1621,7 @@ method when the C-form is not applicable.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=58fbf978"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

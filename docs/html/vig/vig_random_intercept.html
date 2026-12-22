@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Random-Slope Models" href="vig_random_slope.html"><link rel="prev" title="The Operator Interface" href="vig_operator.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Random-Intercept Models - torch-openreml 1.1.0 documentation</title>
+        <title>Random-Intercept Models - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">torch-openreml 1.1.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">torch-openreml 1.1.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -185,7 +185,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">torch-openreml 1.1.0 documentation</span>
+  <span class="sidebar-brand-text">torch-openreml 1.1.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,6 +195,7 @@
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="../vig.html">Vignettes</a><input aria-label="Toggle navigation of Vignettes" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="vig_formula.html">Fitting Mixed Models with Formulas</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_mixed_model_reml.html">Introduction to Mixed Model REML Estimation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_matrix.html">The Matrix Interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="vig_operator.html">The Operator Interface</a></li>
@@ -210,16 +211,28 @@
 <li class="toctree-l1"><a class="reference internal" href="../r_user.html">For R Users</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tech.html">Technical Documentation</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/formula.html">Formula interfaces</a><input aria-label="Toggle navigation of Formula interfaces" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.lmer.html">torch_openreml.lmer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.LmerModel.html">torch_openreml.LmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.FittedLmerModel.html">torch_openreml.formula.lme4.FittedLmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.MixedModelREML.html">torch_openreml.MixedModelREML</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.methods.CForm.html">torch_openreml.methods.CForm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.methods.Marginal.html">torch_openreml.methods.Marginal</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Matrix.html">torch_openreml.covariance.Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.AR1Matrix.html">torch_openreml.covariance.AR1Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.CompoundSymmetricMatrix.html">torch_openreml.covariance.CompoundSymmetricMatrix</a></li>
@@ -238,7 +251,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Operator.html">torch_openreml.covariance.Operator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.BlockDiagonal.html">torch_openreml.covariance.BlockDiagonal</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.HadamardProduct.html">torch_openreml.covariance.HadamardProduct</a></li>
@@ -253,11 +266,11 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Stack.html">torch_openreml.covariance.Stack</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.Adapter.html">torch_openreml.covariance.Adapter</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.Transform.html">torch_openreml.covariance.transform.Transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformChain.html">torch_openreml.covariance.transform.TransformChain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformExp.html">torch_openreml.covariance.transform.TransformExp</a></li>
@@ -270,7 +283,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.covariance.transform.TransformSigmoid.html">torch_openreml.covariance.transform.TransformSigmoid</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
@@ -284,7 +297,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.loglik.html">torch_openreml.post.loglik</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utils</a><input aria-label="Toggle navigation of Utils" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utilities</a><input aria-label="Toggle navigation of Utilities" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.get_device.html">torch_openreml.utils.get_device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.get_dtype.html">torch_openreml.utils.get_dtype</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.utils.numeric_to_design_matrix.html">torch_openreml.utils.numeric_to_design_matrix</a></li>
@@ -341,32 +354,34 @@
         <article role="main" id="furo-main-content">
           <section id="random-intercept-models">
 <span id="vig-random-intercept"></span><h1>Random-Intercept Models<a class="headerlink" href="#random-intercept-models" title="Link to this heading">¶</a></h1>
-<p>A random intercept allows the baseline response to vary across groups.
-It is represented by a <code class="docutils literal notranslate"><span class="pre">(Z,</span> <span class="pre">G)</span></code> pair, where <code class="docutils literal notranslate"><span class="pre">Z</span></code> is the random-effects
-design matrix and <code class="docutils literal notranslate"><span class="pre">G</span></code> specifies the covariance structure.</p>
-<p>For a grouping factor <code class="docutils literal notranslate"><span class="pre">g</span></code> with <code class="docutils literal notranslate"><span class="pre">m</span></code> groups, each observation belongs
-to one group. The design matrix <code class="docutils literal notranslate"><span class="pre">Z</span></code> contains one column per group,
-with an indicator identifying the group to which each observation
-belongs. The corresponding covariance matrix is</p>
+<p>A random intercept lets each group have its own baseline response.
+In a sleep study, for example, subjects can start at different levels
+even if their responses change at the same rate each day.</p>
+<p>Describe each grouping factor <code class="docutils literal notranslate"><span class="pre">g</span></code> with a pair of matrices <code class="docutils literal notranslate"><span class="pre">(Z,</span> <span class="pre">G)</span></code>.
+The design matrix <code class="docutils literal notranslate"><span class="pre">Z</span></code> has one row per observation and one column per
+group. Each row contains a one in the column for its group and zeros
+elsewhere. For <code class="docutils literal notranslate"><span class="pre">m</span></code> independent groups with a common variance, the
+covariance matrix is</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\boldsymbol{G} = \sigma^2 \boldsymbol{I}_m,\]</div>
 </div>
-<p>where <code class="docutils literal notranslate"><span class="pre">I_m</span></code> is an <code class="docutils literal notranslate"><span class="pre">m</span></code>-dimensional identity matrix. This specifies
-a common random-intercept variance <code class="docutils literal notranslate"><span class="pre">sigma^2</span></code> across groups, with
-independent random intercepts.</p>
-<p>In <code class="docutils literal notranslate"><span class="pre">torch-openreml</span></code>, construct this pair using
-<a class="reference internal" href="../generated/torch_openreml.covariance.DummyMatrix.html#torch_openreml.covariance.DummyMatrix" title="torch_openreml.covariance.DummyMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DummyMatrix</span></code></a> for <code class="docutils literal notranslate"><span class="pre">Z</span></code> and
-<a class="reference internal" href="../generated/torch_openreml.covariance.ScalarMatrix.html#torch_openreml.covariance.ScalarMatrix" title="torch_openreml.covariance.ScalarMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarMatrix</span></code></a> for <code class="docutils literal notranslate"><span class="pre">G</span></code>:</p>
+<p>where <span class="math notranslate nohighlight">\(\boldsymbol{I}_m\)</span> is the identity matrix of size <code class="docutils literal notranslate"><span class="pre">m</span></code>.
+Each diagonal entry of <code class="docutils literal notranslate"><span class="pre">G</span></code> is the variance of a group’s random intercept.</p>
+<p>Pass the same labels to <a class="reference internal" href="../generated/torch_openreml.covariance.DummyMatrix.html#torch_openreml.covariance.DummyMatrix" title="torch_openreml.covariance.DummyMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DummyMatrix</span></code></a>
+to build <code class="docutils literal notranslate"><span class="pre">Z</span></code> and <a class="reference internal" href="../generated/torch_openreml.covariance.ScalarMatrix.html#torch_openreml.covariance.ScalarMatrix" title="torch_openreml.covariance.ScalarMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarMatrix</span></code></a> to
+specify <code class="docutils literal notranslate"><span class="pre">G</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Z</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
 <span class="n">G</span> <span class="o">=</span> <span class="n">ScalarMatrix</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Add one <code class="docutils literal notranslate"><span class="pre">(Z,</span> <span class="pre">G)</span></code> pair per grouping factor. This page is a quick
-reference. See <a class="reference internal" href="vig_mixed_model_reml.html#vig-mixed-model-reml"><span class="std std-ref">Introduction to Mixed Model REML Estimation</span></a> for the full API.</p>
+<p>Add one <code class="docutils literal notranslate"><span class="pre">(Z,</span> <span class="pre">G)</span></code> pair for each grouping factor. See
+<a class="reference internal" href="vig_mixed_model_reml.html#vig-mixed-model-reml"><span class="std std-ref">Introduction to Mixed Model REML Estimation</span></a> for details of the fitting procedure.</p>
 <section id="simulate-a-small-sleep-study">
 <h2>Simulate a small sleep study<a class="headerlink" href="#simulate-a-small-sleep-study" title="Link to this heading">¶</a></h2>
-<p>Six sites, six subjects per site, and six days per subject.</p>
+<p>We follow six subjects at each of six sites for six days. Each row
+records one subject’s response on one day, giving 216 observations
+for 36 subjects.</p>
 <div class="jupyter_cell docutils container">
 <div class="cell_output docutils container">
 <div class="output text_html"><div>
@@ -433,7 +448,7 @@ reference. See <a class="reference internal" href="vig_mixed_model_reml.html#vig
 </table>
 </div></div></div>
 </div>
-<p>A per-column summary:</p>
+<p>The following table summarises each variable.</p>
 <div class="jupyter_cell docutils container">
 <div class="cell_output docutils container">
 <div class="output text_html"><div>
@@ -563,13 +578,14 @@ reference. See <a class="reference internal" href="vig_mixed_model_reml.html#vig
 <span class="p">)</span>
 </pre></div>
 </div>
-</details><p><code class="docutils literal notranslate"><span class="pre">X</span></code> contains only the fixed effects: an intercept and <code class="docutils literal notranslate"><span class="pre">day</span></code>.</p>
+</details><p>The two columns of <code class="docutils literal notranslate"><span class="pre">X</span></code> represent the population intercept and the
+average change in response per day.</p>
 </section>
 <section id="one-random-intercept">
 <h2>One random intercept<a class="headerlink" href="#one-random-intercept" title="Link to this heading">¶</a></h2>
-<p>For a subject-level intercept, pass the same label column to both classes:
-<code class="docutils literal notranslate"><span class="pre">DummyMatrix</span></code> builds <code class="docutils literal notranslate"><span class="pre">Z</span></code>, and <code class="docutils literal notranslate"><span class="pre">ScalarMatrix</span></code> uses the distinct labels to
-size <code class="docutils literal notranslate"><span class="pre">G</span></code>.</p>
+<p>Use the subject labels to build both matrices. <code class="docutils literal notranslate"><span class="pre">Z_subject</span></code> has
+216 rows and 36 columns. <code class="docutils literal notranslate"><span class="pre">G_subject</span></code> has 36 rows and 36 columns,
+one for each subject.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Z_subject</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;subject&quot;</span><span class="p">])</span>
@@ -588,13 +604,16 @@ size <code class="docutils literal notranslate"><span class="pre">G</span></code
 </div>
 </div>
 </div>
-<p>The dictionary maps parameter names to variances. Because <code class="docutils literal notranslate"><span class="pre">R</span></code> is omitted,
-it defaults to <span class="math notranslate nohighlight">\(\sigma^2 \boldsymbol{I}\)</span>, sized from the random-effect design. With one
-random term, the names are <code class="docutils literal notranslate"><span class="pre">G/sigma^2</span></code> and <code class="docutils literal notranslate"><span class="pre">R/sigma^2</span></code>.</p>
+<p>The output gives two variances. <code class="docutils literal notranslate"><span class="pre">G/sigma^2</span></code> measures how much
+baseline responses vary between subjects. <code class="docutils literal notranslate"><span class="pre">R/sigma^2</span></code> measures the
+remaining variation within subjects. Omitting <code class="docutils literal notranslate"><span class="pre">R</span></code> gives independent
+residuals with a common variance, <span class="math notranslate nohighlight">\(\sigma^2 \boldsymbol{I}\)</span>.</p>
 </section>
 <section id="multiple-random-intercepts">
 <h2>Multiple random intercepts<a class="headerlink" href="#multiple-random-intercepts" title="Link to this heading">¶</a></h2>
-<p>Add another pair. Here site and subject are both random intercepts:</p>
+<p>Subjects at the same site may have similar baseline responses.
+Add a site intercept so that each subject’s baseline includes both
+a site effect and an individual effect.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Z_site</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;site&quot;</span><span class="p">])</span>
@@ -618,13 +637,14 @@ random term, the names are <code class="docutils literal notranslate"><span clas
 </div>
 </div>
 </div>
-<p>With several terms, the names include the term name:
-<code class="docutils literal notranslate"><span class="pre">G/site/sigma^2</span></code> and <code class="docutils literal notranslate"><span class="pre">G/subject/sigma^2</span></code>.</p>
+<p>The names now tell you which variance belongs to which grouping factor.
+<code class="docutils literal notranslate"><span class="pre">G/site/sigma^2</span></code> describes variation between sites and
+<code class="docutils literal notranslate"><span class="pre">G/subject/sigma^2</span></code> describes variation between subjects within sites.</p>
 </section>
 <section id="after-fitting">
 <h2>After fitting<a class="headerlink" href="#after-fitting" title="Link to this heading">¶</a></h2>
-<p>The fitted object keeps the data and parameters, so post-fit quantities are
-one call away:</p>
+<p>Check convergence before interpreting the estimates. The model stores
+the training data, so you can call these methods without passing it again.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;converged:&quot;</span><span class="p">,</span> <span class="n">reml_site_subject</span><span class="o">.</span><span class="n">is_converged</span><span class="p">())</span>
@@ -653,8 +673,9 @@ subject BLUPs: tensor([-21.999, -20.279,  13.691,  -0.570, -19.636,  54.262,  10
 </div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">blue()</span></code> returns the fixed effects, <code class="docutils literal notranslate"><span class="pre">var_blue()</span></code> their variances, and
-<code class="docutils literal notranslate"><span class="pre">blup_per_term()</span></code> one prediction vector per random term.</p>
+<p><code class="docutils literal notranslate"><span class="pre">blue()</span></code> returns the estimated population intercept and daily change.
+The square roots of <code class="docutils literal notranslate"><span class="pre">var_blue()</span></code> are their standard errors.
+<code class="docutils literal notranslate"><span class="pre">blup_per_term()</span></code> returns separate predictions for sites and subjects.</p>
 </section>
 </section>
 
@@ -736,7 +757,7 @@ subject BLUPs: tensor([-21.999, -20.279,  13.691,  -0.570, -19.636,  54.262,  10
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=58fbf978"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

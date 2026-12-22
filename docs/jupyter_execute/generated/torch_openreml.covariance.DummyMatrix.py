@@ -33,7 +33,9 @@ print(mat.colnames)
 # In[4]:
 
 
-mat = DummyMatrix(rep, block, levels=[["rep3", "rep1"], ["block1", "block2"]], lex_order=False)
+# The supplied levels exclude rep2, so those rows trigger a warning.
+levels = [["rep3", "rep1"], ["block1", "block2"]]
+mat = DummyMatrix(rep, block, levels=levels, lex_order=False)
 print(mat())
 print(mat.colnames)
 
@@ -76,6 +78,7 @@ mat.colnames
 # In[9]:
 
 
+# The first row selects rep2. The new group rep3 gets a zero row.
 mat.transform(["rep2", "rep3"])
 
 

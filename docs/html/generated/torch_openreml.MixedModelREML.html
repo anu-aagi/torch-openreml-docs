@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="REML methods" href="../api/methods.html"><link rel="prev" title="Mixed models" href="../api/reml.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>torch_openreml.MixedModelREML - torch-openreml 1.1.0 documentation</title>
+        <title>torch_openreml.MixedModelREML - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">torch-openreml 1.1.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">torch-openreml 1.1.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -185,7 +185,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">torch-openreml 1.1.0 documentation</span>
+  <span class="sidebar-brand-text">torch-openreml 1.1.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -195,6 +195,7 @@
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
   <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../vig.html">Vignettes</a><input aria-label="Toggle navigation of Vignettes" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_formula.html">Fitting Mixed Models with Formulas</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vig/vig_mixed_model_reml.html">Introduction to Mixed Model REML Estimation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vig/vig_matrix.html">The Matrix Interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../vig/vig_operator.html">The Operator Interface</a></li>
@@ -210,16 +211,28 @@
 <li class="toctree-l1"><a class="reference internal" href="../r_user.html">For R Users</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../tech.html">Technical Documentation</a></li>
 <li class="toctree-l1 current has-children"><a class="reference internal" href="../api.html">API Reference</a><input aria-label="Toggle navigation of API Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
-<li class="toctree-l2 current has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/formula.html">Formula interfaces</a><input aria-label="Toggle navigation of Formula interfaces" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.lmer.html">torch_openreml.lmer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.LmerModel.html">torch_openreml.LmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.FittedLmerModel.html">torch_openreml.formula.lme4.FittedLmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l3 current current-page"><a class="current reference internal" href="#">torch_openreml.MixedModelREML</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.methods.CForm.html">torch_openreml.methods.CForm</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.methods.Marginal.html">torch_openreml.methods.Marginal</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Matrix.html">torch_openreml.covariance.Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.AR1Matrix.html">torch_openreml.covariance.AR1Matrix</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.CompoundSymmetricMatrix.html">torch_openreml.covariance.CompoundSymmetricMatrix</a></li>
@@ -238,7 +251,7 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Operator.html">torch_openreml.covariance.Operator</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.BlockDiagonal.html">torch_openreml.covariance.BlockDiagonal</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.HadamardProduct.html">torch_openreml.covariance.HadamardProduct</a></li>
@@ -253,11 +266,11 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Stack.html">torch_openreml.covariance.Stack</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Adapter.html">torch_openreml.covariance.Adapter</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.Transform.html">torch_openreml.covariance.transform.Transform</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformChain.html">torch_openreml.covariance.transform.TransformChain</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformExp.html">torch_openreml.covariance.transform.TransformExp</a></li>
@@ -270,7 +283,7 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformSigmoid.html">torch_openreml.covariance.transform.TransformSigmoid</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
@@ -284,7 +297,7 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.loglik.html">torch_openreml.post.loglik</a></li>
 </ul>
 </li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utils</a><input aria-label="Toggle navigation of Utils" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utilities</a><input aria-label="Toggle navigation of Utilities" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.get_device.html">torch_openreml.utils.get_device</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.get_dtype.html">torch_openreml.utils.get_dtype</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.numeric_to_design_matrix.html">torch_openreml.utils.numeric_to_design_matrix</a></li>
@@ -345,103 +358,67 @@
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">torch_openreml.</span></span><span class="sig-name descname"><span class="pre">MixedModelREML</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'auto'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>REML estimator for a structured linear mixed model.</p>
-<p>The model is specified by zero or more random-effect terms and one
-residual term, supplied with the keyword <code class="docutils literal notranslate"><span class="pre">R</span></code>.  A random-effect term
-is a <code class="docutils literal notranslate"><span class="pre">(design,</span> <span class="pre">covariance)</span></code> pair, where <em>design</em> is the incidence
-matrix <span class="math notranslate nohighlight">\(\symbf{Z}_i(\boldsymbol{\theta})\)</span>, either a fixed tensor
-or a <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> — possibly
-parameterised, in which case its free parameters are part of
-<span class="math notranslate nohighlight">\(\boldsymbol{\theta}\)</span> — and <em>covariance</em> is the
-<a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> for
-<span class="math notranslate nohighlight">\(\symbf{G}_i\)</span>, or a fixed two-dimensional tensor for a
-parameter-free <span class="math notranslate nohighlight">\(\symbf{G}_i\)</span>.  The residual term is a single
-<a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> for <span class="math notranslate nohighlight">\(\symbf{R}\)</span>,
-or a fixed two-dimensional tensor, which is wrapped in a
-<a class="reference internal" href="torch_openreml.covariance.KnownMatrix.html#torch_openreml.covariance.KnownMatrix" title="torch_openreml.covariance.known_matrix.KnownMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">KnownMatrix</span></code></a>.  When
-<code class="docutils literal notranslate"><span class="pre">R</span></code> is omitted it defaults to <span class="math notranslate nohighlight">\(\sigma^2\symbf{I}\)</span>, with the
-dimension inferred from the random-effect design.</p>
-<p>The constructor builds the composite marginal covariance</p>
+<p>Fit a linear mixed model from design and covariance matrices.</p>
+<p>Pass one <code class="docutils literal notranslate"><span class="pre">(design,</span> <span class="pre">covariance)</span></code> pair per random-effect term. For example,
+<code class="docutils literal notranslate"><span class="pre">MixedModelREML(group=(z,</span> <span class="pre">ScalarMatrix(q)))</span></code> fits a common variance
+for the <code class="docutils literal notranslate"><span class="pre">q</span></code> random coefficients represented by the columns of <code class="docutils literal notranslate"><span class="pre">z</span></code>.
+Call <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a> with the response <code class="docutils literal notranslate"><span class="pre">y</span></code> and fixed-effect design
+<code class="docutils literal notranslate"><span class="pre">x</span></code> to estimate the free parameters.</p>
+<p>Each row of <code class="docutils literal notranslate"><span class="pre">x</span></code> and every random-effect design must describe the
+same observation as the corresponding value in <code class="docutils literal notranslate"><span class="pre">y</span></code>. For example,
+if the first response is the yield of plot A, the first row of each
+design matrix must describe plot A.</p>
+<p>After fitting, use <a class="reference internal" href="#torch_openreml.MixedModelREML.blue" title="torch_openreml.MixedModelREML.blue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">blue()</span></code></a> to estimate the fixed effects and
+<a class="reference internal" href="#torch_openreml.MixedModelREML.blup_per_term" title="torch_openreml.MixedModelREML.blup_per_term"><code class="xref py py-meth docutils literal notranslate"><span class="pre">blup_per_term()</span></code></a> to predict the random effects by name.
+<a class="reference internal" href="#torch_openreml.MixedModelREML.marginal_predict" title="torch_openreml.MixedModelREML.marginal_predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">marginal_predict()</span></code></a> uses only the fixed effects. <a class="reference internal" href="#torch_openreml.MixedModelREML.predict" title="torch_openreml.MixedModelREML.predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">predict()</span></code></a>
+also includes the random effects. Both reuse the training data.</p>
+<p>The model joins the design matrices side by side to form
+<span class="math notranslate nohighlight">\(\symbf{Z}\)</span> and places their covariance matrices along the
+diagonal of <span class="math notranslate nohighlight">\(\symbf{G}\)</span>. The marginal covariance is</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\symbf{V}(\boldsymbol{\theta})
 = \symbf{R}(\boldsymbol{\theta})
   + \symbf{Z}(\boldsymbol{\theta})
     \symbf{G}(\boldsymbol{\theta})
-    \symbf{Z}(\boldsymbol{\theta})^\top,\]</div>
+    \symbf{Z}(\boldsymbol{\theta})^\top.\]</div>
 </div>
-<p>with <span class="math notranslate nohighlight">\(\symbf{Z}(\boldsymbol{\theta})\)</span> the column-wise
-augmentation of the <span class="math notranslate nohighlight">\(\symbf{Z}_i(\boldsymbol{\theta})\)</span> and
-<span class="math notranslate nohighlight">\(\symbf{G}(\boldsymbol{\theta})\)</span> their block-diagonal
-combination.  Score and average-information evaluation is then
-dispatched to a numerical method:</p>
-<ul class="simple">
-<li><p><a class="reference internal" href="torch_openreml.methods.CForm.html#torch_openreml.methods.CForm" title="torch_openreml.methods.cform.CForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">CForm</span></code></a> for one or more
-random-effect blocks, with fixed or parameterised designs and
-dense, invertible <span class="math notranslate nohighlight">\(\symbf{G}\)</span> and <span class="math notranslate nohighlight">\(\symbf{R}\)</span>;</p></li>
-<li><p><a class="reference internal" href="torch_openreml.methods.Marginal.html#torch_openreml.methods.Marginal" title="torch_openreml.methods.marginal.Marginal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Marginal</span></code></a> for the general
-<span class="math notranslate nohighlight">\(\symbf{V}\)</span>-based case, including multiple random-effect
-blocks and approximate traces.</p></li>
-</ul>
-<p>The method is selected by <code class="xref py py-attr docutils literal notranslate"><span class="pre">method</span></code>, which is <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> by
-default.  With <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> CForm is used when the model is eligible for
-it and Marginal otherwise; if an eligible CForm fails, a warning is
-emitted and Marginal is used instead.  <code class="docutils literal notranslate"><span class="pre">&quot;cform&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;marginal&quot;</span></code>
-force a particular method.  A configured
-<a class="reference internal" href="torch_openreml.methods.CForm.html#torch_openreml.methods.CForm" title="torch_openreml.methods.cform.CForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">CForm</span></code></a> or
-<a class="reference internal" href="torch_openreml.methods.Marginal.html#torch_openreml.methods.Marginal" title="torch_openreml.methods.marginal.Marginal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Marginal</span></code></a> instance may also
-be supplied, for example <code class="docutils literal notranslate"><span class="pre">Marginal(trace_approx=&quot;auto&quot;)</span></code>; the
-instance is stored on the model and reused across steps.</p>
-<p>Free covariance parameters are ordered as
-<code class="docutils literal notranslate"><span class="pre">[free_params_Z,</span> <span class="pre">free_params_G,</span> <span class="pre">free_params_R]</span></code>.  A block with no free
-parameters occupies a zero-length slice.  The fitted model keeps the
-optimisation trace in <code class="xref py py-attr docutils literal notranslate"><span class="pre">history</span></code>; use <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a> for fitting
-and <a class="reference internal" href="#torch_openreml.MixedModelREML.blue" title="torch_openreml.MixedModelREML.blue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">blue()</span></code></a>, <a class="reference internal" href="#torch_openreml.MixedModelREML.blup" title="torch_openreml.MixedModelREML.blup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">blup()</span></code></a>, <a class="reference internal" href="#torch_openreml.MixedModelREML.blup_per_term" title="torch_openreml.MixedModelREML.blup_per_term"><code class="xref py py-meth docutils literal notranslate"><span class="pre">blup_per_term()</span></code></a>, <a class="reference internal" href="#torch_openreml.MixedModelREML.build_params" title="torch_openreml.MixedModelREML.build_params"><code class="xref py py-meth docutils literal notranslate"><span class="pre">build_params()</span></code></a>, <a class="reference internal" href="#torch_openreml.MixedModelREML.marginal_predict" title="torch_openreml.MixedModelREML.marginal_predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">marginal_predict()</span></code></a>, <a class="reference internal" href="#torch_openreml.MixedModelREML.marginal_residual" title="torch_openreml.MixedModelREML.marginal_residual"><code class="xref py py-meth docutils literal notranslate"><span class="pre">marginal_residual()</span></code></a>, <a class="reference internal" href="#torch_openreml.MixedModelREML.predict" title="torch_openreml.MixedModelREML.predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">predict()</span></code></a>, <a class="reference internal" href="#torch_openreml.MixedModelREML.residual" title="torch_openreml.MixedModelREML.residual"><code class="xref py py-meth docutils literal notranslate"><span class="pre">residual()</span></code></a> and <a class="reference internal" href="#torch_openreml.MixedModelREML.loglik" title="torch_openreml.MixedModelREML.loglik"><code class="xref py py-meth docutils literal notranslate"><span class="pre">loglik()</span></code></a>
-for post-fitting quantities.</p>
+<p>The free parameter vector contains the parameters of <code class="docutils literal notranslate"><span class="pre">Z</span></code>, then <code class="docutils literal notranslate"><span class="pre">G</span></code>,
+then <code class="docutils literal notranslate"><span class="pre">R</span></code>. Fixed tensors contribute no parameters. Use
+<code class="docutils literal notranslate"><span class="pre">model.V.free_param_names</span></code> to check the order before supplying
+initial values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>*args</strong> – Random-effect <code class="docutils literal notranslate"><span class="pre">(design,</span> <span class="pre">covariance)</span></code> pairs.</p></li>
-<li><p><strong>R</strong> – Residual covariance <span class="math notranslate nohighlight">\(\symbf{R}\)</span>, either a
-<a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> or a fixed
-two-dimensional tensor, which is wrapped in a
-<a class="reference internal" href="torch_openreml.covariance.KnownMatrix.html#torch_openreml.covariance.KnownMatrix" title="torch_openreml.covariance.known_matrix.KnownMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">KnownMatrix</span></code></a>.
-Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>, in which case
-<span class="math notranslate nohighlight">\(\sigma^2\symbf{I}\)</span> is used, i.e. a
-<a class="reference internal" href="torch_openreml.covariance.ScalarMatrix.html#torch_openreml.covariance.ScalarMatrix" title="torch_openreml.covariance.scalar_matrix.ScalarMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScalarMatrix</span></code></a>
-whose dimension is inferred from the random-effect design.
-<code class="docutils literal notranslate"><span class="pre">R</span></code> must be supplied explicitly when the model has no
-random-effect terms, because the dimension cannot then be
-inferred.</p></li>
-<li><p><strong>method</strong> – Numerical method used for score and average-information
-evaluation.  <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> (the default) uses
-<a class="reference internal" href="torch_openreml.methods.CForm.html#torch_openreml.methods.CForm" title="torch_openreml.methods.cform.CForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">CForm</span></code></a> when the model is
-eligible for it and
-<a class="reference internal" href="torch_openreml.methods.Marginal.html#torch_openreml.methods.Marginal" title="torch_openreml.methods.marginal.Marginal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Marginal</span></code></a> otherwise; if
-an eligible CForm fails, a warning is emitted and Marginal is
-used instead.  <code class="docutils literal notranslate"><span class="pre">&quot;cform&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;marginal&quot;</span></code> force one method; a
-configured
-<a class="reference internal" href="torch_openreml.methods.CForm.html#torch_openreml.methods.CForm" title="torch_openreml.methods.cform.CForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">CForm</span></code></a> or
-<a class="reference internal" href="torch_openreml.methods.Marginal.html#torch_openreml.methods.Marginal" title="torch_openreml.methods.marginal.Marginal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Marginal</span></code></a> instance is
-stored on the model and reused across steps.  Any other value
-behaves like <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>.</p></li>
-<li><p><strong>**kwargs</strong> – Named random-effect terms, each a <code class="docutils literal notranslate"><span class="pre">(design,</span>
-<span class="pre">covariance)</span></code> pair.  Term names must be unique, and no term may
-be named <code class="docutils literal notranslate"><span class="pre">R</span></code> (or <code class="docutils literal notranslate"><span class="pre">method</span></code>).</p></li>
+<li><p><strong>*args</strong> – Random-effect pairs. For <code class="docutils literal notranslate"><span class="pre">n</span></code> observations and <code class="docutils literal notranslate"><span class="pre">q</span></code> random
+coefficients in a term, supply an <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">q)</span></code> design and a
+<code class="docutils literal notranslate"><span class="pre">(q,</span> <span class="pre">q)</span></code> covariance. Each can be a fixed tensor or a
+<a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> with its own parameters.</p></li>
+<li><p><strong>R</strong> – Residual covariance of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">n)</span></code>, as a matrix object or
+a fixed tensor. By default, the model infers <code class="docutils literal notranslate"><span class="pre">n</span></code> from the design
+and estimates a common residual variance <span class="math notranslate nohighlight">\(\sigma^2\)</span> for
+independent observations. Supply <code class="docutils literal notranslate"><span class="pre">R</span></code> explicitly if there are
+no random effects.</p></li>
+<li><p><strong>method</strong> – By default, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> tries <a class="reference internal" href="torch_openreml.methods.CForm.html#torch_openreml.methods.CForm" title="torch_openreml.methods.CForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">CForm</span></code></a>
+for models with random effects. It uses
+<a class="reference internal" href="torch_openreml.methods.Marginal.html#torch_openreml.methods.Marginal" title="torch_openreml.methods.Marginal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Marginal</span></code></a> for other models or if
+CForm raises a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>. The fallback emits a warning in
+<a class="reference internal" href="#torch_openreml.MixedModelREML.ai_step" title="torch_openreml.MixedModelREML.ai_step"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ai_step()</span></code></a> and runs silently in <a class="reference internal" href="#torch_openreml.MixedModelREML.loglik" title="torch_openreml.MixedModelREML.loglik"><code class="xref py py-meth docutils literal notranslate"><span class="pre">loglik()</span></code></a>. Choose
+<code class="docutils literal notranslate"><span class="pre">&quot;cform&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;marginal&quot;</span></code> to force a method, or pass a configured
+instance such as <code class="docutils literal notranslate"><span class="pre">Marginal(trace_approx=&quot;auto&quot;)</span></code> to reuse it
+across iterations. Unrecognised strings behave like <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>.</p></li>
+<li><p><strong>**kwargs</strong> – Named random-effect pairs. Positional terms come first
+and receive names such as <code class="docutils literal notranslate"><span class="pre">random_term_0</span></code>. Names must be unique.
+The keywords <code class="docutils literal notranslate"><span class="pre">R</span></code> and <code class="docutils literal notranslate"><span class="pre">method</span></code> are reserved.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><strong>TypeError</strong> – If a positional argument is not a <code class="docutils literal notranslate"><span class="pre">(design,</span>
-&#160;&#160;&#160; <span class="pre">covariance)</span></code> pair, a design is not a tensor or
-    <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a>, or a
-    covariance is not a
-    <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> or a fixed
-    two-dimensional tensor.</p></li>
-<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">R</span></code> is omitted and the model has no random-effect
-    terms, a term has the wrong length, a random-effect covariance
-    tensor is not two-dimensional, a term name is duplicated, or the
-    marginal covariance has no free parameters.</p></li>
+<li><p><strong>TypeError</strong> – If a positional term is neither a list nor a tuple, or
+    a design or covariance has an unsupported type.</p></li>
+<li><p><strong>ValueError</strong> – If a term is malformed, a name is repeated, a covariance
+    tensor has the wrong number of dimensions, the model has no free
+    parameters, or both <code class="docutils literal notranslate"><span class="pre">R</span></code> and the random effects are missing.</p></li>
 </ul>
 </dd>
 </dl>
@@ -452,27 +429,28 @@ be named <code class="docutils literal notranslate"><span class="pre">R</span></
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">MixedModelREML</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScalarMatrix</span><span class="p">,</span> <span class="n">DummyMatrix</span>
 
-<span class="n">n</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">3</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="n">group</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;g</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">20</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
 <span class="n">z</span> <span class="o">=</span> <span class="n">DummyMatrix</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
-<span class="n">reml</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">((</span><span class="n">z</span><span class="p">,</span> <span class="n">ScalarMatrix</span><span class="p">(</span><span class="mi">20</span><span class="p">)),</span> <span class="n">R</span><span class="o">=</span><span class="n">ScalarMatrix</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
-<span class="n">free_param_names</span><span class="p">,</span> <span class="n">free_params_hat</span> <span class="o">=</span> <span class="n">reml</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]),</span> <span class="n">verbose</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># Simulate a common intercept, a group effect and independent noise.</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mf">3.0</span> <span class="o">+</span> <span class="n">z</span><span class="p">()</span> <span class="o">@</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+<span class="n">reml</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">(</span><span class="n">group</span><span class="o">=</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">ScalarMatrix</span><span class="p">(</span><span class="mi">20</span><span class="p">)))</span>
+<span class="n">names</span><span class="p">,</span> <span class="n">estimates</span> <span class="o">=</span> <span class="n">reml</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reml</span><span class="o">.</span><span class="n">is_converged</span><span class="p">())</span>
+<span class="n">reml</span><span class="o">.</span><span class="n">blup_per_term</span><span class="p">()[</span><span class="s2">&quot;group&quot;</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>[  1] ∥∇∥:      15.6214, ∥Δ∥: 2.8868, η: 1.00, ∥Δᶜ∥: 2.8868, accepted: True , log 𝓛: -60.0087
-[  2] ∥∇∥:       1.9222, ∥Δ∥: 6.4072, η: 1.00, ∥Δᶜ∥: 6.4072, accepted: True , log 𝓛: -60.0024
-[  3] ∥∇∥:       2.6907, ∥Δ∥: 0.0143, η: 1.00, ∥Δᶜ∥: 0.0143, accepted: True , log 𝓛: -59.9834
-[  4] ∥∇∥:       0.0387, ∥Δ∥: 0.0002, η: 1.00, ∥Δᶜ∥: 0.0002, accepted: True , log 𝓛: -59.9834
-[  5] ∥∇∥:       0.0000, ∥Δ∥: 0.0000, η: 0.50, ∥Δᶜ∥: 0.0000, accepted: True , log 𝓛: -59.9834
-
-[∇: score, Δ: 𝐉⁻¹∇, η: step length, Δᶜ: clip(𝛉 + ηΔ, lb, ub) - 𝛉, 𝓛: restricted likelihood]
-
-✓ Converged at iteration 5, total time: 0.02s
-
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>True
+</pre></div>
+</div>
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([-1.5611, -1.4236, -0.4000, -0.8361,  0.2296, -1.6511, -0.8015,  1.3557,
+         0.3508, -0.3882,  1.2098,  0.1886,  0.9270,  1.3326,  0.2321, -1.6285,
+         0.6162,  0.6303,  1.5245,  0.0930])
 </pre></div>
 </div>
 </div>
@@ -482,73 +460,73 @@ be named <code class="docutils literal notranslate"><span class="pre">R</span></
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.ai_step" title="torch_openreml.MixedModelREML.ai_step"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ai_step</span></code></a>([y, x, free_params, require_loglik])</p></td>
-<td><p>Evaluate one AI step with the selected method.</p></td>
+<td><p>Compute the score and average information (AI) at the given parameters.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.blue" title="torch_openreml.MixedModelREML.blue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">blue</span></code></a>([y, x, free_params])</p></td>
-<td><p>Best linear unbiased estimator of the fixed effects.</p></td>
+<td><p>Compute the best linear unbiased estimates (BLUEs) of the fixed effects.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.blup" title="torch_openreml.MixedModelREML.blup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">blup</span></code></a>([y, x, free_params])</p></td>
-<td><p>Best linear unbiased predictions of the random effects.</p></td>
+<td><p>Compute the best linear unbiased predictions (BLUPs) of the random effects.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.blup_per_term" title="torch_openreml.MixedModelREML.blup_per_term"><code class="xref py py-obj docutils literal notranslate"><span class="pre">blup_per_term</span></code></a>([y, x, free_params])</p></td>
-<td><p>BLUPs split by random-effect term.</p></td>
+<td><p>Return random-effect predictions grouped by term name.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.build_params" title="torch_openreml.MixedModelREML.build_params"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_params</span></code></a>([free_params, include_fixed, ...])</p></td>
-<td><p>Build covariance parameters from free parameters.</p></td>
+<td><p>Convert free parameters to the values used to build the model matrices.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.c_inverse_blocks" title="torch_openreml.MixedModelREML.c_inverse_blocks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">c_inverse_blocks</span></code></a>([x, free_params])</p></td>
 <td><p>Blocks of the inverse of the mixed-model coefficient matrix.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.cov_blue" title="torch_openreml.MixedModelREML.cov_blue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cov_blue</span></code></a>([x, free_params])</p></td>
-<td><p>Covariance matrix of the fixed-effect BLUE.</p></td>
+<td><p>Return the covariance matrix of the fixed-effect estimates.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.cov_blup" title="torch_openreml.MixedModelREML.cov_blup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cov_blup</span></code></a>([x, free_params])</p></td>
-<td><p>Covariance matrix of the BLUPs.</p></td>
+<td><p>Return the covariance of the random-effect predictions (BLUPs).</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.cov_blup_per_term" title="torch_openreml.MixedModelREML.cov_blup_per_term"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cov_blup_per_term</span></code></a>([x, free_params])</p></td>
-<td><p>BLUP covariance matrices split by random-effect term.</p></td>
+<td><p>Return the covariance of the predictions within each random-effect term.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.get_free_params" title="torch_openreml.MixedModelREML.get_free_params"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_free_params</span></code></a>([select])</p></td>
-<td><p>Return a covariance-parameter iterate from the history.</p></td>
+<td><p>Return the names and values of the free parameters from a recorded iteration.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.is_converged" title="torch_openreml.MixedModelREML.is_converged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_converged</span></code></a>()</p></td>
-<td><p>Whether the log-likelihood and parameter update have settled.</p></td>
+<td><p>Check whether the latest iteration meets every enabled stopping criterion.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.loglik" title="torch_openreml.MixedModelREML.loglik"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loglik</span></code></a>([y, x, free_params])</p></td>
-<td><p>Evaluate the restricted log-likelihood with the selected method.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.loglik" title="torch_openreml.MixedModelREML.loglik"><code class="xref py py-obj docutils literal notranslate"><span class="pre">loglik</span></code></a>([y, x, free_params, include_constant])</p></td>
+<td><p>Evaluate the restricted log-likelihood and report which method ran.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.marginal_predict" title="torch_openreml.MixedModelREML.marginal_predict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">marginal_predict</span></code></a>([y, x, free_params])</p></td>
-<td><p>Marginal fitted values at <code class="docutils literal notranslate"><span class="pre">free_params</span></code>.</p></td>
+<td><p>Return fitted values using only the fixed effects.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.marginal_residual" title="torch_openreml.MixedModelREML.marginal_residual"><code class="xref py py-obj docutils literal notranslate"><span class="pre">marginal_residual</span></code></a>([y, x, free_params])</p></td>
-<td><p>Marginal residuals at <code class="docutils literal notranslate"><span class="pre">free_params</span></code>.</p></td>
+<td><p>Subtract the fixed-effect fitted values from the observed responses.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-obj docutils literal notranslate"><span class="pre">optimize</span></code></a>(y, x[, init_values, max_iter, lb, ...])</p></td>
-<td><p>Run the AI-REML optimisation loop with Armijo backtracking.</p></td>
+<td><p>Estimate the free parameters by average-information REML (AI-REML).</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.predict" title="torch_openreml.MixedModelREML.predict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">predict</span></code></a>([y, x, free_params])</p></td>
-<td><p>Conditional fitted values including random effects.</p></td>
+<td><p>Return fitted values using both fixed and random effects.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.predict_new" title="torch_openreml.MixedModelREML.predict_new"><code class="xref py py-obj docutils literal notranslate"><span class="pre">predict_new</span></code></a>(x[, z, free_params])</p></td>
-<td><p>Predictions at new rows from already-built design matrices.</p></td>
+<td><p>Predict responses for new observations using a fitted model.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.residual" title="torch_openreml.MixedModelREML.residual"><code class="xref py py-obj docutils literal notranslate"><span class="pre">residual</span></code></a>([y, x, free_params])</p></td>
-<td><p>Conditional residuals after removing fixed and random effects.</p></td>
+<td><p>Return observed responses minus the fitted values from <a class="reference internal" href="#torch_openreml.MixedModelREML.predict" title="torch_openreml.MixedModelREML.predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">predict()</span></code></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.tree" title="torch_openreml.MixedModelREML.tree"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tree</span></code></a>([free_params])</p></td>
-<td><p>Evaluate the covariance structure and return its path-keyed tree.</p></td>
+<td><p>Evaluate the covariance matrices and index the results by path.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.update" title="torch_openreml.MixedModelREML.update"><code class="xref py py-obj docutils literal notranslate"><span class="pre">update</span></code></a>(free_params, delta, eta[, lb, ub])</p></td>
 <td><p>Apply a damped AI step and clip to bounds.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.var_blue" title="torch_openreml.MixedModelREML.var_blue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">var_blue</span></code></a>([x, free_params])</p></td>
-<td><p>Variances of the fixed-effect BLUE.</p></td>
+<td><p>Return the sampling variance of each fixed-effect estimate.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.var_blup" title="torch_openreml.MixedModelREML.var_blup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">var_blup</span></code></a>([x, free_params])</p></td>
-<td><p>Variances of the BLUPs.</p></td>
+<td><p>Return the sampling variance of each random-effect prediction.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.var_blup_per_term" title="torch_openreml.MixedModelREML.var_blup_per_term"><code class="xref py py-obj docutils literal notranslate"><span class="pre">var_blup_per_term</span></code></a>([x, free_params])</p></td>
-<td><p>BLUP variances split by random-effect term.</p></td>
+<td><p>Return the sampling variances of the predictions for each random-effect term.</p></td>
 </tr>
 </tbody>
 </table>
@@ -558,22 +536,22 @@ be named <code class="docutils literal notranslate"><span class="pre">R</span></
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.G" title="torch_openreml.MixedModelREML.G"><code class="xref py py-obj docutils literal notranslate"><span class="pre">G</span></code></a></p></td>
-<td><p>Composite random-effect covariance <span class="math notranslate nohighlight">\(\symbf{G}\)</span>.</p></td>
+<td><p>Block-diagonal covariance of all random effects, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if there are none.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.G_terms" title="torch_openreml.MixedModelREML.G_terms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">G_terms</span></code></a></p></td>
-<td><p>Named <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">covariance)</span></code> random-effect terms.</p></td>
+<td><p>List of <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">covariance)</span></code> pairs in model order.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.R" title="torch_openreml.MixedModelREML.R"><code class="xref py py-obj docutils literal notranslate"><span class="pre">R</span></code></a></p></td>
 <td><p>Residual covariance <span class="math notranslate nohighlight">\(\symbf{R}\)</span>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.V" title="torch_openreml.MixedModelREML.V"><code class="xref py py-obj docutils literal notranslate"><span class="pre">V</span></code></a></p></td>
-<td><p>Marginal covariance <span class="math notranslate nohighlight">\(\symbf{V}(\boldsymbol{\theta})=\symbf{R}(\boldsymbol{\theta})+\symbf{Z}(\boldsymbol{\theta})\symbf{G}(\boldsymbol{\theta})\symbf{Z}(\boldsymbol{\theta})^\top\)</span>.</p></td>
+<td><p>Marginal covariance <span class="math notranslate nohighlight">\(\symbf{V} = \symbf{R} + \symbf{Z}\symbf{G}\symbf{Z}^\top\)</span>, or <code class="docutils literal notranslate"><span class="pre">R</span></code> alone for a model without random effects.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.Z" title="torch_openreml.MixedModelREML.Z"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Z</span></code></a></p></td>
-<td><p>Composite incidence matrix <span class="math notranslate nohighlight">\(\symbf{Z}(\boldsymbol{\theta})\)</span>; it may carry its own free parameters.</p></td>
+<td><p>Random-effect designs joined by columns, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if there are no random effects.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.MixedModelREML.Z_terms" title="torch_openreml.MixedModelREML.Z_terms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Z_terms</span></code></a></p></td>
-<td><p>Named <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">design)</span></code> random-effect terms.</p></td>
+<td><p>List of <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">design)</span></code> pairs in model order.</p></td>
 </tr>
 </tbody>
 </table>
@@ -581,7 +559,7 @@ be named <code class="docutils literal notranslate"><span class="pre">R</span></
 <dl class="py property">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.V">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">V</span></span><a class="headerlink" href="#torch_openreml.MixedModelREML.V" title="Link to this definition">¶</a></dt>
-<dd><p>Marginal covariance <span class="math notranslate nohighlight">\(\symbf{V}(\boldsymbol{\theta})=\symbf{R}(\boldsymbol{\theta})+\symbf{Z}(\boldsymbol{\theta})\symbf{G}(\boldsymbol{\theta})\symbf{Z}(\boldsymbol{\theta})^\top\)</span>.</p>
+<dd><p>Marginal covariance <span class="math notranslate nohighlight">\(\symbf{V} = \symbf{R} + \symbf{Z}\symbf{G}\symbf{Z}^\top\)</span>, or <code class="docutils literal notranslate"><span class="pre">R</span></code> alone for a model without random effects.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -593,47 +571,48 @@ be named <code class="docutils literal notranslate"><span class="pre">R</span></
 <dl class="py property">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.G">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">G</span></span><a class="headerlink" href="#torch_openreml.MixedModelREML.G" title="Link to this definition">¶</a></dt>
-<dd><p>Composite random-effect covariance <span class="math notranslate nohighlight">\(\symbf{G}\)</span>.</p>
+<dd><p>Block-diagonal covariance of all random effects, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if there are none.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.Z">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Z</span></span><a class="headerlink" href="#torch_openreml.MixedModelREML.Z" title="Link to this definition">¶</a></dt>
-<dd><p>Composite incidence matrix <span class="math notranslate nohighlight">\(\symbf{Z}(\boldsymbol{\theta})\)</span>; it may carry its own free parameters.</p>
+<dd><p>Random-effect designs joined by columns, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if there are no random effects.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.G_terms">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">G_terms</span></span><a class="headerlink" href="#torch_openreml.MixedModelREML.G_terms" title="Link to this definition">¶</a></dt>
-<dd><p>Named <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">covariance)</span></code> random-effect terms.</p>
+<dd><p>List of <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">covariance)</span></code> pairs in model order.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.Z_terms">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Z_terms</span></span><a class="headerlink" href="#torch_openreml.MixedModelREML.Z_terms" title="Link to this definition">¶</a></dt>
-<dd><p>Named <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">design)</span></code> random-effect terms.</p>
+<dd><p>List of <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">design)</span></code> pairs in model order.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.ai_step">
 <span class="sig-name descname"><span class="pre">ai_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">require_loglik</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.ai_step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.ai_step" title="Link to this definition">¶</a></dt>
-<dd><p>Evaluate one AI step with the selected method.</p>
-<p>The score and AI matrix are computed by
-<a class="reference internal" href="torch_openreml.methods.CForm.html#torch_openreml.methods.CForm" title="torch_openreml.methods.cform.CForm"><code class="xref py py-class docutils literal notranslate"><span class="pre">CForm</span></code></a> or
-<a class="reference internal" href="torch_openreml.methods.Marginal.html#torch_openreml.methods.Marginal" title="torch_openreml.methods.marginal.Marginal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Marginal</span></code></a>.  With
-<code class="docutils literal notranslate"><span class="pre">method=&quot;auto&quot;</span></code> CForm is used when the model is eligible for it and
-Marginal otherwise; if an eligible CForm fails, a warning is emitted
-and Marginal is used instead.</p>
+<dd><p>Compute the score and average information (AI) at the given parameters.</p>
+<p>The score is the gradient of the restricted log-likelihood. The AI
+matrix describes its curvature. Both use the same order as
+<code class="docutils literal notranslate"><span class="pre">self.V.free_param_names</span></code>, where <code class="docutils literal notranslate"><span class="pre">k</span></code> is the number of free parameters.
+This call leaves the parameter values unchanged. Use <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>
+to run the fitting loop.</p>
+<p>In automatic mode, if CForm raises a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>, this method
+issues a warning and retries with Marginal.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>y</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>.
-Default: the response stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
-Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Flat covariance-parameter
-tensor, ordered as <code class="docutils literal notranslate"><span class="pre">[free_params_Z,</span> <span class="pre">free_params_G,</span>
-<span class="pre">free_params_R]</span></code>. Default: the last fitted iterate.</p></li>
+Omit both <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> to reuse the data from <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
+<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 <li><p><strong>require_loglik</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to evaluate the
 restricted log-likelihood.  Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
 </ul>
@@ -654,18 +633,19 @@ tensor, or <code class="docutils literal notranslate"><span class="pre">torch.na
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.blue">
 <span class="sig-name descname"><span class="pre">blue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.blue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.blue" title="Link to this definition">¶</a></dt>
-<dd><p>Best linear unbiased estimator of the fixed effects.</p>
+<dd><p>Compute the best linear unbiased estimates (BLUEs) of the fixed effects.</p>
+<p>The model uses generalised least squares. The estimates follow the
+column order of <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>y</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>.
-Default: the response stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
-Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to select a fitted
-iterate. If omitted, the last fitted parameters are used.
-A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit exists.</p></li>
+Omit both <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> to reuse the data from <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
+<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -703,7 +683,7 @@ A <code class="docutils literal notranslate"><span class="pre">ValueError</span>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.cov_blue">
 <span class="sig-name descname"><span class="pre">cov_blue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.cov_blue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.cov_blue" title="Link to this definition">¶</a></dt>
-<dd><p>Covariance matrix of the fixed-effect BLUE.</p>
+<dd><p>Return the covariance matrix of the fixed-effect estimates.</p>
 <p>The BLUE is
 <span class="math notranslate nohighlight">\(\hat{\boldsymbol{\beta}} = (\symbf{X}^{\top}\symbf{V}^{-1}\symbf{X})^{-1} \symbf{X}^{\top}\symbf{V}^{-1}\symbf{y}\)</span>,
 so its covariance is</p>
@@ -720,10 +700,10 @@ the covariance parameters.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
 Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to select a fitted
-iterate. If omitted, the last fitted parameters are used.
-A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit exists.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -761,24 +741,23 @@ A <code class="docutils literal notranslate"><span class="pre">ValueError</span>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.var_blue">
 <span class="sig-name descname"><span class="pre">var_blue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.var_blue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.var_blue" title="Link to this definition">¶</a></dt>
-<dd><p>Variances of the fixed-effect BLUE.</p>
-<p>This is the diagonal of <a class="reference internal" href="#torch_openreml.MixedModelREML.cov_blue" title="torch_openreml.MixedModelREML.cov_blue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cov_blue()</span></code></a>,</p>
+<dd><p>Return the sampling variance of each fixed-effect estimate.</p>
+<p>The result is the diagonal of <a class="reference internal" href="#torch_openreml.MixedModelREML.cov_blue" title="torch_openreml.MixedModelREML.cov_blue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cov_blue()</span></code></a>.</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\operatorname{Var}(\hat{\beta}_j)
 = \left[\left(\symbf{X}^{\top}\symbf{V}^{-1}\symbf{X}\right)^{-1}
-  \right]_{jj},\]</div>
+  \right]_{jj}.\]</div>
 </div>
-<p>the sampling variance of each fixed-effect estimate.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
 Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to select a fitted
-iterate. If omitted, the last fitted parameters are used.
-A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit exists.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -838,10 +817,10 @@ random-effect predictions.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
 Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to select a fitted
-iterate. If omitted, the last fitted parameters are used.
-A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit exists.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -885,18 +864,17 @@ A <code class="docutils literal notranslate"><span class="pre">ValueError</span>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.marginal_predict">
 <span class="sig-name descname"><span class="pre">marginal_predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.marginal_predict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.marginal_predict" title="Link to this definition">¶</a></dt>
-<dd><p>Marginal fitted values at <code class="docutils literal notranslate"><span class="pre">free_params</span></code>.</p>
+<dd><p>Return fitted values using only the fixed effects.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>y</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>.
-Default: the response stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
-Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to select a fitted
-iterate. If omitted, the last fitted parameters are used.
-A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit exists.</p></li>
+Omit both <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> to reuse the data from <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
+<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -911,18 +889,17 @@ A <code class="docutils literal notranslate"><span class="pre">ValueError</span>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.marginal_residual">
 <span class="sig-name descname"><span class="pre">marginal_residual</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.marginal_residual"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.marginal_residual" title="Link to this definition">¶</a></dt>
-<dd><p>Marginal residuals at <code class="docutils literal notranslate"><span class="pre">free_params</span></code>.</p>
+<dd><p>Subtract the fixed-effect fitted values from the observed responses.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>y</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>.
-Default: the response stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
-Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to select a fitted
-iterate. If omitted, the last fitted parameters are used.
-A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit exists.</p></li>
+Omit both <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> to reuse the data from <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
+<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -937,7 +914,7 @@ A <code class="docutils literal notranslate"><span class="pre">ValueError</span>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.blup">
 <span class="sig-name descname"><span class="pre">blup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.blup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.blup" title="Link to this definition">¶</a></dt>
-<dd><p>Best linear unbiased predictions of the random effects.</p>
+<dd><p>Compute the best linear unbiased predictions (BLUPs) of the random effects.</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\hat{\symbf{b}}
@@ -948,14 +925,12 @@ A <code class="docutils literal notranslate"><span class="pre">ValueError</span>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>y</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>.
-Default: the response stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
-Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters in model order, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to
-select a fitted iterate. If omitted, the last fitted
-parameters are used. A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit
-exists.</p></li>
+Omit both <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> to reuse the data from <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
+<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -997,7 +972,7 @@ exists.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.cov_blup">
 <span class="sig-name descname"><span class="pre">cov_blup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.cov_blup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.cov_blup" title="Link to this definition">¶</a></dt>
-<dd><p>Covariance matrix of the BLUPs.</p>
+<dd><p>Return the covariance of the random-effect predictions (BLUPs).</p>
 <p>The BLUP is
 <span class="math notranslate nohighlight">\(\hat{\symbf{b}} = \symbf{G}\symbf{Z}^{\top}\symbf{P}\symbf{y}\)</span>,
 so its covariance is</p>
@@ -1017,11 +992,10 @@ only on the design and the covariance parameters.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
 Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters in model order, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to
-select a fitted iterate. If omitted, the last fitted
-parameters are used. A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit
-exists.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1066,21 +1040,19 @@ exists.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.var_blup">
 <span class="sig-name descname"><span class="pre">var_blup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.var_blup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.var_blup" title="Link to this definition">¶</a></dt>
-<dd><p>Variances of the BLUPs.</p>
-<p>This is the diagonal of <a class="reference internal" href="#torch_openreml.MixedModelREML.cov_blup" title="torch_openreml.MixedModelREML.cov_blup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cov_blup()</span></code></a>, the sampling variance of
-each random-effect prediction.  The variance does not depend on the
-response <span class="math notranslate nohighlight">\(\symbf{y}\)</span>, only on the design and the covariance
-parameters.</p>
+<dd><p>Return the sampling variance of each random-effect prediction.</p>
+<p>The result is the diagonal of <a class="reference internal" href="#torch_openreml.MixedModelREML.cov_blup" title="torch_openreml.MixedModelREML.cov_blup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cov_blup()</span></code></a>. For the variance of
+the prediction errors, use the diagonal of the <code class="docutils literal notranslate"><span class="pre">C22</span></code> block from
+<a class="reference internal" href="#torch_openreml.MixedModelREML.c_inverse_blocks" title="torch_openreml.MixedModelREML.c_inverse_blocks"><code class="xref py py-meth docutils literal notranslate"><span class="pre">c_inverse_blocks()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
 Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters in model order, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to
-select a fitted iterate. If omitted, the last fitted
-parameters are used. A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit
-exists.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1121,21 +1093,20 @@ exists.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.blup_per_term">
 <span class="sig-name descname"><span class="pre">blup_per_term</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.blup_per_term"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.blup_per_term" title="Link to this definition">¶</a></dt>
-<dd><p>BLUPs split by random-effect term.</p>
-<p>The combined BLUP is computed once, then sliced into the
-random-effect term order used by the constructor. This shares one
-factorization and one residual solve across all terms.</p>
+<dd><p>Return random-effect predictions grouped by term name.</p>
+<p>The model predicts all random effects together, then splits the
+result in the order you supplied the terms. For example, a term
+named <code class="docutils literal notranslate"><span class="pre">group</span></code> has predictions at <code class="docutils literal notranslate"><span class="pre">model.blup_per_term()[&quot;group&quot;]</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>y</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>.
-Default: the response stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
-Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to select a fitted
-iterate. If omitted, the last fitted parameters are used.
-A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit exists.</p></li>
+Omit both <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> to reuse the data from <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
+<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1184,7 +1155,7 @@ shape <code class="docutils literal notranslate"><span class="pre">(q_i,)</span>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.cov_blup_per_term">
 <span class="sig-name descname"><span class="pre">cov_blup_per_term</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.cov_blup_per_term"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.cov_blup_per_term" title="Link to this definition">¶</a></dt>
-<dd><p>BLUP covariance matrices split by random-effect term.</p>
+<dd><p>Return the covariance of the predictions within each random-effect term.</p>
 <p>The combined BLUP covariance is computed once, then sliced into the
 random-effect term order used by the constructor. Each entry is the
 covariance of that term’s BLUPs,</p>
@@ -1202,11 +1173,10 @@ Cross-covariances between terms can be sliced from the full
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
 Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters in model order, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to
-select a fitted iterate. If omitted, the last fitted
-parameters are used. A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit
-exists.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1260,7 +1230,7 @@ matrix of shape <code class="docutils literal notranslate"><span class="pre">(q_
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.var_blup_per_term">
 <span class="sig-name descname"><span class="pre">var_blup_per_term</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.var_blup_per_term"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.var_blup_per_term" title="Link to this definition">¶</a></dt>
-<dd><p>BLUP variances split by random-effect term.</p>
+<dd><p>Return the sampling variances of the predictions for each random-effect term.</p>
 <p>This is the diagonal of <a class="reference internal" href="#torch_openreml.MixedModelREML.cov_blup_per_term" title="torch_openreml.MixedModelREML.cov_blup_per_term"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cov_blup_per_term()</span></code></a>,</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
@@ -1276,11 +1246,10 @@ and shared across terms.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
 Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters in model order, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to
-select a fitted iterate. If omitted, the last fitted
-parameters are used. A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit
-exists.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1328,21 +1297,19 @@ of shape <code class="docutils literal notranslate"><span class="pre">(q_i,)</sp
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.predict">
 <span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.predict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.predict" title="Link to this definition">¶</a></dt>
-<dd><p>Conditional fitted values including random effects.</p>
+<dd><p>Return fitted values using both fixed and random effects.</p>
 <p>For a model with no random-effect terms this reduces to
 <a class="reference internal" href="#torch_openreml.MixedModelREML.marginal_predict" title="torch_openreml.MixedModelREML.marginal_predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">marginal_predict()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>y</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>.
-Default: the response stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
-Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters in model order, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to
-select a fitted iterate. If omitted, the last fitted
-parameters are used. A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit
-exists.</p></li>
+Omit both <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> to reuse the data from <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
+<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1383,31 +1350,31 @@ exists.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.predict_new">
 <span class="sig-name descname"><span class="pre">predict_new</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.predict_new"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.predict_new" title="Link to this definition">¶</a></dt>
-<dd><p>Predictions at new rows from already-built design matrices.</p>
-<p>This method only consumes materialised tensors: it does not encode
-factors or construct the incidence matrix of new data. Build <code class="docutils literal notranslate"><span class="pre">x</span></code>
-and each <code class="docutils literal notranslate"><span class="pre">z</span></code> block in the training column order, then pass them
-here. A single new observation is just a one-row batch. For a
-<code class="docutils literal notranslate"><span class="pre">DummyMatrix</span></code> block, <code class="docutils literal notranslate"><span class="pre">DummyMatrix.transform</span></code> does that encoding
-onto the training columns. The random-effect contribution uses the
-BLUPs computed from the stored training data by <a class="reference internal" href="#torch_openreml.MixedModelREML.blup" title="torch_openreml.MixedModelREML.blup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">blup()</span></code></a>.</p>
+<dd><p>Predict responses for new observations using a fitted model.</p>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">x</span></code> alone for predictions based on the fixed effects. To
+include random effects, also pass <code class="docutils literal notranslate"><span class="pre">z</span></code>. Each row of <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span></code>
+must describe the same new observation. Keep the columns of each
+matrix in the order used for fitting.</p>
+<p>If you used a <a class="reference internal" href="torch_openreml.covariance.DummyMatrix.html#torch_openreml.covariance.DummyMatrix" title="torch_openreml.covariance.DummyMatrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">DummyMatrix</span></code></a> for
+groups, call its <code class="docutils literal notranslate"><span class="pre">transform</span></code> method with the new group labels.
+A known group contributes its predicted effect from <a class="reference internal" href="#torch_openreml.MixedModelREML.blup" title="torch_openreml.MixedModelREML.blup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">blup()</span></code></a>.
+An unseen group gets a row of zeros and contributes no group effect.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>x</strong> (<em>torch.Tensor</em>) – Fixed-effect design matrix of shape
 <code class="docutils literal notranslate"><span class="pre">(n_new,</span> <span class="pre">p)</span></code> with at least one row. It must have the same
 columns as the training design, in the same order.</p></li>
-<li><p><strong>z</strong> (<em>torch.Tensor</em><em>, </em><em>list</em><em>, </em><em>dict</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Incidence matrix
-of new data. Either a full tensor of shape <code class="docutils literal notranslate"><span class="pre">(n_new,</span> <span class="pre">q)</span></code>, a
-list with one <code class="docutils literal notranslate"><span class="pre">(n_new,</span> <span class="pre">q_i)</span></code> block per random-effect term,
-or a dict keyed by term name. Terms omitted from a dict
-contribute zero, so the caller chooses the active terms by
-what it supplies. <code class="docutils literal notranslate"><span class="pre">None</span></code> gives the population prediction,
-ignoring the random effects. Default: <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters in model order, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to
-select a fitted iterate. If omitted, the last fitted
-parameters are used.</p></li>
+<li><p><strong>z</strong> (<em>torch.Tensor</em><em>, </em><em>list</em><em>, </em><em>dict</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Random-effect
+design for the new observations. Supply a single matrix of
+shape <code class="docutils literal notranslate"><span class="pre">(n_new,</span> <span class="pre">q)</span></code> or a list of <code class="docutils literal notranslate"><span class="pre">(n_new,</span> <span class="pre">q_i)</span></code> matrices
+in model order. To include only some terms, pass a dictionary
+mapping their names to matrices. Omitted terms contribute
+zero. The default, <code class="docutils literal notranslate"><span class="pre">None</span></code>, excludes all random effects.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Call
+<a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a> first to store the training data.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1440,15 +1407,15 @@ parameters are used.</p></li>
 <span class="n">reml</span> <span class="o">=</span> <span class="n">MixedModelREML</span><span class="p">((</span><span class="n">z</span><span class="p">,</span> <span class="n">ScalarMatrix</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span> <span class="n">R</span><span class="o">=</span><span class="n">ScalarMatrix</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
 <span class="n">reml</span><span class="o">.</span><span class="n">optimize</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 
-<span class="n">x_new</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-<span class="n">z_new</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
-<span class="n">z_new</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="c1"># Two observations with the same predictors, in different groups.</span>
+<span class="n">x_new</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]])</span>
+<span class="n">z_new</span> <span class="o">=</span> <span class="n">z</span><span class="o">.</span><span class="n">transform</span><span class="p">([</span><span class="s2">&quot;g0&quot;</span><span class="p">,</span> <span class="s2">&quot;new_group&quot;</span><span class="p">])</span>
 <span class="n">reml</span><span class="o">.</span><span class="n">predict_new</span><span class="p">(</span><span class="n">x_new</span><span class="p">,</span> <span class="n">z_new</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([6.3345e-05, 0.0000e+00])
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([0.0596, 0.0595])
 </pre></div>
 </div>
 </div>
@@ -1458,21 +1425,19 @@ parameters are used.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.residual">
 <span class="sig-name descname"><span class="pre">residual</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.residual"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.residual" title="Link to this definition">¶</a></dt>
-<dd><p>Conditional residuals after removing fixed and random effects.</p>
+<dd><p>Return observed responses minus the fitted values from <a class="reference internal" href="#torch_openreml.MixedModelREML.predict" title="torch_openreml.MixedModelREML.predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">predict()</span></code></a>.</p>
 <p>For a model with no random-effect terms this reduces to
 <a class="reference internal" href="#torch_openreml.MixedModelREML.marginal_residual" title="torch_openreml.MixedModelREML.marginal_residual"><code class="xref py py-meth docutils literal notranslate"><span class="pre">marginal_residual()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>y</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>.
-Default: the response stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
-Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters in model order, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to
-select a fitted iterate. If omitted, the last fitted
-parameters are used. A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit
-exists.</p></li>
+Omit both <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> to reuse the data from <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
+<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1514,12 +1479,12 @@ exists.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.get_free_params">
 <span class="sig-name descname"><span class="pre">get_free_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">select</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'last'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.get_free_params"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.get_free_params" title="Link to this definition">¶</a></dt>
-<dd><p>Return a covariance-parameter iterate from the history.</p>
+<dd><p>Return the names and values of the free parameters from a recorded iteration.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>select</strong> (<em>str</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> for the final iterate or
-<code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the iterate with the highest recorded
-log-likelihood.  Default: <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code>.</p>
+<dd class="field-odd"><p><strong>select</strong> (<em>str</em><em>, </em><em>optional</em>) – Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final
+iteration or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the iteration with the highest
+recorded log-likelihood.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(free_param_names,</span> <span class="pre">free_params)</span></code>, where
@@ -1561,16 +1526,17 @@ covariance-parameter tensor.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.build_params">
 <span class="sig-name descname"><span class="pre">build_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_fixed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trans</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'tensor'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.build_params"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.build_params" title="Link to this definition">¶</a></dt>
-<dd><p>Build covariance parameters from free parameters.</p>
-<p>This exposes the covariance model’s <code class="docutils literal notranslate"><span class="pre">build_params</span></code> on the fitted
-model, using the selected model parameters when <code class="docutils literal notranslate"><span class="pre">free_params</span></code> is
-omitted.</p>
+<dd><p>Convert free parameters to the values used to build the model matrices.</p>
+<p>By default, this returns all parameters after applying their transforms.
+Use <code class="docutils literal notranslate"><span class="pre">include_fixed=False,</span> <span class="pre">trans=False</span></code> for the values on the scale
+used by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em>, </em><em>dict</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free
-parameters, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to select a fitted
-iterate.  If omitted, the last fitted parameters are used.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em>, </em><em>dict</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Supply a vector
+or a dictionary keyed by parameter name. After fitting, use
+<code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for
+the highest recorded log-likelihood.</p></li>
 <li><p><strong>include_fixed</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to include fixed
 parameters in the output.  Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
 <li><p><strong>trans</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to apply parameter transforms.
@@ -1620,15 +1586,17 @@ Default: <code class="docutils literal notranslate"><span class="pre">True</span
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.tree">
 <span class="sig-name descname"><span class="pre">tree</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.tree"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.tree" title="Link to this definition">¶</a></dt>
-<dd><p>Evaluate the covariance structure and return its path-keyed tree.</p>
+<dd><p>Evaluate the covariance matrices and index the results by path.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>free_params</strong> (<em>torch.Tensor</em><em>, </em><em>dict</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to select a fitted
-iterate.  If omitted, the last fitted parameters are used.</p>
+<dd class="field-odd"><p><strong>free_params</strong> (<em>torch.Tensor</em><em>, </em><em>dict</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Supply a vector
+or a dictionary keyed by parameter name. After fitting, use
+<code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for
+the highest recorded log-likelihood.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Path-keyed covariance tree.</p>
+<dd class="field-even"><p>Matrix values by path. The root <code class="docutils literal notranslate"><span class="pre">&quot;/&quot;</span></code> holds the marginal
+covariance of the observations.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>dict</p>
@@ -1692,11 +1660,17 @@ iterate.  If omitted, the last fitted parameters are used.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.is_converged">
 <span class="sig-name descname"><span class="pre">is_converged</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.is_converged"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.is_converged" title="Link to this definition">¶</a></dt>
-<dd><p>Whether the log-likelihood and parameter update have settled.</p>
-<p>A step is accepted only when both enabled checks pass: the change in
-log-likelihood is below <code class="docutils literal notranslate"><span class="pre">tol_loglik</span></code> and the largest absolute
-parameter update is below <code class="docutils literal notranslate"><span class="pre">tol_update</span></code>.</p>
+<dd><p>Check whether the latest iteration meets every enabled stopping criterion.</p>
 <dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">False</span></code> until the model has recorded two iterations.
+After that, the absolute change in log-likelihood must be below
+<code class="docutils literal notranslate"><span class="pre">tol_loglik</span></code> and the largest absolute parameter change must be
+below <code class="docutils literal notranslate"><span class="pre">tol_update</span></code>. Only enabled checks count.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>ValueError</strong> – If no fit has been run yet, i.e. <code class="docutils literal notranslate"><span class="pre">history</span></code> is
     <code class="docutils literal notranslate"><span class="pre">None</span></code>.  Call <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a> before checking convergence.</p>
@@ -1730,22 +1704,25 @@ parameter update is below <code class="docutils literal notranslate"><span class
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.loglik">
-<span class="sig-name descname"><span class="pre">loglik</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.loglik"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.loglik" title="Link to this definition">¶</a></dt>
-<dd><p>Evaluate the restricted log-likelihood with the selected method.</p>
-<p>With <code class="docutils literal notranslate"><span class="pre">method=&quot;auto&quot;</span></code> CForm is used when the model is eligible for
-it and Marginal otherwise.  A CForm failure falls back to Marginal
-silently, because the value is often evaluated at a trial point.</p>
+<span class="sig-name descname"><span class="pre">loglik</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_constant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.loglik"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.loglik" title="Link to this definition">¶</a></dt>
+<dd><p>Evaluate the restricted log-likelihood and report which method ran.</p>
+<p>The value omits the constant <span class="math notranslate nohighlight">\(-(n-p)\log(2\pi)/2\)</span> by default.
+Set <code class="docutils literal notranslate"><span class="pre">include_constant=True</span></code> to include it.
+In automatic mode, the model tries CForm when it has random effects.
+If CForm raises a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> at a trial point, this method
+retries with Marginal without issuing a warning.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>y</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>.
-Default: the response stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.
-Default: the design stored by <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
-<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Covariance
-parameters, or <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> to select a fitted
-iterate. If omitted, the last fitted parameters are used.
-A <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised when no fit exists.</p></li>
+Omit both <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code> to reuse the data from <a class="reference internal" href="#torch_openreml.MixedModelREML.optimize" title="torch_openreml.MixedModelREML.optimize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">optimize()</span></code></a>.</p></li>
+<li><p><strong>x</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></li>
+<li><p><strong>free_params</strong> (<em>torch.Tensor</em><em> or </em><em>str</em><em>, </em><em>optional</em>) – Free parameters in
+model order. Use <code class="docutils literal notranslate"><span class="pre">&quot;last&quot;</span></code> (the default) for the final iteration
+or <code class="docutils literal notranslate"><span class="pre">&quot;best&quot;</span></code> for the highest recorded log-likelihood. Before
+fitting, supply a tensor.</p></li>
+<li><p><strong>include_constant</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether to include the Gaussian
+normalisation constant. Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1766,34 +1743,35 @@ method that evaluated it, either <code class="docutils literal notranslate"><spa
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.MixedModelREML.optimize">
 <span class="sig-name descname"><span class="pre">optimize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lb</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-inf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ub</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">inf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_update</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_loglik</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol_update</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol_loglik</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">armijo_trials</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">armijo_c</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eta_shrink</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eta_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eta_min</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback_eta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">armijo_slack</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-07</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/mixed_model_reml.html#MixedModelREML.optimize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.MixedModelREML.optimize" title="Link to this definition">¶</a></dt>
-<dd><p>Run the AI-REML optimisation loop with Armijo backtracking.</p>
-<p>The AI direction is always <code class="docutils literal notranslate"><span class="pre">delta</span> <span class="pre">=</span> <span class="pre">AI^{-1}</span> <span class="pre">score</span></code>.  A backtracking
-line search starts from <code class="docutils literal notranslate"><span class="pre">eta_max</span></code> and multiplies it by
-<code class="docutils literal notranslate"><span class="pre">eta_shrink</span></code> after each rejected candidate.  <code class="docutils literal notranslate"><span class="pre">eta_max</span></code> is also
-the value restored after every accepted or fallback step, so it acts
-as the maximum step length.  If the line search cannot find a finite
-candidate that sufficiently increases the log-likelihood, one small
-gradient-ascent step is taken instead.</p>
-<p>A candidate is accepted when</p>
+<dd><p>Estimate the free parameters by average-information REML (AI-REML).</p>
+<p>The model saves <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span></code> and the optimisation history so you can
+call methods such as <a class="reference internal" href="#torch_openreml.MixedModelREML.predict" title="torch_openreml.MixedModelREML.predict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">predict()</span></code></a> without passing the data again.
+Check <a class="reference internal" href="#torch_openreml.MixedModelREML.is_converged" title="torch_openreml.MixedModelREML.is_converged"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_converged()</span></code></a> before interpreting the estimates. If the
+iteration limit is reached, the method returns the last estimates.</p>
+<p>Each iteration solves <code class="docutils literal notranslate"><span class="pre">AI</span> <span class="pre">&#64;</span> <span class="pre">delta</span> <span class="pre">=</span> <span class="pre">score</span></code> by least squares. The
+line search starts at <code class="docutils literal notranslate"><span class="pre">eta_max</span></code> and multiplies the step length by
+<code class="docutils literal notranslate"><span class="pre">eta_shrink</span></code> after each rejection. If no trial passes the test, the
+optimiser takes a small step in the direction of the score.</p>
+<p>A finite trial log-likelihood must satisfy the Armijo condition</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\ell_{\mathrm{new}}
 \geq \ell
 + c \, \eta \, \symbf{s}^\top\boldsymbol{\delta}
-- \epsilon \max(1, |\ell|),\]</div>
+- \epsilon \max(1, |\ell|).\]</div>
 </div>
-<p>where <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">=</span> <span class="pre">armijo_c</span></code> and <code class="docutils literal notranslate"><span class="pre">epsilon</span> <span class="pre">=</span> <span class="pre">armijo_slack</span></code>.  The last term is
-a small numerical slack; set <code class="docutils literal notranslate"><span class="pre">armijo_slack=0</span></code> for strict Armijo.</p>
-<p>Any score history kept by the selected <code class="xref py py-class docutils literal notranslate"><span class="pre">Marginal</span></code> instance
-for <code class="docutils literal notranslate"><span class="pre">trace_approx=&quot;auto&quot;</span></code> is reset before the first iteration.</p>
+<p>Here <span class="math notranslate nohighlight">\(\symbf{s}\)</span> is the score, <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">=</span> <span class="pre">armijo_c</span></code> and
+<code class="docutils literal notranslate"><span class="pre">epsilon</span> <span class="pre">=</span> <span class="pre">armijo_slack</span></code>. Set <code class="docutils literal notranslate"><span class="pre">armijo_slack=0</span></code> for a strict test.
+With <code class="docutils literal notranslate"><span class="pre">trace_approx=&quot;auto&quot;</span></code>, the marginal method clears its score
+history before each fit.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>y</strong> (<em>torch.Tensor</em>) – Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code>.</p></li>
 <li><p><strong>x</strong> (<em>torch.Tensor</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></li>
-<li><p><strong>init_values</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Initial covariance
-parameters.  When omitted, the model’s default parameters are
-used.</p></li>
+<li><p><strong>init_values</strong> (<em>torch.Tensor</em><em>, </em><em>optional</em>) – Starting values in the order
+of <code class="docutils literal notranslate"><span class="pre">self.V.free_param_names</span></code>, before parameter transforms.
+Defaults to the initial values of the model matrices.</p></li>
 <li><p><strong>max_iter</strong> (<em>int</em><em>, </em><em>optional</em>) – Maximum number of AI iterations.
 Default: <code class="docutils literal notranslate"><span class="pre">200</span></code>.</p></li>
 <li><p><strong>lb</strong> (<em>float</em><em>, </em><em>optional</em>) – Lower bound for parameters.
@@ -1802,11 +1780,10 @@ Default: <code class="docutils literal notranslate"><span class="pre">-torch.inf
 Default: <code class="docutils literal notranslate"><span class="pre">torch.inf</span></code>.</p></li>
 <li><p><strong>verbose</strong> (<em>int</em><em>, </em><em>optional</em>) – If positive, print one line per iteration.
 Default: <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
-<li><p><strong>check_update</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether the maximum absolute
-parameter update participates in convergence.  Default:
-<code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
-<li><p><strong>check_loglik</strong> (<em>bool</em><em>, </em><em>optional</em>) – Whether the log-likelihood change
-participates in convergence.  Default: <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>check_update</strong> (<em>bool</em><em>, </em><em>optional</em>) – Check the largest absolute change in
+any parameter against <code class="docutils literal notranslate"><span class="pre">tol_update</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>check_loglik</strong> (<em>bool</em><em>, </em><em>optional</em>) – Check the absolute change in
+log-likelihood against <code class="docutils literal notranslate"><span class="pre">tol_loglik</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
 <li><p><strong>tol_update</strong> (<em>float</em><em>, </em><em>optional</em>) – Convergence tolerance for the
 maximum absolute parameter update.  Default: <code class="docutils literal notranslate"><span class="pre">1e-4</span></code>.</p></li>
 <li><p><strong>tol_loglik</strong> (<em>float</em><em>, </em><em>optional</em>) – Convergence tolerance for the
@@ -1817,12 +1794,12 @@ candidates.  Default: <code class="docutils literal notranslate"><span class="pr
 Default: <code class="docutils literal notranslate"><span class="pre">1e-4</span></code>.</p></li>
 <li><p><strong>eta_shrink</strong> (<em>float</em><em>, </em><em>optional</em>) – Multiplier applied after each
 rejected candidate.  Default: <code class="docutils literal notranslate"><span class="pre">0.5</span></code>.</p></li>
-<li><p><strong>eta_max</strong> (<em>float</em><em>, </em><em>optional</em>) – Initial and restored step length.
+<li><p><strong>eta_max</strong> (<em>float</em><em>, </em><em>optional</em>) – Starting step length for each iteration.
 Default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></li>
 <li><p><strong>eta_min</strong> (<em>float</em><em>, </em><em>optional</em>) – Smallest step length tried.
 Default: <code class="docutils literal notranslate"><span class="pre">1e-10</span></code>.</p></li>
-<li><p><strong>fallback_eta</strong> (<em>float</em><em>, </em><em>optional</em>) – Step length for the normalized
-gradient fallback.  Default: <code class="docutils literal notranslate"><span class="pre">1e-3</span></code>.</p></li>
+<li><p><strong>fallback_eta</strong> (<em>float</em><em>, </em><em>optional</em>) – Step length for the fallback direction,
+which scales the score to a norm of at most one.  Default: <code class="docutils literal notranslate"><span class="pre">1e-3</span></code>.</p></li>
 <li><p><strong>armijo_slack</strong> (<em>float</em><em>, </em><em>optional</em>) – Relative numerical slack in the
 Armijo test.  Default: <code class="docutils literal notranslate"><span class="pre">1e-7</span></code>.</p></li>
 </ul>
@@ -1842,8 +1819,7 @@ covariance-parameter tensor in that order.</p>
 <code class="docutils literal notranslate"><span class="pre">&quot;free_params&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;loglik&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;score&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ai&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;delta&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;update&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;eta&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;accepted&quot;</span></code> and
 <code class="docutils literal notranslate"><span class="pre">&quot;method&quot;</span></code>.  <code class="docutils literal notranslate"><span class="pre">&quot;accepted&quot;</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> only for a
-line-search-accepted Newton step; gradient fallback steps are
-recorded with <code class="docutils literal notranslate"><span class="pre">False</span></code>.  <code class="docutils literal notranslate"><span class="pre">&quot;method&quot;</span></code> records, for each
+step that passes the line search. A gradient step records <code class="docutils literal notranslate"><span class="pre">False</span></code>.  <code class="docutils literal notranslate"><span class="pre">&quot;method&quot;</span></code> records, for each
 iteration, the method that produced the AI step, either
 <code class="docutils literal notranslate"><span class="pre">&quot;cform&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;marginal&quot;</span></code>.
 The response <code class="docutils literal notranslate"><span class="pre">y</span></code> and design <code class="docutils literal notranslate"><span class="pre">x</span></code> are stored on the instance and
@@ -1962,7 +1938,7 @@ and the covariance methods) when called without them.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=58fbf978"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -1,0 +1,1024 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="torch_openreml.formula.lme4.LmerSummary" href="torch_openreml.formula.lme4.LmerSummary.html"><link rel="prev" title="torch_openreml.LmerModel" href="torch_openreml.LmerModel.html">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>torch_openreml.formula.lme4.FittedLmerModel - torch-openreml 1.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">torch-openreml 1.1.1 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">torch-openreml 1.1.1 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../vig.html">Vignettes</a><input aria-label="Toggle navigation of Vignettes" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_formula.html">Fitting Mixed Models with Formulas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_mixed_model_reml.html">Introduction to Mixed Model REML Estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_matrix.html">The Matrix Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_operator.html">The Operator Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_random_intercept.html">Random-Intercept Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_random_slope.html">Random-Slope Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_known_covariance.html">Random Effects with a Known Covariance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_kernel_linear_quadratic.html">Linear and Quadratic Kernel Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_nonlinear_design.html">Nonlinear Design Matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_factor_analysis.html">Factor Analysis of a Multi-Environment Trial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vig/vig_neural_network_covariance.html">Neural-Network Variance Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../r_user.html">For R Users</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tech.html">Technical Documentation</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../api.html">API Reference</a><input aria-label="Toggle navigation of API Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../api/formula.html">Formula interfaces</a><input aria-label="Toggle navigation of Formula interfaces" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.lmer.html">torch_openreml.lmer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.LmerModel.html">torch_openreml.LmerModel</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">torch_openreml.formula.lme4.FittedLmerModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.MixedModelREML.html">torch_openreml.MixedModelREML</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/methods.html">REML methods</a><input aria-label="Toggle navigation of REML methods" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.methods.CForm.html">torch_openreml.methods.CForm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.methods.Marginal.html">torch_openreml.methods.Marginal</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/covariance.html">Covariance</a><input aria-label="Toggle navigation of Covariance" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Matrix.html">torch_openreml.covariance.Matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.AR1Matrix.html">torch_openreml.covariance.AR1Matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.CompoundSymmetricMatrix.html">torch_openreml.covariance.CompoundSymmetricMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.DiagonalMatrix.html">torch_openreml.covariance.DiagonalMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.DummyMatrix.html">torch_openreml.covariance.DummyMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.EqualEntryMatrix.html">torch_openreml.covariance.EqualEntryMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.EquicorrelationMatrix.html">torch_openreml.covariance.EquicorrelationMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.IdentityMatrix.html">torch_openreml.covariance.IdentityMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.KnownMatrix.html">torch_openreml.covariance.KnownMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.LowerTriangularMatrix.html">torch_openreml.covariance.LowerTriangularMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.ScalarMatrix.html">torch_openreml.covariance.ScalarMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.UnconstrainedMatrix.html">torch_openreml.covariance.UnconstrainedMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.SimpleMatrix.html">torch_openreml.covariance.SimpleMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.ModuleMatrix.html">torch_openreml.covariance.ModuleMatrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.simple_param_specs.html">torch_openreml.covariance.simple_param_specs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.MarginalCovariance.html">torch_openreml.covariance.MarginalCovariance</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/operators.html">Operators</a><input aria-label="Toggle navigation of Operators" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Operator.html">torch_openreml.covariance.Operator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.BlockDiagonal.html">torch_openreml.covariance.BlockDiagonal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.HadamardProduct.html">torch_openreml.covariance.HadamardProduct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.KroneckerProduct.html">torch_openreml.covariance.KroneckerProduct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Product.html">torch_openreml.covariance.Product</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Transpose.html">torch_openreml.covariance.Transpose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Inverse.html">torch_openreml.covariance.Inverse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.CovariancePropagation.html">torch_openreml.covariance.CovariancePropagation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Gram.html">torch_openreml.covariance.Gram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Sum.html">torch_openreml.covariance.Sum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Augment.html">torch_openreml.covariance.Augment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Stack.html">torch_openreml.covariance.Stack</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/adapter.html">Adapter</a><input aria-label="Toggle navigation of Adapter" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.Adapter.html">torch_openreml.covariance.Adapter</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/transforms.html">Transforms</a><input aria-label="Toggle navigation of Transforms" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.Transform.html">torch_openreml.covariance.transform.Transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformChain.html">torch_openreml.covariance.transform.TransformChain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformExp.html">torch_openreml.covariance.transform.TransformExp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformExp2.html">torch_openreml.covariance.transform.TransformExp2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformExp10.html">torch_openreml.covariance.transform.TransformExp10</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformExpPow2.html">torch_openreml.covariance.transform.TransformExpPow2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformIdentity.html">torch_openreml.covariance.transform.TransformIdentity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformPow.html">torch_openreml.covariance.transform.TransformPow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformScaleShift.html">torch_openreml.covariance.transform.TransformScaleShift</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.covariance.transform.TransformSigmoid.html">torch_openreml.covariance.transform.TransformSigmoid</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.blup.html">torch_openreml.post.blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.cov_blup.html">torch_openreml.post.cov_blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.var_blup.html">torch_openreml.post.var_blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.marginal_predict.html">torch_openreml.post.marginal_predict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.marginal_residual.html">torch_openreml.post.marginal_residual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.predict.html">torch_openreml.post.predict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.residual.html">torch_openreml.post.residual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.loglik.html">torch_openreml.post.loglik</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/utils.html">Utilities</a><input aria-label="Toggle navigation of Utilities" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.get_device.html">torch_openreml.utils.get_device</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.get_dtype.html">torch_openreml.utils.get_dtype</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.numeric_to_design_matrix.html">torch_openreml.utils.numeric_to_design_matrix</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.augment.html">torch_openreml.utils.augment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.interaction.html">torch_openreml.utils.interaction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.utils.n_distinct.html">torch_openreml.utils.n_distinct</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/example_data.html">Example Datasets</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../change_log.html">Changelog</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/anu-aagi/torch-openreml/blob/main/docs/source/generated/torch_openreml.formula.lme4.FittedLmerModel.rst?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/anu-aagi/torch-openreml/edit/main/docs/source/generated/torch_openreml.formula.lme4.FittedLmerModel.rst" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="torch-openreml-formula-lme4-fittedlmermodel">
+<h1>torch_openreml.formula.lme4.FittedLmerModel<a class="headerlink" href="#torch-openreml-formula-lme4-fittedlmermodel" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">torch_openreml.formula.lme4.</span></span><span class="sig-name descname"><span class="pre">FittedLmerModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">design</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reml</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Access named estimates and predictions from a fitted formula model.</p>
+<p>Use <a class="reference internal" href="torch_openreml.lmer.html#torch_openreml.lmer" title="torch_openreml.lmer"><code class="xref py py-func docutils literal notranslate"><span class="pre">lmer()</span></code></a> or <a class="reference internal" href="torch_openreml.LmerModel.html#torch_openreml.LmerModel.fit" title="torch_openreml.LmerModel.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit()</span></code></a>
+to obtain a fit. Estimates are cached on first use. Create a new fit
+when changing training data or covariance parameters.</p>
+<p>Result tables store identifiers in columns and ignore the pandas index.
+In fitted values, residuals and predictions, <code class="docutils literal notranslate"><span class="pre">row</span></code> gives the original
+zero-based position in the relevant input DataFrame. For example, if
+fitting skips the second of three rows, the training results have
+<code class="docutils literal notranslate"><span class="pre">row</span></code> values <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">2]</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>design</strong> (<a class="reference internal" href="torch_openreml.formula.lme4.ModelDesign.html#torch_openreml.formula.lme4.ModelDesign" title="torch_openreml.formula.lme4.ModelDesign"><em>ModelDesign</em></a>) – Training tensors, covariance objects and row positions.</p></li>
+<li><p><strong>reml</strong> (<a class="reference internal" href="torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.MixedModelREML"><em>MixedModelREML</em></a>) – Fitted numerical estimator and iteration history.</p></li>
+<li><p><strong>formula</strong> (<em>str</em>) – Original two-sided formula.</p></li>
+<li><p><strong>fixed_info</strong> (<a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html#torch_openreml.formula.lme4.DesignInfo" title="torch_openreml.formula.lme4.DesignInfo"><em>DesignInfo</em></a>) – Retained fixed-effect encoding.</p></li>
+<li><p><strong>random_info</strong> (<em>tuple</em>) – Group levels and encodings for each random block.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Associate an optimised estimator with its training design.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>design</strong> (<a class="reference internal" href="torch_openreml.formula.lme4.ModelDesign.html#torch_openreml.formula.lme4.ModelDesign" title="torch_openreml.formula.lme4.ModelDesign"><em>ModelDesign</em></a>) – The design used for estimation.</p></li>
+<li><p><strong>reml</strong> (<a class="reference internal" href="torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.MixedModelREML"><em>MixedModelREML</em></a>) – Estimator fitted with the same block IDs
+and coefficient order as <code class="docutils literal notranslate"><span class="pre">design</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Methods</p>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fitted" title="torch_openreml.formula.lme4.FittedLmerModel.fitted"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fitted</span></code></a>()</p></td>
+<td><p>Return a fitted response for each observation used to fit the model.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fixef" title="torch_openreml.formula.lme4.FittedLmerModel.fixef"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixef</span></code></a>()</p></td>
+<td><p>Return the best linear unbiased estimates (BLUEs) of the fixed effects.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.is_converged" title="torch_openreml.formula.lme4.FittedLmerModel.is_converged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_converged</span></code></a>()</p></td>
+<td><p>Check the stopping criteria of the underlying REML optimiser.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.predict" title="torch_openreml.formula.lme4.FittedLmerModel.predict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">predict</span></code></a>([newdata, re_form, ...])</p></td>
+<td><p>Predict responses for the training data or for new observations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="torch_openreml.formula.lme4.FittedLmerModel.ranef"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ranef</span></code></a>()</p></td>
+<td><p>Return the best linear unbiased predictors (BLUPs) of the random effects.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.residuals" title="torch_openreml.formula.lme4.FittedLmerModel.residuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">residuals</span></code></a>()</p></td>
+<td><p>Subtract each fitted value from its observed response.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.summary" title="torch_openreml.formula.lme4.FittedLmerModel.summary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">summary</span></code></a>()</p></td>
+<td><p>Summarise parameter estimates, conditional residuals and convergence.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.varcorr" title="torch_openreml.formula.lme4.FittedLmerModel.varcorr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">varcorr</span></code></a>()</p></td>
+<td><p>Return random-effect variances, covariances and correlations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.vcov" title="torch_openreml.formula.lme4.FittedLmerModel.vcov"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vcov</span></code></a>()</p></td>
+<td><p>Return the covariance matrix of the fitted fixed-effect coefficients.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.fixef">
+<span class="sig-name descname"><span class="pre">fixef</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.fixef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.fixef" title="Link to this definition">¶</a></dt>
+<dd><p>Return the best linear unbiased estimates (BLUEs) of the fixed effects.</p>
+<p>For example, in <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">~</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">|</span> <span class="pre">site)</span></code> with numeric <code class="docutils literal notranslate"><span class="pre">x</span></code>, the
+table gives the population intercept and the common slope for
+<code class="docutils literal notranslate"><span class="pre">x</span></code>. Use <a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="torch_openreml.formula.lme4.FittedLmerModel.ranef"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ranef()</span></code></a> to see how each site’s intercept differs
+from the population intercept.</p>
+<p>With fitted marginal covariance <span class="math notranslate nohighlight">\(\widehat{\symbf{V}}\)</span>,
+<a class="reference internal" href="torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML.blue" title="torch_openreml.MixedModelREML.blue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">blue()</span></code></a> computes</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\widehat{\boldsymbol{\beta}} =
+(\symbf{X}^{\top}\widehat{\symbf{V}}^{-1}\symbf{X})^{-1}
+\symbf{X}^{\top}\widehat{\symbf{V}}^{-1}\symbf{y}.\]</div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One row per estimated coefficient. The
+<code class="docutils literal notranslate"><span class="pre">Coefficient</span></code> column gives its name and <code class="docutils literal notranslate"><span class="pre">Estimate</span></code> gives its
+value. Rows follow <code class="docutils literal notranslate"><span class="pre">fixed_info.column_names</span></code>. See <a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.summary" title="torch_openreml.formula.lme4.FittedLmerModel.summary"><code class="xref py py-meth docutils literal notranslate"><span class="pre">summary()</span></code></a>
+for standard errors.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">lmer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">fit</span><span class="o">.</span><span class="n">fixef</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Coefficient</th>
+      <th>Estimate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>(Intercept)</td>
+      <td>4.518250</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>repR2</td>
+      <td>0.297846</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>repR3</td>
+      <td>-0.414046</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.vcov">
+<span class="sig-name descname"><span class="pre">vcov</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.vcov"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.vcov" title="Link to this definition">¶</a></dt>
+<dd><p>Return the covariance matrix of the fitted fixed-effect coefficients.</p>
+<p>The diagonal gives the variance of each estimate. An off-diagonal
+entry gives the covariance between the estimates named by its
+row and column.</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\widehat{\operatorname{Var}}(\widehat{\boldsymbol{\beta}})
+= (\symbf{X}^{\top}\widehat{\symbf{V}}^{-1}\symbf{X})^{-1}.\]</div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The first column identifies each row by
+coefficient name. It is called <code class="docutils literal notranslate"><span class="pre">Coefficient</span></code>, with leading
+underscores added if that name is already in use. The remaining
+columns form the square covariance matrix. Both axes follow
+the order in <a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fixef" title="torch_openreml.formula.lme4.FittedLmerModel.fixef"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fixef()</span></code></a>. For the numeric tensor, use
+<a class="reference internal" href="torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML.cov_blue" title="torch_openreml.MixedModelREML.cov_blue"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cov_blue()</span></code></a>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.ranef">
+<span class="sig-name descname"><span class="pre">ranef</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.ranef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="Link to this definition">¶</a></dt>
+<dd><p>Return the best linear unbiased predictors (BLUPs) of the random effects.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">~</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">|</span> <span class="pre">site)</span></code>, <code class="docutils literal notranslate"><span class="pre">fit.ranef()[&quot;site&quot;]</span></code> gives one
+deviation per site. Add each deviation to the intercept from
+<a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fixef" title="torch_openreml.formula.lme4.FittedLmerModel.fixef"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fixef()</span></code></a> to obtain that site’s predicted intercept.</p>
+<p>For block <span class="math notranslate nohighlight">\(i\)</span>, the fitted covariance and fixed-effect estimates
+give the predictor</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\widehat{\symbf{u}}_i = \widehat{\symbf{G}}_i
+\symbf{Z}_i^{\top}\widehat{\symbf{V}}^{-1}
+(\symbf{y} - \symbf{X}\widehat{\boldsymbol{\beta}}).\]</div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Each grouping expression maps to a pandas DataFrame with
+one row per observed group and one column per random coefficient.
+For example, <code class="docutils literal notranslate"><span class="pre">fit.ranef()[&quot;rep:block&quot;]</span></code> identifies each group
+by the pair of values in <code class="docutils literal notranslate"><span class="pre">rep</span></code> and <code class="docutils literal notranslate"><span class="pre">block</span></code>.
+Random terms with the same grouping expression share
+a table. A block ID prefix distinguishes duplicate coefficient
+names. A fixed-only model returns an empty dictionary.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">lmer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">ranef</span><span class="p">()[</span><span class="s2">&quot;gen&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">ranef</span><span class="p">()[</span><span class="s2">&quot;rep:block&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   gen  (Intercept)
+0  G01     0.501182
+1  G02     0.004963
+2  G03    -0.784561
+3  G04     0.006125
+4  G05     0.474949
+  rep block  (Intercept)
+0  R1    B1     0.123136
+1  R1    B2    -0.141225
+2  R1    B3    -0.150393
+3  R1    B4    -0.106755
+4  R1    B5     0.073704
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.varcorr">
+<span class="sig-name descname"><span class="pre">varcorr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.varcorr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.varcorr" title="Link to this definition">¶</a></dt>
+<dd><p>Return random-effect variances, covariances and correlations.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">x</span> <span class="pre">|</span> <span class="pre">site)</span></code> with numeric <code class="docutils literal notranslate"><span class="pre">x</span></code>, the table shows how much
+the intercepts and slopes vary across sites. It also reports their
+covariance and correlation. The last row gives the residual variance.</p>
+<p>For each block with coefficient covariance <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma}\)</span>,
+the standard deviations are <span class="math notranslate nohighlight">\(s_j=\sqrt{\Sigma_{jj}}\)</span> and the
+correlations are <span class="math notranslate nohighlight">\(\Sigma_{jk}/(s_j s_k)\)</span>. Independent blocks
+have no between-block covariance rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><p>One row per variance or within-block covariance,
+followed by the residual variance.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">term</span></code> and <code class="docutils literal notranslate"><span class="pre">grp</span></code> identify the block and group. The
+residual row has no block ID and uses <code class="docutils literal notranslate"><span class="pre">Residual</span></code> as the group.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">var1</span></code> and <code class="docutils literal notranslate"><span class="pre">var2</span></code> name the coefficients. A missing
+<code class="docutils literal notranslate"><span class="pre">var2</span></code> denotes a variance.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vcov</span></code> contains the variance or covariance. <code class="docutils literal notranslate"><span class="pre">sdcor</span></code> gives
+the corresponding standard deviation or correlation.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.is_converged">
+<span class="sig-name descname"><span class="pre">is_converged</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.is_converged"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.is_converged" title="Link to this definition">¶</a></dt>
+<dd><p>Check the stopping criteria of the underlying REML optimiser.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether all enabled checks passed at the last iteration.
+By default these check the change in log-likelihood and the
+largest absolute parameter update. See
+<a class="reference internal" href="torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML.is_converged" title="torch_openreml.MixedModelREML.is_converged"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_converged()</span></code></a>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.summary">
+<span class="sig-name descname"><span class="pre">summary</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.summary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.summary" title="Link to this definition">¶</a></dt>
+<dd><p>Summarise parameter estimates, conditional residuals and convergence.</p>
+<p>For <span class="math notranslate nohighlight">\(n\)</span> retained observations and <span class="math notranslate nohighlight">\(p\)</span> retained fixed
+coefficients, the reported restricted log-likelihood restores the
+Gaussian normalisation constant omitted from the optimisation history:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\ell_R = \ell_{\mathrm{history}} - \frac{n-p}{2}\log(2\pi).\]</div>
+</div>
+<p>Each fixed-effect t ratio is the estimate divided by its standard
+error. The standard error is the square root of the corresponding
+diagonal entry of <a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.vcov" title="torch_openreml.formula.lme4.FittedLmerModel.vcov"><code class="xref py py-meth docutils literal notranslate"><span class="pre">vcov()</span></code></a>. The summary does not assign
+denominator degrees of freedom or p-values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Printable summary with named tables and fit statistics.
+The tables store coefficient and group names in columns, so
+you can export them with <code class="docutils literal notranslate"><span class="pre">index=False</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="torch_openreml.formula.lme4.LmerSummary.html#torch_openreml.formula.lme4.LmerSummary" title="torch_openreml.formula.lme4.LmerSummary">LmerSummary</a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">lmer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">convergence</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">fit_statistics</span><span class="p">[</span><span class="s2">&quot;restricted_log_likelihood&quot;</span><span class="p">])</span>
+<span class="n">report</span><span class="o">.</span><span class="n">fixed_effects</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;method&#39;: &#39;cform&#39;, &#39;converged&#39;: True, &#39;iterations&#39;: 5}
+-46.59690868473581
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Coefficient</th>
+      <th>Estimate</th>
+      <th>Std. Error</th>
+      <th>t value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>(Intercept)</td>
+      <td>4.518250</td>
+      <td>0.145114</td>
+      <td>31.135915</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>repR2</td>
+      <td>0.297846</td>
+      <td>0.173803</td>
+      <td>1.713696</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>repR3</td>
+      <td>-0.414046</td>
+      <td>0.173803</td>
+      <td>-2.382268</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.fitted">
+<span class="sig-name descname"><span class="pre">fitted</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.fitted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.fitted" title="Link to this definition">¶</a></dt>
+<dd><p>Return a fitted response for each observation used to fit the model.</p>
+<p>The fitted values include both fixed and random effects. For
+example, in a model with a random intercept for each site, each
+fitted value includes the contribution from that observation’s site.</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\widehat{\symbf{y}} = \symbf{X}\widehat{\boldsymbol{\beta}}
++ \sum_i \symbf{Z}_i\widehat{\symbf{u}}_i.\]</div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">fitted</span></code> gives the predicted response.
+<code class="docutils literal notranslate"><span class="pre">row</span></code> gives the original row number, counting from zero and
+ignoring the pandas index. If fitting skipped the second of
+three observations, the row numbers are <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">2]</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.residuals">
+<span class="sig-name descname"><span class="pre">residuals</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.residuals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.residuals" title="Link to this definition">¶</a></dt>
+<dd><p>Subtract each fitted value from its observed response.</p>
+<p>A positive residual means the observed response was higher than
+the value predicted using both fixed and random effects.</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\widehat{\boldsymbol{\epsilon}} =
+\symbf{y} - \widehat{\symbf{y}}.\]</div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One <code class="docutils literal notranslate"><span class="pre">residual</span></code> per observation used for
+fitting. The <code class="docutils literal notranslate"><span class="pre">row</span></code> column gives the same zero-based row
+numbers as <a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fitted" title="torch_openreml.formula.lme4.FittedLmerModel.fitted"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fitted()</span></code></a>. Skipped observations have no entry.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.predict">
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newdata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_new_levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dataframe'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.predict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.predict" title="Link to this definition">¶</a></dt>
+<dd><p>Predict responses for the training data or for new observations.</p>
+<p>Call <code class="docutils literal notranslate"><span class="pre">fit.predict()</span></code> to include all random effects or
+<code class="docutils literal notranslate"><span class="pre">fit.predict(re_form=&quot;~0&quot;)</span></code> for a population prediction using
+only fixed effects. Both calls use the rows retained during fitting.</p>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">newdata</span></code> to predict one value per input row, including repeated
+rows. The model matches columns by name, uses the factor levels and
+contrasts learned during fitting, and ignores the pandas index.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">~</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">|</span> <span class="pre">g)</span></code>, the default prediction needs <code class="docutils literal notranslate"><span class="pre">x</span></code> and
+<code class="docutils literal notranslate"><span class="pre">g</span></code>. With <code class="docutils literal notranslate"><span class="pre">re_form=&quot;~0&quot;</span></code> only <code class="docutils literal notranslate"><span class="pre">x</span></code> is needed. The response
+<code class="docutils literal notranslate"><span class="pre">y</span></code> is optional in both cases.</p>
+<p>For each block <span class="math notranslate nohighlight">\(i\)</span>, let <span class="math notranslate nohighlight">\(S_i\)</span> select the requested
+coefficients across groups. The prediction is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\widehat{\symbf{y}}_{\mathrm{new}} =
+\symbf{X}_{\mathrm{new}}\widehat{\boldsymbol{\beta}}
++ \sum_i \symbf{Z}_{i,\mathrm{new},S_i}
+  \widehat{\symbf{u}}_{i,S_i}.\]</div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>newdata</strong> (<em>pandas.DataFrame</em><em>, </em><em>optional</em>) – Supply the predictors for
+retained fixed effects, plus the predictors and grouping
+columns for selected random effects. Missing predictor
+values raise an error. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>, which reuses
+the training design.</p></li>
+<li><p><strong>re_form</strong> (<em>str</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">None</span></code> includes all random effects.
+Use <code class="docutils literal notranslate"><span class="pre">&quot;~0&quot;</span></code> for fixed effects only. For a fitted <code class="docutils literal notranslate"><span class="pre">(x</span> <span class="pre">|</span> <span class="pre">g)</span></code>
+block, <code class="docutils literal notranslate"><span class="pre">&quot;~(1</span> <span class="pre">|</span> <span class="pre">g)&quot;</span></code> selects the intercept and <code class="docutils literal notranslate"><span class="pre">&quot;~(0</span> <span class="pre">+</span> <span class="pre">x</span> <span class="pre">|</span> <span class="pre">g)&quot;</span></code>
+selects the slope. Fixed effects are always included.</p></li>
+<li><p><strong>allow_new_levels</strong> (<em>bool</em><em>, </em><em>optional</em>) – Unseen groups raise an error
+by default. With <code class="docutils literal notranslate"><span class="pre">True</span></code>, an unseen group contributes zero
+in that block. Known groups in other blocks still contribute.
+Unseen predictor categories always raise an error.</p></li>
+<li><p><strong>return_type</strong> (<em>str</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;dataframe&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;tensor&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><p>The default table gives
+the predicted response in <code class="docutils literal notranslate"><span class="pre">predicted</span></code> and the original row
+number in <code class="docutils literal notranslate"><span class="pre">row</span></code>. Row numbers start at zero in <code class="docutils literal notranslate"><span class="pre">newdata</span></code>
+or, if omitted, in the training data. Training predictions
+skip any rows excluded from the fit.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">return_type=&quot;tensor&quot;</span></code>, the result is a vector of
+shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code> on the fitted device, with one value per
+predicted observation in the same order as the table.</p>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame or torch.Tensor</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If the input frame, a numeric predictor or the selection
+    formula has the wrong type.</p></li>
+<li><p><strong>ValueError</strong> – If the selection or return type is invalid, a required
+    column is absent, a predictor is missing or has a new level,
+    or a new group occurs with <code class="docutils literal notranslate"><span class="pre">allow_new_levels=False</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To add predictions to <code class="docutils literal notranslate"><span class="pre">newdata</span></code>, use
+<code class="docutils literal notranslate"><span class="pre">newdata[&quot;predicted&quot;]</span> <span class="pre">=</span> <span class="pre">fit.predict(newdata)[&quot;predicted&quot;].to_numpy()</span></code>.
+This keeps each prediction with its observation even when the
+DataFrame has custom or repeated index labels. For training
+data with skipped rows, use the returned <code class="docutils literal notranslate"><span class="pre">row</span></code> numbers to
+find the corresponding observations with <code class="docutils literal notranslate"><span class="pre">iloc</span></code>.</p>
+</div>
+<p>Example:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">lmer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">new</span> <span class="o">=</span> <span class="n">john_alpha</span><span class="o">.</span><span class="n">take</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])[[</span><span class="s2">&quot;gen&quot;</span><span class="p">,</span> <span class="s2">&quot;block&quot;</span><span class="p">,</span> <span class="s2">&quot;rep&quot;</span><span class="p">,</span> <span class="s2">&quot;plot&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">new</span><span class="p">[</span><span class="s2">&quot;conditional&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new</span><span class="p">)[</span><span class="s2">&quot;predicted&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">fixed</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new</span><span class="p">[[</span><span class="s2">&quot;rep&quot;</span><span class="p">]],</span> <span class="n">re_form</span><span class="o">=</span><span class="s2">&quot;~0&quot;</span><span class="p">)</span>
+<span class="n">new</span><span class="p">[</span><span class="s2">&quot;population&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fixed</span><span class="p">[</span><span class="s2">&quot;predicted&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">new</span><span class="p">[[</span><span class="s2">&quot;plot&quot;</span><span class="p">,</span> <span class="s2">&quot;conditional&quot;</span><span class="p">,</span> <span class="s2">&quot;population&quot;</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>plot</th>
+      <th>conditional</th>
+      <th>population</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>5.116335</td>
+      <td>4.51825</td>
+    </tr>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>4.444952</td>
+      <td>4.51825</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>5.116335</td>
+      <td>4.51825</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="torch_openreml.formula.lme4.LmerSummary.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">torch_openreml.formula.lme4.LmerSummary</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="torch_openreml.LmerModel.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">torch_openreml.LmerModel</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Patrick Li
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/anu-aagi/torch-openreml" aria-label="GitHub">
+                                      <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16">
+                                          <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+                                      </svg>
+                                  </a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">torch_openreml.formula.lme4.FittedLmerModel</a><ul>
+<li><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel"><code class="docutils literal notranslate"><span class="pre">FittedLmerModel</span></code></a><ul>
+<li><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fixef"><code class="docutils literal notranslate"><span class="pre">FittedLmerModel.fixef()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.vcov"><code class="docutils literal notranslate"><span class="pre">FittedLmerModel.vcov()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.ranef"><code class="docutils literal notranslate"><span class="pre">FittedLmerModel.ranef()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.varcorr"><code class="docutils literal notranslate"><span class="pre">FittedLmerModel.varcorr()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.is_converged"><code class="docutils literal notranslate"><span class="pre">FittedLmerModel.is_converged()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.summary"><code class="docutils literal notranslate"><span class="pre">FittedLmerModel.summary()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fitted"><code class="docutils literal notranslate"><span class="pre">FittedLmerModel.fitted()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.residuals"><code class="docutils literal notranslate"><span class="pre">FittedLmerModel.residuals()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.predict"><code class="docutils literal notranslate"><span class="pre">FittedLmerModel.predict()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=58fbf978"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/thebelab-helper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>
