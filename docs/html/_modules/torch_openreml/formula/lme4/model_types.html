@@ -8,10 +8,10 @@
         <title>torch_openreml.formula.lme4.model_types - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -364,41 +364,100 @@
 <span class="sd">    this object. Use ``print(report)`` to display the summary and</span>
 <span class="sd">    ``report.fixed_effects`` to access the coefficient table. All identifiers</span>
 <span class="sd">    are ordinary columns. You can export any table with ``index=False``.</span>
-
-<span class="sd">    Attributes:</span>
-<span class="sd">        formula (str): Original model formula.</span>
-<span class="sd">        fixed_effects (pandas.DataFrame): ``Coefficient``, ``Estimate``,</span>
-<span class="sd">            ``Std. Error`` and ``t value`` for each retained coefficient.</span>
-<span class="sd">        random_effects (dict): One table of predicted random effects per</span>
-<span class="sd">            grouping expression, as returned by</span>
-<span class="sd">            :meth:`~torch_openreml.formula.lme4.FittedLmerModel.ranef`. For example,</span>
-<span class="sd">            ``report.random_effects[&quot;gen&quot;]`` gives the individual genotype</span>
-<span class="sd">            predictions omitted from the printed summary.</span>
-<span class="sd">        variance_components (pandas.DataFrame): ``Group``, ``Name``,</span>
-<span class="sd">            ``Variance`` and ``Std. Dev.``, including the residual variance.</span>
-<span class="sd">        correlations (pandas.DataFrame): ``Group``, ``var1``, ``var2`` and</span>
-<span class="sd">            ``Correlation`` for pairs of coefficients in the same block.</span>
-<span class="sd">        scaled_residuals (pandas.DataFrame): Minimum, quartiles and maximum</span>
-<span class="sd">            of conditional residuals divided by the residual standard deviation.</span>
-<span class="sd">        groups (dict): Number of distinct groups in the retained training</span>
-<span class="sd">            rows for each grouping expression.</span>
-<span class="sd">        fit_statistics (dict): ``observations`` counts retained rows and</span>
-<span class="sd">            ``omitted`` counts excluded rows. The other keys are</span>
-<span class="sd">            ``fixed_coefficients``, ``random_coefficients``,</span>
-<span class="sd">            ``variance_parameters`` and ``restricted_log_likelihood``.</span>
-<span class="sd">        convergence (dict): Last numerical ``method``, ``converged`` flag</span>
-<span class="sd">            and number of ``iterations``.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">formula</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Original model formula.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        from torch_openreml import lmer</span>
+<span class="sd">        from torch_openreml.example_data import john_alpha</span>
+
+<span class="sd">        fit = lmer(&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;, john_alpha)</span>
+<span class="sd">        report = fit.summary()</span>
+<span class="sd">        report.formula</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">fixed_effects</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;``Coefficient``, ``Estimate``, standard error and ``t value`` for</span>
+<span class="sd">    each retained coefficient.</span>
+
+<span class="sd">    The standard-error column is named ``Std. Error``.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        report.fixed_effects</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">random_effects</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One table of predicted random effects per grouping expression, as</span>
+<span class="sd">    returned by :meth:`~torch_openreml.formula.lme4.FittedLmerModel.ranef`.</span>
+<span class="sd">    For example, ``report.random_effects[&quot;gen&quot;]`` gives the individual</span>
+<span class="sd">    genotype predictions omitted from the printed summary.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        report.random_effects[&quot;gen&quot;].head()</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">variance_components</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;``Group``, ``Name``, ``Variance`` and standard deviation, including</span>
+<span class="sd">    the residual variance.</span>
+
+<span class="sd">    The standard-deviation column is named ``Std. Dev.``.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        report.variance_components</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">correlations</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;``Group``, ``var1``, ``var2`` and ``Correlation`` for pairs of</span>
+<span class="sd">    coefficients in the same block.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        report.correlations</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">scaled_residuals</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Minimum, quartiles and maximum of conditional residuals divided by</span>
+<span class="sd">    the residual standard deviation.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        report.scaled_residuals</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">groups</span><span class="p">:</span> <span class="nb">dict</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Number of distinct groups in the retained training rows for each</span>
+<span class="sd">    grouping expression.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        report.groups</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">fit_statistics</span><span class="p">:</span> <span class="nb">dict</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;``observations`` counts retained rows and ``omitted`` counts excluded</span>
+<span class="sd">    rows. The other keys are ``fixed_coefficients``,</span>
+<span class="sd">    ``random_coefficients``, ``variance_parameters`` and</span>
+<span class="sd">    ``restricted_log_likelihood``.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        report.fit_statistics</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">convergence</span><span class="p">:</span> <span class="nb">dict</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Last numerical ``method``, ``converged`` flag and number of</span>
+<span class="sd">    ``iterations``.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        report.convergence</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Linear mixed model fitted by AI-REML&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">formula</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>

@@ -356,17 +356,17 @@
 <h1>torch_openreml.formula.lme4.FittedLmerModel<a class="headerlink" href="#torch-openreml-formula-lme4-fittedlmermodel" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">torch_openreml.formula.lme4.</span></span><span class="sig-name descname"><span class="pre">FittedLmerModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">design</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reml</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">torch_openreml.formula.lme4.</span></span><span class="sig-name descname"><span class="pre">FittedLmerModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">design</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reml</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Access named estimates and predictions from a fitted formula model.</p>
 <p>Use <a class="reference internal" href="torch_openreml.lmer.html#torch_openreml.lmer" title="torch_openreml.lmer"><code class="xref py py-func docutils literal notranslate"><span class="pre">lmer()</span></code></a> or <a class="reference internal" href="torch_openreml.LmerModel.html#torch_openreml.LmerModel.fit" title="torch_openreml.LmerModel.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit()</span></code></a>
 to obtain a fit. Estimates are cached on first use. Create a new fit
 when changing training data or covariance parameters.</p>
 <p>Result tables store identifiers in columns and ignore the pandas index.
-In fitted values, residuals and predictions, <code class="docutils literal notranslate"><span class="pre">row</span></code> gives the original
-zero-based position in the relevant input DataFrame. For example, if
-fitting skips the second of three rows, the training results have
-<code class="docutils literal notranslate"><span class="pre">row</span></code> values <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">2]</span></code>.</p>
+Fitted values, residuals and predictions return one value column.
+Training results follow <code class="docutils literal notranslate"><span class="pre">design.row_positions</span></code>: if fitting skips the
+second of three rows, there are two values, for positions <code class="docutils literal notranslate"><span class="pre">0</span></code> and
+<code class="docutils literal notranslate"><span class="pre">2</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -424,7 +424,7 @@ and coefficient order as <code class="docutils literal notranslate"><span class=
 </div>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.fixef">
-<span class="sig-name descname"><span class="pre">fixef</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.fixef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.fixef" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">fixef</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.fixef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.fixef" title="Link to this definition">¶</a></dt>
 <dd><p>Return the best linear unbiased estimates (BLUEs) of the fixed effects.</p>
 <p>For example, in <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">~</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">|</span> <span class="pre">site)</span></code> with numeric <code class="docutils literal notranslate"><span class="pre">x</span></code>, the
 table gives the population intercept and the common slope for
@@ -507,7 +507,7 @@ for standard errors.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.vcov">
-<span class="sig-name descname"><span class="pre">vcov</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.vcov"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.vcov" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">vcov</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.vcov"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.vcov" title="Link to this definition">¶</a></dt>
 <dd><p>Return the covariance matrix of the fitted fixed-effect coefficients.</p>
 <p>The diagonal gives the variance of each estimate. An off-diagonal
 entry gives the covariance between the estimates named by its
@@ -530,11 +530,73 @@ the order in <a class="reference internal" href="#torch_openreml.formula.lme4.Fi
 <dd class="field-even"><p>pandas.DataFrame</p>
 </dd>
 </dl>
+<p>Example:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">lmer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">fit</span><span class="o">.</span><span class="n">vcov</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Coefficient</th>
+      <th>(Intercept)</th>
+      <th>repR2</th>
+      <th>repR3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>(Intercept)</td>
+      <td>0.021058</td>
+      <td>-0.015104</td>
+      <td>-0.015104</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>repR2</td>
+      <td>-0.015104</td>
+      <td>0.030208</td>
+      <td>0.015104</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>repR3</td>
+      <td>-0.015104</td>
+      <td>0.015104</td>
+      <td>0.030208</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.ranef">
-<span class="sig-name descname"><span class="pre">ranef</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.ranef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">ranef</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.ranef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="Link to this definition">¶</a></dt>
 <dd><p>Return the best linear unbiased predictors (BLUPs) of the random effects.</p>
 <p>For <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">~</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">|</span> <span class="pre">site)</span></code>, <code class="docutils literal notranslate"><span class="pre">fit.ranef()[&quot;site&quot;]</span></code> gives one
 deviation per site. Add each deviation to the intercept from
@@ -568,43 +630,133 @@ names. A fixed-only model returns an empty dictionary.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
 
 <span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">ranef</span><span class="p">()[</span><span class="s2">&quot;gen&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="n">fit</span><span class="o">.</span><span class="n">ranef</span><span class="p">()[</span><span class="s2">&quot;gen&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   gen  (Intercept)
-0  G01     0.501182
-1  G02     0.004963
-2  G03    -0.784561
-3  G04     0.006125
-4  G05     0.474949
-</pre></div>
-</div>
-</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>gen</th>
+      <th>(Intercept)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>G01</td>
+      <td>0.501182</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>G02</td>
+      <td>0.004963</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>G03</td>
+      <td>-0.784561</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>G04</td>
+      <td>0.006125</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>G05</td>
+      <td>0.474949</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
 </div>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">ranef</span><span class="p">()[</span><span class="s2">&quot;rep:block&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fit</span><span class="o">.</span><span class="n">ranef</span><span class="p">()[</span><span class="s2">&quot;rep:block&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>  rep block  (Intercept)
-0  R1    B1     0.123136
-1  R1    B2    -0.141225
-2  R1    B3    -0.150393
-3  R1    B4    -0.106755
-4  R1    B5     0.073704
-</pre></div>
-</div>
-</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rep</th>
+      <th>block</th>
+      <th>(Intercept)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>R1</td>
+      <td>B1</td>
+      <td>0.123136</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>R1</td>
+      <td>B2</td>
+      <td>-0.141225</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>R1</td>
+      <td>B3</td>
+      <td>-0.150393</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>R1</td>
+      <td>B4</td>
+      <td>-0.106755</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>R1</td>
+      <td>B5</td>
+      <td>0.073704</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
 </div>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.varcorr">
-<span class="sig-name descname"><span class="pre">varcorr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.varcorr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.varcorr" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">varcorr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.varcorr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.varcorr" title="Link to this definition">¶</a></dt>
 <dd><p>Return random-effect variances, covariances and correlations.</p>
 <p>For <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">x</span> <span class="pre">|</span> <span class="pre">site)</span></code> with numeric <code class="docutils literal notranslate"><span class="pre">x</span></code>, the table shows how much
 the intercepts and slopes vary across sites. It also reports their
@@ -631,11 +783,81 @@ the corresponding standard deviation or correlation.</p></li>
 <dd class="field-even"><p>pandas.DataFrame</p>
 </dd>
 </dl>
+<p>Example:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">lmer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">fit</span><span class="o">.</span><span class="n">varcorr</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>term</th>
+      <th>grp</th>
+      <th>var1</th>
+      <th>var2</th>
+      <th>vcov</th>
+      <th>sdcor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>re_0</td>
+      <td>gen</td>
+      <td>(Intercept)</td>
+      <td>None</td>
+      <td>0.142902</td>
+      <td>0.378023</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>re_1</td>
+      <td>rep:block</td>
+      <td>(Intercept)</td>
+      <td>None</td>
+      <td>0.070218</td>
+      <td>0.264987</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>NaN</td>
+      <td>Residual</td>
+      <td>NaN</td>
+      <td>None</td>
+      <td>0.081617</td>
+      <td>0.285688</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.is_converged">
-<span class="sig-name descname"><span class="pre">is_converged</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.is_converged"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.is_converged" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">is_converged</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.is_converged"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.is_converged" title="Link to this definition">¶</a></dt>
 <dd><p>Check the stopping criteria of the underlying REML optimiser.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -652,7 +874,7 @@ largest absolute parameter update. See
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.summary">
-<span class="sig-name descname"><span class="pre">summary</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.summary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.summary" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">summary</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.summary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.summary" title="Link to this definition">¶</a></dt>
 <dd><p>Summarise parameter estimates, conditional residuals and convergence.</p>
 <p>For <span class="math notranslate nohighlight">\(n\)</span> retained observations and <span class="math notranslate nohighlight">\(p\)</span> retained fixed
 coefficients, the reported restricted log-likelihood restores the
@@ -683,24 +905,24 @@ you can export them with <code class="docutils literal notranslate"><span class=
 
 <span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
 <span class="n">report</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">convergence</span><span class="p">)</span>
+<span class="n">report</span><span class="o">.</span><span class="n">convergence</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;method&#39;: &#39;cform&#39;, &#39;converged&#39;: True, &#39;iterations&#39;: 5}
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;method&#39;: &#39;cform&#39;, &#39;converged&#39;: True, &#39;iterations&#39;: 5}
 </pre></div>
 </div>
 </div>
 </div>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">fit_statistics</span><span class="p">[</span><span class="s2">&quot;restricted_log_likelihood&quot;</span><span class="p">])</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span><span class="o">.</span><span class="n">fit_statistics</span><span class="p">[</span><span class="s2">&quot;restricted_log_likelihood&quot;</span><span class="p">]</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>-46.59690868473581
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>-46.59690868473581
 </pre></div>
 </div>
 </div>
@@ -766,7 +988,7 @@ you can export them with <code class="docutils literal notranslate"><span class=
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.fitted">
-<span class="sig-name descname"><span class="pre">fitted</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.fitted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.fitted" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">fitted</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.fitted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.fitted" title="Link to this definition">¶</a></dt>
 <dd><p>Return a fitted response for each observation used to fit the model.</p>
 <p>The fitted values include both fixed and random effects. For
 example, in a model with a random intercept for each site, each
@@ -778,20 +1000,103 @@ fitted value includes the contribution from that observation’s site.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">fitted</span></code> gives the predicted response.
-<code class="docutils literal notranslate"><span class="pre">row</span></code> gives the original row number, counting from zero and
-ignoring the pandas index. If fitting skipped the second of
-three observations, the row numbers are <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">2]</span></code>.</p>
+<dd class="field-odd"><p>One <code class="docutils literal notranslate"><span class="pre">fitted</span></code> value per observation used
+for fitting, in the order of <code class="xref py py-attr docutils literal notranslate"><span class="pre">design.row_positions</span></code>.
+If fitting skipped the second of three observations, there
+are two values, for positions <code class="docutils literal notranslate"><span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">2</span></code>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>pandas.DataFrame</p>
 </dd>
 </dl>
+<p>Example:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">lmer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">fit</span><span class="o">.</span><span class="n">fitted</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>fitted</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>4.444952</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>4.647511</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>5.116335</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4.665475</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>4.633157</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>67</th>
+      <td>3.843100</td>
+    </tr>
+    <tr>
+      <th>68</th>
+      <td>3.120066</td>
+    </tr>
+    <tr>
+      <th>69</th>
+      <td>4.379576</td>
+    </tr>
+    <tr>
+      <th>70</th>
+      <td>3.565658</td>
+    </tr>
+    <tr>
+      <th>71</th>
+      <td>3.595680</td>
+    </tr>
+  </tbody>
+</table>
+<p>72 rows × 1 columns</p>
+</div></div></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.residuals">
-<span class="sig-name descname"><span class="pre">residuals</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.residuals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.residuals" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">residuals</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.residuals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.residuals" title="Link to this definition">¶</a></dt>
 <dd><p>Subtract each fitted value from its observed response.</p>
 <p>A positive residual means the observed response was higher than
 the value predicted using both fixed and random effects.</p>
@@ -803,18 +1108,101 @@ the value predicted using both fixed and random effects.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>One <code class="docutils literal notranslate"><span class="pre">residual</span></code> per observation used for
-fitting. The <code class="docutils literal notranslate"><span class="pre">row</span></code> column gives the same zero-based row
-numbers as <a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fitted" title="torch_openreml.formula.lme4.FittedLmerModel.fitted"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fitted()</span></code></a>. Skipped observations have no entry.</p>
+fitting, in the same order as <a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fitted" title="torch_openreml.formula.lme4.FittedLmerModel.fitted"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fitted()</span></code></a>. Skipped
+observations have no entry.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>pandas.DataFrame</p>
 </dd>
 </dl>
+<p>Example:</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">lmer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">fit</span><span class="o">.</span><span class="n">residuals</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>residual</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>-0.327752</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>-0.201411</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0.759365</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>-0.087075</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>0.020843</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>67</th>
+      <td>-0.277600</td>
+    </tr>
+    <tr>
+      <th>68</th>
+      <td>-0.232766</td>
+    </tr>
+    <tr>
+      <th>69</th>
+      <td>-0.182376</td>
+    </tr>
+    <tr>
+      <th>70</th>
+      <td>0.169242</td>
+    </tr>
+    <tr>
+      <th>71</th>
+      <td>0.013920</td>
+    </tr>
+  </tbody>
+</table>
+<p>72 rows × 1 columns</p>
+</div></div></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.predict">
-<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newdata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_new_levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dataframe'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/model.html#FittedLmerModel.predict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.predict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newdata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_new_levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dataframe'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.predict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.predict" title="Link to this definition">¶</a></dt>
 <dd><p>Predict responses for the training data or for new observations.</p>
 <p>Call <code class="docutils literal notranslate"><span class="pre">fit.predict()</span></code> to include all random effects or
 <code class="docutils literal notranslate"><span class="pre">fit.predict(re_form=&quot;~0&quot;)</span></code> for a population prediction using
@@ -855,10 +1243,9 @@ Unseen predictor categories always raise an error.</p></li>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><p>The default table gives
-the predicted response in <code class="docutils literal notranslate"><span class="pre">predicted</span></code> and the original row
-number in <code class="docutils literal notranslate"><span class="pre">row</span></code>. Row numbers start at zero in <code class="docutils literal notranslate"><span class="pre">newdata</span></code>
-or, if omitted, in the training data. Training predictions
-skip any rows excluded from the fit.</p>
+the predicted response in <code class="docutils literal notranslate"><span class="pre">predicted</span></code>, one row per predicted
+observation. Training predictions skip any rows excluded from
+the fit and follow the order of <code class="xref py py-attr docutils literal notranslate"><span class="pre">design.row_positions</span></code>.</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">return_type=&quot;tensor&quot;</span></code>, the result is a vector of
 shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code> on the fitted device, with one value per
 predicted observation in the same order as the table.</p>
@@ -883,8 +1270,8 @@ predicted observation in the same order as the table.</p>
 <code class="docutils literal notranslate"><span class="pre">newdata[&quot;predicted&quot;]</span> <span class="pre">=</span> <span class="pre">fit.predict(newdata)[&quot;predicted&quot;].to_numpy()</span></code>.
 This keeps each prediction with its observation even when the
 DataFrame has custom or repeated index labels. For training
-data with skipped rows, use the returned <code class="docutils literal notranslate"><span class="pre">row</span></code> numbers to
-find the corresponding observations with <code class="docutils literal notranslate"><span class="pre">iloc</span></code>.</p>
+data, <code class="docutils literal notranslate"><span class="pre">fit.design.row_positions</span></code> maps each prediction to its
+original observation.</p>
 </div>
 <p>Example:</p>
 <div class="jupyter_cell jupyter_container docutils container">
@@ -893,11 +1280,10 @@ find the corresponding observations with <code class="docutils literal notransla
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
 
 <span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
-<span class="n">new</span> <span class="o">=</span> <span class="n">john_alpha</span><span class="o">.</span><span class="n">take</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])[[</span><span class="s2">&quot;gen&quot;</span><span class="p">,</span> <span class="s2">&quot;block&quot;</span><span class="p">,</span> <span class="s2">&quot;rep&quot;</span><span class="p">,</span> <span class="s2">&quot;plot&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">new</span> <span class="o">=</span> <span class="n">john_alpha</span><span class="p">[[</span><span class="s2">&quot;rep&quot;</span><span class="p">,</span> <span class="s2">&quot;gen&quot;</span><span class="p">,</span> <span class="s2">&quot;block&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">new</span><span class="p">[</span><span class="s2">&quot;conditional&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new</span><span class="p">)[</span><span class="s2">&quot;predicted&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-<span class="n">fixed</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new</span><span class="p">[[</span><span class="s2">&quot;rep&quot;</span><span class="p">]],</span> <span class="n">re_form</span><span class="o">=</span><span class="s2">&quot;~0&quot;</span><span class="p">)</span>
-<span class="n">new</span><span class="p">[</span><span class="s2">&quot;population&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fixed</span><span class="p">[</span><span class="s2">&quot;predicted&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
-<span class="n">new</span><span class="p">[[</span><span class="s2">&quot;plot&quot;</span><span class="p">,</span> <span class="s2">&quot;conditional&quot;</span><span class="p">,</span> <span class="s2">&quot;population&quot;</span><span class="p">]]</span>
+<span class="n">new</span><span class="p">[</span><span class="s2">&quot;population&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="n">re_form</span><span class="o">=</span><span class="s2">&quot;~0&quot;</span><span class="p">)[</span><span class="s2">&quot;predicted&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">new</span>
 </pre></div>
 </div>
 </div>
@@ -920,27 +1306,35 @@ find the corresponding observations with <code class="docutils literal notransla
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>plot</th>
+      <th>rep</th>
+      <th>gen</th>
+      <th>block</th>
       <th>conditional</th>
       <th>population</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>2</th>
-      <td>3</td>
-      <td>5.116335</td>
-      <td>4.51825</td>
-    </tr>
-    <tr>
       <th>0</th>
-      <td>1</td>
+      <td>R1</td>
+      <td>G11</td>
+      <td>B1</td>
       <td>4.444952</td>
       <td>4.51825</td>
     </tr>
     <tr>
+      <th>1</th>
+      <td>R1</td>
+      <td>G04</td>
+      <td>B1</td>
+      <td>4.647511</td>
+      <td>4.51825</td>
+    </tr>
+    <tr>
       <th>2</th>
-      <td>3</td>
+      <td>R1</td>
+      <td>G05</td>
+      <td>B1</td>
       <td>5.116335</td>
       <td>4.51825</td>
     </tr>

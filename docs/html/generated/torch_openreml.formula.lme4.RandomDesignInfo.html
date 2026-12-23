@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -363,20 +363,6 @@
 The first two columns represent the intercepts for A and B. The
 next two represent the slopes for A and B, in that order.
 Each coefficient uses the group order in <code class="docutils literal notranslate"><span class="pre">group_levels</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Variables<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>term_id</strong> (<em>str</em>) – Block key such as <code class="docutils literal notranslate"><span class="pre">&quot;re_0&quot;</span></code> in <code class="docutils literal notranslate"><span class="pre">Z_terms</span></code> and
-<code class="docutils literal notranslate"><span class="pre">G_terms</span></code>. Several blocks may share one grouping factor.</p></li>
-<li><p><strong>term</strong> (<em>RandomTerm</em>) – Parsed coefficients and grouping columns.</p></li>
-<li><p><strong>coefficients</strong> (<a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html#torch_openreml.formula.lme4.DesignInfo" title="torch_openreml.formula.lme4.DesignInfo"><em>DesignInfo</em></a>) – Encoding of the predictors to the left
-of the bar, including any random intercept.</p></li>
-<li><p><strong>group_levels</strong> (<em>pandas.DataFrame</em>) – One row per observed group
-combination in factor order. Identifiers occupy separate
-columns. The pandas index is ignored.</p></li>
-</ul>
-</dd>
-</dl>
 <p class="rubric">Methods</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
@@ -395,16 +381,16 @@ columns. The pandas index is ignored.</p></li>
 <td><p>Grouping column names joined by <code class="docutils literal notranslate"><span class="pre">:</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;rep:block&quot;</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.RandomDesignInfo.term_id" title="torch_openreml.formula.lme4.RandomDesignInfo.term_id"><code class="xref py py-obj docutils literal notranslate"><span class="pre">term_id</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Block key such as <code class="docutils literal notranslate"><span class="pre">&quot;re_0&quot;</span></code> in <code class="docutils literal notranslate"><span class="pre">Z_terms</span></code> and <code class="docutils literal notranslate"><span class="pre">G_terms</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.RandomDesignInfo.term" title="torch_openreml.formula.lme4.RandomDesignInfo.term"><code class="xref py py-obj docutils literal notranslate"><span class="pre">term</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Parsed coefficients and grouping columns.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.RandomDesignInfo.coefficients" title="torch_openreml.formula.lme4.RandomDesignInfo.coefficients"><code class="xref py py-obj docutils literal notranslate"><span class="pre">coefficients</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Encoding of the predictors to the left of the bar, including any random intercept.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.RandomDesignInfo.group_levels" title="torch_openreml.formula.lme4.RandomDesignInfo.group_levels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">group_levels</span></code></a></p></td>
-<td><p></p></td>
+<td><p>One row per observed group combination in factor order.</p></td>
 </tr>
 </tbody>
 </table>
@@ -412,22 +398,199 @@ columns. The pandas index is ignored.</p></li>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.RandomDesignInfo.term_id">
 <span class="sig-name descname"><span class="pre">term_id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.RandomDesignInfo.term_id" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Block key such as <code class="docutils literal notranslate"><span class="pre">&quot;re_0&quot;</span></code> in <code class="docutils literal notranslate"><span class="pre">Z_terms</span></code> and <code class="docutils literal notranslate"><span class="pre">G_terms</span></code>.</p>
+<p>Several blocks may share one grouping factor.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">LmerModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">design</span> <span class="o">=</span> <span class="n">LmerModel</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">design</span><span class="o">.</span><span class="n">random_info</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">info</span><span class="o">.</span><span class="n">term_id</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>&#39;re_0&#39;
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.RandomDesignInfo.term">
 <span class="sig-name descname"><span class="pre">term</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RandomTerm</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.RandomDesignInfo.term" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Parsed coefficients and grouping columns.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">info</span><span class="o">.</span><span class="n">term</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;gen&#39;,), split=False)
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.RandomDesignInfo.coefficients">
 <span class="sig-name descname"><span class="pre">coefficients</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html#torch_openreml.formula.lme4.DesignInfo" title="torch_openreml.formula.lme4.design.DesignInfo"><span class="pre">DesignInfo</span></a></span><a class="headerlink" href="#torch_openreml.formula.lme4.RandomDesignInfo.coefficients" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Encoding of the predictors to the left of the bar, including any
+random intercept.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">info</span><span class="o">.</span><span class="n">coefficients</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>DesignInfo(effects=Effects(intercept=True, terms=()), levels={}, column_names=(&#39;(Intercept)&#39;,), term_slices={&#39;(Intercept)&#39;: slice(0, 1, None)}, columns=((),), dropped_columns=())
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.RandomDesignInfo.group_levels">
 <span class="sig-name descname"><span class="pre">group_levels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.RandomDesignInfo.group_levels" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>One row per observed group combination in factor order.</p>
+<p>Identifiers occupy separate columns. The pandas index is ignored.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">info</span><span class="o">.</span><span class="n">group_levels</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>gen</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>G01</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>G02</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>G03</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>G04</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>G05</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>G06</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>G07</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>G08</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>G09</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>G10</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>G11</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>G12</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>G13</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>G14</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>G15</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>G16</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>G17</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>G18</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>G19</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>G20</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>G21</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>G22</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>G23</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>G24</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.RandomDesignInfo.group">

@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -371,56 +371,6 @@ used for fitting. If the levels are <code class="docutils literal notranslate"><
 and B occur, the reference is B even if the first row contains C.</p>
 <p>Without an intercept the first factor uses all its indicators.
 Interaction columns multiply the corresponding values or indicators.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Variables<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>effects</strong> (<em>Effects</em>) – Parsed intercept flag and terms.</p></li>
-<li><p><strong>levels</strong> (<em>dict</em>) – Predictor names mapped to the category sequences
-used for fitting. Unused categories are excluded.</p></li>
-<li><p><strong>column_names</strong> (<em>tuple</em>) – Coefficient names in the same order as the
-columns of the design matrix.</p></li>
-<li><p><strong>term_slices</strong> (<em>dict</em>) – Each formula term maps to a slice of
-<code class="docutils literal notranslate"><span class="pre">column_names</span></code>. The slice is empty if rank reduction
-removed every coefficient for the term.</p></li>
-<li><p><strong>columns</strong> (<em>tuple</em>) – One tuple of <code class="docutils literal notranslate"><span class="pre">(variable,</span> <span class="pre">level)</span></code> pairs per
-design column. Multiply the indicated values to form the
-column. A level of <code class="docutils literal notranslate"><span class="pre">None</span></code> uses the numeric value directly.
-An empty tuple represents the intercept.</p></li>
-<li><p><strong>dropped_columns</strong> (<em>tuple</em>) – Names removed during fixed-effect rank
-reduction. Initially empty.</p></li>
-</ul>
-</dd>
-</dl>
-<p>Example:</p>
-<div class="jupyter_cell jupyter_container docutils container">
-<div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">LmerModel</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
-
-<span class="n">design</span> <span class="o">=</span> <span class="n">LmerModel</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen)&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">john_alpha</span><span class="p">)</span>
-<span class="n">info</span> <span class="o">=</span> <span class="n">design</span><span class="o">.</span><span class="n">fixed_info</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">levels</span><span class="p">[</span><span class="s2">&quot;rep&quot;</span><span class="p">])</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>(&#39;R1&#39;, &#39;R2&#39;, &#39;R3&#39;)
-</pre></div>
-</div>
-</div>
-</div>
-<div class="jupyter_cell jupyter_container docutils container">
-<div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">column_names</span><span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">term_slices</span><span class="p">[</span><span class="s2">&quot;rep&quot;</span><span class="p">]])</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>(&#39;repR2&#39;, &#39;repR3&#39;)
-</pre></div>
-</div>
-</div>
-</div>
 <p class="rubric">Methods</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
@@ -442,22 +392,22 @@ reduction. Initially empty.</p></li>
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.DesignInfo.dropped_columns" title="torch_openreml.formula.lme4.DesignInfo.dropped_columns"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dropped_columns</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Names removed during fixed-effect rank reduction.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.DesignInfo.effects" title="torch_openreml.formula.lme4.DesignInfo.effects"><code class="xref py py-obj docutils literal notranslate"><span class="pre">effects</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Parsed intercept flag and terms.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.DesignInfo.levels" title="torch_openreml.formula.lme4.DesignInfo.levels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">levels</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Predictor names mapped to the category sequences used for fitting.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.DesignInfo.column_names" title="torch_openreml.formula.lme4.DesignInfo.column_names"><code class="xref py py-obj docutils literal notranslate"><span class="pre">column_names</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Coefficient names in the same order as the columns of the design matrix.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.DesignInfo.term_slices" title="torch_openreml.formula.lme4.DesignInfo.term_slices"><code class="xref py py-obj docutils literal notranslate"><span class="pre">term_slices</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Each formula term maps to a slice of <code class="docutils literal notranslate"><span class="pre">column_names</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.DesignInfo.columns" title="torch_openreml.formula.lme4.DesignInfo.columns"><code class="xref py py-obj docutils literal notranslate"><span class="pre">columns</span></code></a></p></td>
-<td><p></p></td>
+<td><p>One tuple of <code class="docutils literal notranslate"><span class="pre">(variable,</span> <span class="pre">level)</span></code> pairs per design column.</p></td>
 </tr>
 </tbody>
 </table>
@@ -465,32 +415,121 @@ reduction. Initially empty.</p></li>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.DesignInfo.effects">
 <span class="sig-name descname"><span class="pre">effects</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Effects</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.DesignInfo.effects" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Parsed intercept flag and terms.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">LmerModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">design</span> <span class="o">=</span> <span class="n">LmerModel</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen)&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">design</span><span class="o">.</span><span class="n">fixed_info</span>
+<span class="n">info</span><span class="o">.</span><span class="n">effects</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>Effects(intercept=True, terms=((&#39;rep&#39;,),))
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.DesignInfo.levels">
 <span class="sig-name descname"><span class="pre">levels</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.DesignInfo.levels" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Predictor names mapped to the category sequences used for fitting.</p>
+<p>Unused categories are excluded.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">info</span><span class="o">.</span><span class="n">levels</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;rep&#39;: (&#39;R1&#39;, &#39;R2&#39;, &#39;R3&#39;)}
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.DesignInfo.column_names">
 <span class="sig-name descname"><span class="pre">column_names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#torch_openreml.formula.lme4.DesignInfo.column_names" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Coefficient names in the same order as the columns of the design matrix.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">info</span><span class="o">.</span><span class="n">column_names</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(&#39;(Intercept)&#39;, &#39;repR2&#39;, &#39;repR3&#39;)
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.DesignInfo.term_slices">
 <span class="sig-name descname"><span class="pre">term_slices</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">slice</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#torch_openreml.formula.lme4.DesignInfo.term_slices" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Each formula term maps to a slice of <code class="docutils literal notranslate"><span class="pre">column_names</span></code>.</p>
+<p>The slice is empty if rank reduction removed every coefficient for the
+term.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">info</span><span class="o">.</span><span class="n">term_slices</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;(Intercept)&#39;: slice(0, 1, None), &#39;rep&#39;: slice(1, 3, None)}
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.DesignInfo.columns">
 <span class="sig-name descname"><span class="pre">columns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.DesignInfo.columns" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>One tuple of <code class="docutils literal notranslate"><span class="pre">(variable,</span> <span class="pre">level)</span></code> pairs per design column.</p>
+<p>Multiply the indicated values to form the column. A level of <code class="docutils literal notranslate"><span class="pre">None</span></code>
+uses the numeric value directly. An empty tuple represents the intercept.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">info</span><span class="o">.</span><span class="n">columns</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>((), ((&#39;rep&#39;, &#39;R2&#39;),), ((&#39;rep&#39;, &#39;R3&#39;),))
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.DesignInfo.dropped_columns">
 <span class="sig-name descname"><span class="pre">dropped_columns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">()</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.DesignInfo.dropped_columns" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Names removed during fixed-effect rank reduction.</p>
+<p>Initially empty.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">info</span><span class="o">.</span><span class="n">dropped_columns</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>()
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.DesignInfo.learn">

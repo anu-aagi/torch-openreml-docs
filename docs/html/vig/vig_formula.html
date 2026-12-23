@@ -9,10 +9,10 @@
         <title>Fitting Mixed Models with Formulas - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -354,11 +354,6 @@
         <article role="main" id="furo-main-content">
           <section id="fitting-mixed-models-with-formulas">
 <span id="vig-formula"></span><h1>Fitting Mixed Models with Formulas<a class="headerlink" href="#fitting-mixed-models-with-formulas" title="Link to this heading">¶</a></h1>
-<p>How much does oat yield vary between genotypes after accounting for
-differences between replicates and blocks? We’ll fit a model to the
-<code class="docutils literal notranslate"><span class="pre">john_alpha</span></code> field trial, interpret the estimates and predict yields
-for individual plots. A second example shows how to model changes
-over time with a random slope for each subject.</p>
 <p>The <a class="reference internal" href="../api/formula.html"><span class="doc">formula interface</span></a> lets you specify a Gaussian
 linear mixed model using column names from a pandas DataFrame.
 <code class="docutils literal notranslate"><span class="pre">lmer()</span></code> supports a subset of lme4 syntax and fits the model in PyTorch
@@ -371,81 +366,22 @@ plots and the columns we’ll use to model yield.</p>
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">LmerModel</span><span class="p">,</span> <span class="n">lmer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
-<span class="n">john_alpha</span><span class="p">[[</span><span class="s2">&quot;plot&quot;</span><span class="p">,</span> <span class="s2">&quot;rep&quot;</span><span class="p">,</span> <span class="s2">&quot;block&quot;</span><span class="p">,</span> <span class="s2">&quot;gen&quot;</span><span class="p">,</span> <span class="s2">&quot;yield&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">john_alpha</span><span class="p">[[</span><span class="s2">&quot;plot&quot;</span><span class="p">,</span> <span class="s2">&quot;rep&quot;</span><span class="p">,</span> <span class="s2">&quot;block&quot;</span><span class="p">,</span> <span class="s2">&quot;gen&quot;</span><span class="p">,</span> <span class="s2">&quot;yield&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>plot</th>
-      <th>rep</th>
-      <th>block</th>
-      <th>gen</th>
-      <th>yield</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>1</td>
-      <td>R1</td>
-      <td>B1</td>
-      <td>G11</td>
-      <td>4.1172</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2</td>
-      <td>R1</td>
-      <td>B1</td>
-      <td>G04</td>
-      <td>4.4461</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>3</td>
-      <td>R1</td>
-      <td>B1</td>
-      <td>G05</td>
-      <td>5.8757</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>4</td>
-      <td>R1</td>
-      <td>B1</td>
-      <td>G22</td>
-      <td>4.5784</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>5</td>
-      <td>R1</td>
-      <td>B2</td>
-      <td>G21</td>
-      <td>4.6540</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   plot rep block  gen   yield
+0     1  R1    B1  G11  4.1172
+1     2  R1    B1  G04  4.4461
+2     3  R1    B1  G05  5.8757
+3     4  R1    B1  G22  4.5784
+4     5  R1    B2  G21  4.6540
+</pre></div>
+</div>
+</div>
 </div>
 <p>The formula puts the response (<code class="docutils literal notranslate"><span class="pre">yield</span></code>) to the left of <code class="docutils literal notranslate"><span class="pre">~</span></code>. On the
 right, <code class="docutils literal notranslate"><span class="pre">rep</span></code> gives each replicate a fixed effect. The terms <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">|</span> <span class="pre">gen)</span></code>
@@ -456,12 +392,12 @@ replicate its own random intercept.</p>
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">formula</span> <span class="o">=</span> <span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span>
 <span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">john_alpha</span><span class="p">)</span>
 <span class="n">report</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
+<span class="n">report</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>Linear mixed model fitted by AI-REML
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>Linear mixed model fitted by AI-REML
 yield ~ rep + (1 | gen) + (1 | rep:block)
 
 Observations                 72
@@ -515,136 +451,108 @@ Taking their square roots reproduces the standard errors in the summary.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">coefficients</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">fixef</span><span class="p">()</span>
-<span class="n">covariance</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">vcov</span><span class="p">()</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;Coefficient&quot;</span><span class="p">)</span>
-<span class="n">coefficients</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">std_error</span><span class="o">=</span><span class="n">covariance</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span> <span class="o">**</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">coefficients</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Coefficient</th>
-      <th>Estimate</th>
-      <th>std_error</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>(Intercept)</td>
-      <td>4.518250</td>
-      <td>0.145114</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>repR2</td>
-      <td>0.297846</td>
-      <td>0.173803</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>repR3</td>
-      <td>-0.414046</td>
-      <td>0.173803</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   Coefficient  Estimate
+0  (Intercept)  4.518250
+1        repR2  0.297846
+2        repR3 -0.414046
+</pre></div>
 </div>
-<p>For calculations in PyTorch, <code class="docutils literal notranslate"><span class="pre">fit.reml.cov_blue()</span></code> returns the same
-covariance matrix as a tensor. Use <code class="docutils literal notranslate"><span class="pre">fit.fixed_info.term_slices[&quot;rep&quot;]</span></code>
-to select the two coefficients for replicate.</p>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">covariance</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">vcov</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">covariance</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   Coefficient  (Intercept)     repR2     repR3
+0  (Intercept)     0.021058 -0.015104 -0.015104
+1        repR2    -0.015104  0.030208  0.015104
+2        repR3    -0.015104  0.015104  0.030208
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="random-effects">
 <h3>Random effects<a class="headerlink" href="#random-effects" title="Link to this heading">¶</a></h3>
 <p>The variance components in <code class="docutils literal notranslate"><span class="pre">fit.varcorr()</span></code> describe how much groups
 vary. To see the predicted effect of a particular group, use
 <code class="docutils literal notranslate"><span class="pre">fit.ranef()</span></code>. It returns one table per grouping expression.</p>
-<p>The first table shows the predicted effects for five genotypes.
-The second shows how the effect of block B1 varies across replicates.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">effects</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">ranef</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">effects</span><span class="p">[</span><span class="s2">&quot;gen&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
-<span class="n">blocks</span> <span class="o">=</span> <span class="n">effects</span><span class="p">[</span><span class="s2">&quot;rep:block&quot;</span><span class="p">]</span>
-<span class="n">blocks</span><span class="p">[</span><span class="n">blocks</span><span class="p">[</span><span class="s2">&quot;block&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;B1&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">effects</span><span class="p">[</span><span class="s2">&quot;rep:block&quot;</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   gen  (Intercept)
-0  G01     0.501182
-1  G02     0.004963
-2  G03    -0.784561
-3  G04     0.006125
-4  G05     0.474949
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   rep block  (Intercept)
+0   R1    B1     0.123136
+1   R1    B2    -0.141225
+2   R1    B3    -0.150393
+3   R1    B4    -0.106755
+4   R1    B5     0.073704
+5   R1    B6     0.201533
+6   R2    B1    -0.532638
+7   R2    B2    -0.301232
+8   R2    B3     0.243238
+9   R2    B4     0.134878
+10  R2    B5     0.275336
+11  R2    B6     0.180418
+12  R3    B1     0.050570
+13  R3    B2    -0.047784
+14  R3    B3     0.151078
+15  R3    B4     0.053760
+16  R3    B5    -0.008048
+17  R3    B6    -0.199577
 </pre></div>
 </div>
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>rep</th>
-      <th>block</th>
-      <th>(Intercept)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>R1</td>
-      <td>B1</td>
-      <td>0.123136</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>R2</td>
-      <td>B1</td>
-      <td>-0.532638</td>
-    </tr>
-    <tr>
-      <th>12</th>
-      <td>R3</td>
-      <td>B1</td>
-      <td>0.050570</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
 </div>
-<p>A positive block effect raises the predicted yield for every plot in
-that block. For example, B1 adds about 0.12 to the prediction in R1
-and subtracts about 0.53 in R2.</p>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">effects</span><span class="p">[</span><span class="s2">&quot;gen&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>    gen  (Intercept)
+0   G01     0.501182
+1   G02     0.004963
+2   G03    -0.784561
+3   G04     0.006125
+4   G05     0.474949
+5   G06     0.044641
+6   G07    -0.308947
+7   G08     0.062228
+8   G09    -0.809929
+9   G10    -0.089373
+10  G11    -0.196434
+11  G12     0.225759
+12  G13     0.231665
+13  G14     0.243398
+14  G15     0.424698
+15  G16     0.200964
+16  G17     0.078078
+17  G18    -0.110180
+18  G19     0.289575
+19  G20    -0.338969
+20  G21     0.256131
+21  G22     0.024089
+22  G23    -0.176998
+23  G24    -0.253057
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="fitted-values-and-residuals">
 <h3>Fitted values and residuals<a class="headerlink" href="#fitted-values-and-residuals" title="Link to this heading">¶</a></h3>
@@ -654,176 +562,108 @@ each fitted value from the observed yield gives the residual returned
 by <code class="docutils literal notranslate"><span class="pre">fit.residuals()</span></code>.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">comparison</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">fitted</span><span class="p">()</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">residuals</span><span class="p">(),</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;row&quot;</span><span class="p">)</span>
-<span class="n">comparison</span><span class="p">[</span><span class="s2">&quot;observed&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">john_alpha</span><span class="p">[</span><span class="s2">&quot;yield&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="n">comparison</span><span class="p">[</span><span class="s2">&quot;row&quot;</span><span class="p">]]</span>
-<span class="n">comparison</span><span class="p">[[</span><span class="s2">&quot;row&quot;</span><span class="p">,</span> <span class="s2">&quot;observed&quot;</span><span class="p">,</span> <span class="s2">&quot;fitted&quot;</span><span class="p">,</span> <span class="s2">&quot;residual&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fitted</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">fitted</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fitted</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>      fitted
+0   4.444952
+1   4.647511
+2   5.116335
+3   4.665475
+4   4.633157
+..       ...
+67  3.843100
+68  3.120066
+69  4.379576
+70  3.565658
+71  3.595680
 
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>row</th>
-      <th>observed</th>
-      <th>fitted</th>
-      <th>residual</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>0</td>
-      <td>4.1172</td>
-      <td>4.444952</td>
-      <td>-0.327752</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>1</td>
-      <td>4.4461</td>
-      <td>4.647511</td>
-      <td>-0.201411</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2</td>
-      <td>5.8757</td>
-      <td>5.116335</td>
-      <td>0.759365</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>3</td>
-      <td>4.5784</td>
-      <td>4.665475</td>
-      <td>-0.087075</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>4</td>
-      <td>4.6540</td>
-      <td>4.633157</td>
-      <td>0.020843</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
+[72 rows x 1 columns]
+</pre></div>
 </div>
-<p>The first plot yielded about 4.12, below its fitted value of 4.44,
-so its residual is negative. The summary scales each residual by
-the estimated residual standard deviation.</p>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">residuals</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">residuals</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">residuals</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>    residual
+0  -0.327752
+1  -0.201411
+2   0.759365
+3  -0.087075
+4   0.020843
+..       ...
+67 -0.277600
+68 -0.232766
+69 -0.182376
+70  0.169242
+71  0.013920
+
+[72 rows x 1 columns]
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="prediction">
 <h2>Prediction<a class="headerlink" href="#prediction" title="Link to this heading">¶</a></h2>
-<p>Use <code class="docutils literal notranslate"><span class="pre">re_form</span></code> to choose which random effects to include. Compare
-predictions for the same plots as we add the genotype and block
-effects. We include plot 3 twice to show how the model handles
-repeated rows.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">re_form</span></code> to choose which random effects to include.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">new</span> <span class="o">=</span> <span class="n">john_alpha</span><span class="o">.</span><span class="n">take</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])[[</span><span class="s2">&quot;gen&quot;</span><span class="p">,</span> <span class="s2">&quot;block&quot;</span><span class="p">,</span> <span class="s2">&quot;rep&quot;</span><span class="p">,</span> <span class="s2">&quot;plot&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">all_effects</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
-<span class="n">fixed_only</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new</span><span class="p">[[</span><span class="s2">&quot;rep&quot;</span><span class="p">]],</span> <span class="n">re_form</span><span class="o">=</span><span class="s2">&quot;~0&quot;</span><span class="p">)</span>
-<span class="n">with_genotype</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new</span><span class="p">[[</span><span class="s2">&quot;rep&quot;</span><span class="p">,</span> <span class="s2">&quot;gen&quot;</span><span class="p">]],</span> <span class="n">re_form</span><span class="o">=</span><span class="s2">&quot;~(1 | gen)&quot;</span><span class="p">)</span>
-<span class="n">new</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
-    <span class="n">fixed_only</span><span class="o">=</span><span class="n">fixed_only</span><span class="p">[</span><span class="s2">&quot;predicted&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
-    <span class="n">with_genotype</span><span class="o">=</span><span class="n">with_genotype</span><span class="p">[</span><span class="s2">&quot;predicted&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
-    <span class="n">all_effects</span><span class="o">=</span><span class="n">all_effects</span><span class="p">[</span><span class="s2">&quot;predicted&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
-<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">all_effects</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>gen</th>
-      <th>block</th>
-      <th>rep</th>
-      <th>plot</th>
-      <th>fixed_only</th>
-      <th>with_genotype</th>
-      <th>all_effects</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>2</th>
-      <td>G05</td>
-      <td>B1</td>
-      <td>R1</td>
-      <td>3</td>
-      <td>4.51825</td>
-      <td>4.993199</td>
-      <td>5.116335</td>
-    </tr>
-    <tr>
-      <th>0</th>
-      <td>G11</td>
-      <td>B1</td>
-      <td>R1</td>
-      <td>1</td>
-      <td>4.51825</td>
-      <td>4.321816</td>
-      <td>4.444952</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>G05</td>
-      <td>B1</td>
-      <td>R1</td>
-      <td>3</td>
-      <td>4.51825</td>
-      <td>4.993199</td>
-      <td>5.116335</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   predicted
+0   5.116335
+1   4.444952
+2   5.116335
+</pre></div>
 </div>
-<p>The model returns one prediction per row of <code class="docutils literal notranslate"><span class="pre">new</span></code>, in the order
-supplied. The first and third rows describe the same plot, so their
-predictions agree. You can leave out <code class="docutils literal notranslate"><span class="pre">yield</span></code> in all three cases.</p>
-<ul class="simple">
-<li><p>For the fixed effects alone, supply <code class="docutils literal notranslate"><span class="pre">rep</span></code>.</p></li>
-<li><p>To include the genotype effect, also supply <code class="docutils literal notranslate"><span class="pre">gen</span></code>.</p></li>
-<li><p>To include both random effects, supply <code class="docutils literal notranslate"><span class="pre">rep</span></code>, <code class="docutils literal notranslate"><span class="pre">gen</span></code> and <code class="docutils literal notranslate"><span class="pre">block</span></code>.</p></li>
-</ul>
-<p>The model reuses the factor coding learned during fitting. Assigning
-predictions with <code class="docutils literal notranslate"><span class="pre">.to_numpy()</span></code> keeps them in input order even when
-index labels repeat. For a PyTorch tensor, use <code class="docutils literal notranslate"><span class="pre">return_type=&quot;tensor&quot;</span></code>.</p>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fixed_only</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="n">re_form</span><span class="o">=</span><span class="s2">&quot;~0&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fixed_only</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   predicted
+0    4.51825
+1    4.51825
+2    4.51825
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">with_genotype</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="n">re_form</span><span class="o">=</span><span class="s2">&quot;~(1 | gen)&quot;</span><span class="p">,</span> <span class="n">return_type</span><span class="o">=</span><span class="s2">&quot;tensor&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">with_genotype</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([4.9932, 4.3218, 4.9932], dtype=torch.float64)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The model reuses the factor coding learned during fitting. For a PyTorch tensor, use <code class="docutils literal notranslate"><span class="pre">return_type=&quot;tensor&quot;</span></code>.</p>
 <section id="predicting-for-a-new-genotype">
 <h3>Predicting for a new genotype<a class="headerlink" href="#predicting-for-a-new-genotype" title="Link to this heading">¶</a></h3>
 <p>By default, prediction raises an error for a group that was absent
@@ -832,312 +672,22 @@ zero. The model still includes the effect of a known block.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">new_genotype</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">gen</span><span class="o">=</span><span class="s2">&quot;new&quot;</span><span class="p">)</span>
-<span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new_genotype</span><span class="p">,</span> <span class="n">allow_new_levels</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">new_genotype</span><span class="p">,</span> <span class="n">allow_new_levels</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>row</th>
-      <th>predicted</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>0</td>
-      <td>4.641386</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>1</td>
-      <td>4.641386</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2</td>
-      <td>4.641386</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   predicted
+0   4.641386
+1   4.641386
+2   4.641386
+</pre></div>
+</div>
+</div>
 </div>
 <p>All three rows now have the same prediction because they share a
 replicate and block. Missing predictors and unseen levels of fixed
 factors still raise errors.</p>
-</section>
-</section>
-<section id="writing-and-inspecting-formulas">
-<h2>Writing and inspecting formulas<a class="headerlink" href="#writing-and-inspecting-formulas" title="Link to this heading">¶</a></h2>
-<section id="interactions-and-nested-groups">
-<h3>Interactions and nested groups<a class="headerlink" href="#interactions-and-nested-groups" title="Link to this heading">¶</a></h3>
-<p>Use <code class="docutils literal notranslate"><span class="pre">parse_formula()</span></code> to see how shorthand
-expands before supplying any data. Suppose we want the effect of
-field position (<code class="docutils literal notranslate"><span class="pre">row</span></code>) to vary by replicate. The term <code class="docutils literal notranslate"><span class="pre">rep</span> <span class="pre">*</span> <span class="pre">row</span></code>
-includes both main effects and their interaction, <code class="docutils literal notranslate"><span class="pre">rep:row</span></code>.</p>
-<div class="jupyter_cell jupyter_container docutils container">
-<div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.formula.lme4</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_formula</span>
-
-<span class="n">spec</span> <span class="o">=</span> <span class="n">parse_formula</span><span class="p">(</span><span class="s2">&quot;yield ~ rep * row + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">fixed</span><span class="o">.</span><span class="n">terms</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">([</span><span class="n">term</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">random</span><span class="p">])</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>((&#39;rep&#39;,), (&#39;row&#39;,), (&#39;rep&#39;, &#39;row&#39;))
-[&#39;(1 | gen)&#39;, &#39;(1 | rep:block)&#39;]
-</pre></div>
-</div>
-</div>
-</div>
-<p>The two random terms give each genotype and each block within a
-replicate its own intercept. If we wanted a random intercept for
-each replicate as well as each block within it, we could write
-<code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">|</span> <span class="pre">rep/block)</span></code>. This expands to <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">|</span> <span class="pre">rep)</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">|</span> <span class="pre">rep:block)</span></code>.</p>
-<p>Use <code class="docutils literal notranslate"><span class="pre">+</span></code> and <code class="docutils literal notranslate"><span class="pre">-</span></code> to add or remove terms and parentheses to group them.
-Enclose column names containing spaces in backticks. Calculate
-transformed predictors in the DataFrame before fitting. For the full
-list of supported terms, see <a class="reference internal" href="../generated/torch_openreml.formula.lme4.parse_formula.html#torch_openreml.formula.lme4.parse_formula" title="torch_openreml.formula.lme4.parse_formula"><code class="xref py py-func docutils literal notranslate"><span class="pre">parse_formula()</span></code></a>.</p>
-</section>
-<section id="inspecting-the-design-matrices">
-<h3>Inspecting the design matrices<a class="headerlink" href="#inspecting-the-design-matrices" title="Link to this heading">¶</a></h3>
-<p>Use <code class="docutils literal notranslate"><span class="pre">LmerModel.build()</span></code> to see how the original formula translates
-into matrices without running the optimiser. Each matrix has one
-row per plot.</p>
-<div class="jupyter_cell jupyter_container docutils container">
-<div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">LmerModel</span><span class="p">(</span><span class="n">formula</span><span class="p">)</span>
-<span class="n">design</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">john_alpha</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">design</span><span class="o">.</span><span class="n">fixed_info</span><span class="o">.</span><span class="n">column_names</span><span class="p">,</span> <span class="n">design</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">design</span><span class="o">.</span><span class="n">random_info</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">term</span><span class="o">.</span><span class="n">group</span><span class="p">,</span> <span class="n">design</span><span class="o">.</span><span class="n">Z_terms</span><span class="p">[</span><span class="n">term</span><span class="o">.</span><span class="n">term_id</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>(&#39;(Intercept)&#39;, &#39;repR2&#39;, &#39;repR3&#39;) torch.Size([72, 3])
-gen torch.Size([72, 24])
-rep:block torch.Size([72, 18])
-</pre></div>
-</div>
-</div>
-</div>
-<p>The fixed-effect design has a column for the intercept and one each
-for R2 and R3. Removing the intercept with <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">+</span> <span class="pre">rep</span></code> or <code class="docutils literal notranslate"><span class="pre">rep</span> <span class="pre">-</span> <span class="pre">1</span></code>
-gives one column per replicate. The random-effect designs have 24
-columns for genotypes and 18 for blocks within replicates. The
-columns follow the group order in each term’s <code class="docutils literal notranslate"><span class="pre">levels</span></code> table.</p>
-</section>
-<section id="choosing-a-reference-level">
-<h3>Choosing a reference level<a class="headerlink" href="#choosing-a-reference-level" title="Link to this heading">¶</a></h3>
-<p>Numeric predictors are continuous. Strings, booleans and unordered
-pandas categoricals are factors. To treat numbers as categories or
-choose the reference level, use <code class="docutils literal notranslate"><span class="pre">pd.Categorical</span></code>. For a main effect
-in a model with an intercept, the model checks the categories in
-the order you specify and uses the first one present in the data.</p>
-<p>You can reuse <code class="docutils literal notranslate"><span class="pre">model</span></code> with a different DataFrame. Each call to
-<code class="docutils literal notranslate"><span class="pre">model.fit()</span></code> learns the factor levels and reference categories
-from the supplied data. Here we put R2 first.</p>
-<div class="jupyter_cell jupyter_container docutils container">
-<div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-
-<span class="n">reordered</span> <span class="o">=</span> <span class="n">john_alpha</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
-    <span class="n">rep</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Categorical</span><span class="p">(</span><span class="n">john_alpha</span><span class="p">[</span><span class="s2">&quot;rep&quot;</span><span class="p">],</span> <span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;R2&quot;</span><span class="p">,</span> <span class="s2">&quot;R1&quot;</span><span class="p">,</span> <span class="s2">&quot;R3&quot;</span><span class="p">])</span>
-<span class="p">)</span>
-<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">reordered</span><span class="p">)</span><span class="o">.</span><span class="n">fixef</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Coefficient</th>
-      <th>Estimate</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>(Intercept)</td>
-      <td>4.816096</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>repR1</td>
-      <td>-0.297846</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>repR3</td>
-      <td>-0.711892</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
-</div>
-<p>The intercept now estimates the mean yield for R2. The coefficient
-for R1 is the difference between R1 and R2, so it has the opposite
-sign to the original R2 coefficient.</p>
-<p>Fitting uses <code class="docutils literal notranslate"><span class="pre">torch.float64</span></code> on the CPU by default. For details on
-<code class="docutils literal notranslate"><span class="pre">dtype</span></code>, <code class="docutils literal notranslate"><span class="pre">device</span></code>, <code class="docutils literal notranslate"><span class="pre">method</span></code> and starting values, see
-<a class="reference internal" href="../generated/torch_openreml.LmerModel.html#torch_openreml.LmerModel.fit" title="torch_openreml.LmerModel.fit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fit()</span></code></a>. The formula interface assumes
-independent residuals with a common variance. For custom covariances,
-see the <a class="reference internal" href="../api/reml.html"><span class="doc">matrix interface</span></a>.</p>
-</section>
-</section>
-<section id="handling-incomplete-or-redundant-data">
-<h2>Handling incomplete or redundant data<a class="headerlink" href="#handling-incomplete-or-redundant-data" title="Link to this heading">¶</a></h2>
-<section id="missing-values">
-<h3>Missing values<a class="headerlink" href="#missing-values" title="Link to this heading">¶</a></h3>
-<p>Fitting skips an observation if its response, a predictor or a group
-label is missing. Here we remove the second yield and add an unused
-column with no values. Only the second observation is dropped.</p>
-<div class="jupyter_cell jupyter_container docutils container">
-<div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">incomplete</span> <span class="o">=</span> <span class="n">john_alpha</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">notes</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-<span class="n">incomplete</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">incomplete</span><span class="p">[</span><span class="s2">&quot;plot&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;yield&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;nan&quot;</span><span class="p">)</span>
-<span class="n">partial</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">incomplete</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;First five positions used&quot;</span><span class="p">,</span> <span class="n">partial</span><span class="o">.</span><span class="n">design</span><span class="o">.</span><span class="n">row_positions</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Positions skipped&quot;</span><span class="p">,</span> <span class="n">partial</span><span class="o">.</span><span class="n">design</span><span class="o">.</span><span class="n">dropped_positions</span><span class="p">)</span>
-<span class="n">partial</span><span class="o">.</span><span class="n">fitted</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>First five positions used (0, 2, 3, 4, 5)
-Positions skipped (1,)
-</pre></div>
-</div>
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>row</th>
-      <th>fitted</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>0</td>
-      <td>4.494067</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2</td>
-      <td>5.172554</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>3</td>
-      <td>4.715547</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>4</td>
-      <td>4.627806</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>5</td>
-      <td>4.282093</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
-</div>
-<p>Row positions start at zero, so the fitted values jump from position
-0 to position 2. Use the <code class="docutils literal notranslate"><span class="pre">row</span></code> column of <code class="docutils literal notranslate"><span class="pre">partial.fitted()</span></code> to match
-each fitted value to its original observation. This is a position
-in the input DataFrame. The trial’s own <code class="docutils literal notranslate"><span class="pre">row</span></code> column describes the
-plot’s location in the field.</p>
-</section>
-<section id="rank-deficient-fixed-effects">
-<h3>Rank-deficient fixed effects<a class="headerlink" href="#rank-deficient-fixed-effects" title="Link to this heading">¶</a></h3>
-<p>If two predictors are identical, the model cannot estimate their
-effects separately. By default the model drops redundant columns with
-a warning. Here <code class="docutils literal notranslate"><span class="pre">rep_copy</span></code> duplicates <code class="docutils literal notranslate"><span class="pre">rep</span></code>, so it keeps the
-columns for <code class="docutils literal notranslate"><span class="pre">rep</span></code> because they appear first. Use
-<code class="docutils literal notranslate"><span class="pre">rank_deficient=&quot;error&quot;</span></code> to raise a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> instead.</p>
-<div class="jupyter_cell jupyter_container docutils container">
-<div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
-
-<span class="n">duplicate</span> <span class="o">=</span> <span class="n">john_alpha</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">rep_copy</span><span class="o">=</span><span class="n">john_alpha</span><span class="p">[</span><span class="s2">&quot;rep&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
-<span class="n">redundant</span> <span class="o">=</span> <span class="n">LmerModel</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + rep_copy + (1 | gen)&quot;</span><span class="p">)</span>
-<span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
-    <span class="n">reduced</span> <span class="o">=</span> <span class="n">redundant</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">duplicate</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">warning</span> <span class="ow">in</span> <span class="n">caught</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">warning</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Kept&quot;</span><span class="p">,</span> <span class="n">reduced</span><span class="o">.</span><span class="n">fixed_info</span><span class="o">.</span><span class="n">column_names</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Dropped&quot;</span><span class="p">,</span> <span class="n">reduced</span><span class="o">.</span><span class="n">fixed_info</span><span class="o">.</span><span class="n">dropped_columns</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>Rank-deficient fixed design (rank=3, columns=5). Dropping columns [&#39;rep_copyR2&#39;, &#39;rep_copyR3&#39;]
-Kept (&#39;(Intercept)&#39;, &#39;repR2&#39;, &#39;repR3&#39;)
-Dropped (&#39;rep_copyR2&#39;, &#39;rep_copyR3&#39;)
-</pre></div>
-</div>
-</div>
-</div>
-<p>Interactions can also create redundant columns. As a fixed effect,
-<code class="docutils literal notranslate"><span class="pre">rep:block</span></code> gives an indicator for every combination of levels.
-These indicators sum to the intercept column. If all combinations
-occur in the trial, use <code class="docutils literal notranslate"><span class="pre">yield</span> <span class="pre">~</span> <span class="pre">0</span> <span class="pre">+</span> <span class="pre">rep:block</span></code> to estimate one mean
-per combination. An absent combination still produces an all-zero
-column, and dropping it does not make its mean estimable.</p>
 </section>
 </section>
 <section id="random-intercepts-and-slopes">
@@ -1157,68 +707,20 @@ interpretation as the expected response at the middle visit.</p>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="n">time</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>
 <span class="p">]</span>
 <span class="n">visits</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">subject</span><span class="o">=</span><span class="n">subject</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="n">time</span><span class="p">,</span> <span class="n">response</span><span class="o">=</span><span class="n">response</span><span class="p">))</span>
-<span class="n">visits</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">visits</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>subject</th>
-      <th>time</th>
-      <th>response</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>1</td>
-      <td>-2</td>
-      <td>3.172222</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>1</td>
-      <td>-1</td>
-      <td>4.589696</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>1</td>
-      <td>0</td>
-      <td>5.519598</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>1</td>
-      <td>1</td>
-      <td>6.037701</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>1</td>
-      <td>2</td>
-      <td>6.422466</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   subject  time  response
+0        1    -2  3.172222
+1        1    -1  4.589696
+2        1     0  5.519598
+3        1     1  6.037701
+4        1     2  6.422466
+</pre></div>
+</div>
+</div>
 </div>
 <section id="choosing-which-effects-vary">
 <h3>Choosing which effects vary<a class="headerlink" href="#choosing-which-effects-vary" title="Link to this heading">¶</a></h3>
@@ -1231,7 +733,6 @@ covariance.</p>
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">slopes</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;response ~ time + (time | subject)&quot;</span><span class="p">,</span> <span class="n">visits</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">slopes</span><span class="o">.</span><span class="n">fixef</span><span class="p">())</span>
-<span class="n">slopes</span><span class="o">.</span><span class="n">ranef</span><span class="p">()[</span><span class="s2">&quot;subject&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1241,63 +742,24 @@ covariance.</p>
 1         time  1.325104
 </pre></div>
 </div>
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>subject</th>
-      <th>(Intercept)</th>
-      <th>time</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>1</td>
-      <td>1.684908</td>
-      <td>-0.535267</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2</td>
-      <td>1.072531</td>
-      <td>-0.367078</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>3</td>
-      <td>-0.072971</td>
-      <td>-0.965093</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>4</td>
-      <td>-1.767562</td>
-      <td>0.947037</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>5</td>
-      <td>-2.721106</td>
-      <td>0.771197</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">slopes</span><span class="o">.</span><span class="n">ranef</span><span class="p">()[</span><span class="s2">&quot;subject&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   subject  (Intercept)      time
+0        1     1.684908 -0.535267
+1        2     1.072531 -0.367078
+2        3    -0.072971 -0.965093
+3        4    -1.767562  0.947037
+4        5    -2.721106  0.771197
+</pre></div>
+</div>
+</div>
 </div>
 <p>The fixed <code class="docutils literal notranslate"><span class="pre">time</span></code> coefficient gives the population slope. Each row
 in the subject table gives one subject’s deviations from the population
@@ -1308,7 +770,6 @@ slopes. Compare the variance tables for the two models.</p>
 <div class="cell_input code_cell docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">independent</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;response ~ time + (time || subject)&quot;</span><span class="p">,</span> <span class="n">visits</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">slopes</span><span class="o">.</span><span class="n">varcorr</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">independent</span><span class="o">.</span><span class="n">varcorr</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -1318,7 +779,18 @@ slopes. Compare the variance tables for the two models.</p>
 1  re_0   subject         time   NaN  0.725682  0.851870
 2  re_0   subject  (Intercept)  time -1.073731 -0.764342
 3   NaN  Residual          NaN   NaN  0.116336  0.341080
-   term       grp         var1  var2      vcov     sdcor
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">independent</span><span class="o">.</span><span class="n">varcorr</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>   term       grp         var1  var2      vcov     sdcor
 0  re_0   subject  (Intercept)  None  2.719375  1.649053
 1  re_1   subject         time  None  0.725682  0.851870
 2   NaN  Residual          NaN  None  0.116336  0.341080
@@ -1331,98 +803,6 @@ intercepts and slopes. In these simulated data, subjects with higher
 responses at the middle visit tend to have smaller slopes. The
 double-bar model fixes the covariance at zero, so its table has no
 covariance row.</p>
-</section>
-<section id="selecting-random-effects-for-prediction">
-<h3>Selecting random effects for prediction<a class="headerlink" href="#selecting-random-effects-for-prediction" title="Link to this heading">¶</a></h3>
-<p>Compare the predictions for the first subject across all five visits.
-The population prediction uses only fixed effects. The baseline
-prediction adds the subject’s random intercept. The conditional
-prediction includes both the random intercept and the random slope.</p>
-<div class="jupyter_cell jupyter_container docutils container">
-<div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="n">visits</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-<span class="n">population</span> <span class="o">=</span> <span class="n">slopes</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">re_form</span><span class="o">=</span><span class="s2">&quot;~0&quot;</span><span class="p">)</span>
-<span class="n">baseline</span> <span class="o">=</span> <span class="n">slopes</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">re_form</span><span class="o">=</span><span class="s2">&quot;~(1 | subject)&quot;</span><span class="p">)</span>
-<span class="n">conditional</span> <span class="o">=</span> <span class="n">slopes</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
-<span class="n">rows</span><span class="p">[[</span><span class="s2">&quot;time&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
-    <span class="n">population</span><span class="o">=</span><span class="n">population</span><span class="p">[</span><span class="s2">&quot;predicted&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
-    <span class="n">baseline</span><span class="o">=</span><span class="n">baseline</span><span class="p">[</span><span class="s2">&quot;predicted&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
-    <span class="n">conditional</span><span class="o">=</span><span class="n">conditional</span><span class="p">[</span><span class="s2">&quot;predicted&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>time</th>
-      <th>population</th>
-      <th>baseline</th>
-      <th>conditional</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>-2</td>
-      <td>0.794847</td>
-      <td>2.479754</td>
-      <td>3.550289</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>-1</td>
-      <td>2.119950</td>
-      <td>3.804858</td>
-      <td>4.340125</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>0</td>
-      <td>3.445054</td>
-      <td>5.129962</td>
-      <td>5.129962</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>1</td>
-      <td>4.770158</td>
-      <td>6.455065</td>
-      <td>5.919798</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2</td>
-      <td>6.095261</td>
-      <td>7.780169</td>
-      <td>6.709634</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
-</div>
-<p>At time zero, <code class="docutils literal notranslate"><span class="pre">baseline</span></code> and <code class="docutils literal notranslate"><span class="pre">conditional</span></code> agree because the random
-slope contributes zero. At any other visit, subtracting <code class="docutils literal notranslate"><span class="pre">baseline</span></code>
-from <code class="docutils literal notranslate"><span class="pre">conditional</span></code> gives the subject’s random slope multiplied by
-the time of the visit.</p>
-<p>To include just the random slope alongside the fixed effects, pass
-<code class="docutils literal notranslate"><span class="pre">re_form=&quot;~(0</span> <span class="pre">+</span> <span class="pre">time</span> <span class="pre">|</span> <span class="pre">subject)&quot;</span></code>.</p>
 </section>
 </section>
 </section>
@@ -1501,20 +881,8 @@ the time of the visit.</p>
 <li><a class="reference internal" href="#predicting-for-a-new-genotype">Predicting for a new genotype</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#writing-and-inspecting-formulas">Writing and inspecting formulas</a><ul>
-<li><a class="reference internal" href="#interactions-and-nested-groups">Interactions and nested groups</a></li>
-<li><a class="reference internal" href="#inspecting-the-design-matrices">Inspecting the design matrices</a></li>
-<li><a class="reference internal" href="#choosing-a-reference-level">Choosing a reference level</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#handling-incomplete-or-redundant-data">Handling incomplete or redundant data</a><ul>
-<li><a class="reference internal" href="#missing-values">Missing values</a></li>
-<li><a class="reference internal" href="#rank-deficient-fixed-effects">Rank-deficient fixed effects</a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#random-intercepts-and-slopes">Random intercepts and slopes</a><ul>
 <li><a class="reference internal" href="#choosing-which-effects-vary">Choosing which effects vary</a></li>
-<li><a class="reference internal" href="#selecting-random-effects-for-prediction">Selecting random effects for prediction</a></li>
 </ul>
 </li>
 </ul>

@@ -9,10 +9,10 @@
         <title>torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=d920c7fa" />
     
     
 
@@ -399,15 +399,17 @@
 </div>
 <section id="overview">
 <h1>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h1>
-<p><strong>torch-openreml</strong> fits linear mixed models in PyTorch. It estimates variance
-components by restricted maximum likelihood (REML) using the average
-information algorithm (AI-REML).</p>
+<p><strong>torch-openreml</strong> fits linear mixed-effects models using the Average Information REML
+(AI-REML) algorithm on a PyTorch backend. It supports flexible specification of covariance
+structures through a modular system of matrices and operators, along with automatic or manual
+gradients and optional parameter transformations for constrained estimation.</p>
 <p>Choose how to describe your model based on the data you have.</p>
 <ul class="simple">
-<li><p><strong>Start with a DataFrame.</strong> Use the <a class="reference internal" href="vig/vig_formula.html#vig-formula"><span class="std std-ref">formula interface</span></a>
-to name the response, predictors and groups. For example,
-<code class="docutils literal notranslate"><span class="pre">yield</span> <span class="pre">~</span> <span class="pre">rep</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">|</span> <span class="pre">gen)</span></code> fits a fixed effect for replicate and a random
-intercept for each genotype.</p></li>
+<li><p><strong>Start with a formula (under active development).</strong> Use the <a class="reference internal" href="vig/vig_formula.html#vig-formula"><span class="std std-ref">formula interface</span></a>
+to specify the response, fixed effects, and random effects. The interface
+currently supports only lme4-style formula syntax. For example,
+<code class="docutils literal notranslate"><span class="pre">yield</span> <span class="pre">~</span> <span class="pre">rep</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">|</span> <span class="pre">gen)</span></code> specifies a fixed effect for replicate and a
+random intercept for genotype.</p></li>
 <li><p><strong>Start with matrices.</strong> Use <a class="reference internal" href="generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.MixedModelREML"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModelREML</span></code></a> to
 supply your own design matrices and specify how the random effects and
 residuals vary. The example below uses this approach.</p></li>
@@ -416,16 +418,25 @@ residuals vary. The example below uses this approach.</p></li>
 <section id="features">
 <h1>Features<a class="headerlink" href="#features" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p><strong>Covariance structures.</strong> Combine built-in matrices and operators, or
-define a custom matrix with a Python function or a PyTorch module.</p></li>
-<li><p><strong>Parameter constraints.</strong> Apply transforms to keep variances positive
-or correlations within a valid range.</p></li>
-<li><p><strong>Derivatives.</strong> Use PyTorch’s automatic differentiation or supply
-analytical derivatives for your matrices.</p></li>
-<li><p><strong>Fitting.</strong> The optimiser uses a line search to choose the step length
-at each iteration. If the search fails, it takes a small gradient step.</p></li>
-<li><p><strong>Hardware.</strong> Run models on a CPU, GPU or another supported PyTorch device.</p></li>
+<li><p><strong>Torch-based backend</strong>:</p></li>
 </ul>
+<p>Built on PyTorch, supporting execution on CPU, GPU, and other available accelerators.</p>
+<ul class="simple">
+<li><p><strong>AI-REML estimation engine</strong></p></li>
+</ul>
+<p>Variance component estimation using average information restricted maximum likelihood (AI-REML), with a Newton-type scoring method, Armijo backtracking, and a gradient fallback.</p>
+<ul class="simple">
+<li><p><strong>Extensible covariance structure</strong></p></li>
+</ul>
+<p>Composable covariance structures and operators from built-in and user-defined components.</p>
+<ul class="simple">
+<li><p><strong>Hybrid differentiation support</strong></p></li>
+</ul>
+<p>Support automatic differentiation and manually specified gradients.</p>
+<ul class="simple">
+<li><p><strong>Composable parameter transformations</strong></p></li>
+</ul>
+<p>Configurable, chainable transformation pipelines for flexible parameterization.</p>
 </section>
 <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>

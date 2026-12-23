@@ -9,10 +9,10 @@
         <title>torch_openreml.formula.lme4.FormulaSpec - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -359,36 +359,21 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">torch_openreml.formula.lme4.</span></span><span class="sig-name descname"><span class="pre">FormulaSpec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">formula</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Effects</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">RandomTerm</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/parser_types.html#FormulaSpec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FormulaSpec" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Store a parsed formula before learning any factor levels.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Variables<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>formula</strong> (<em>str</em>) – Original text, including any shorthand.</p></li>
-<li><p><strong>response</strong> (<em>str</em><em> or </em><em>None</em>) – Response column, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a one-sided
-prediction selection.</p></li>
-<li><p><strong>fixed</strong> (<em>Effects</em>) – <code class="docutils literal notranslate"><span class="pre">fixed.intercept</span></code> indicates whether to include
-an intercept. Each entry in <code class="docutils literal notranslate"><span class="pre">fixed.terms</span></code> is a tuple of
-column names, e.g. <code class="docutils literal notranslate"><span class="pre">(&quot;a&quot;,</span> <span class="pre">&quot;b&quot;)</span></code> for <code class="docutils literal notranslate"><span class="pre">a:b</span></code>.</p></li>
-<li><p><strong>random</strong> (<em>tuple</em>) – Independent random blocks in expansion order.
-Each block has <code class="docutils literal notranslate"><span class="pre">effects</span></code>, <code class="docutils literal notranslate"><span class="pre">group</span></code> and <code class="docutils literal notranslate"><span class="pre">split</span></code> attributes.
-A fixed-only model has an empty tuple.</p></li>
-</ul>
-</dd>
-</dl>
 <p class="rubric">Attributes</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FormulaSpec.formula" title="torch_openreml.formula.lme4.FormulaSpec.formula"><code class="xref py py-obj docutils literal notranslate"><span class="pre">formula</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Original model formula, including any shorthand.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FormulaSpec.response" title="torch_openreml.formula.lme4.FormulaSpec.response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">response</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Response column, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a one-sided prediction selection.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FormulaSpec.fixed" title="torch_openreml.formula.lme4.FormulaSpec.fixed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixed</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Intercept flag and fixed-effect terms.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FormulaSpec.random" title="torch_openreml.formula.lme4.FormulaSpec.random"><code class="xref py py-obj docutils literal notranslate"><span class="pre">random</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Independent random blocks in expansion order.</p></td>
 </tr>
 </tbody>
 </table>
@@ -396,22 +381,83 @@ A fixed-only model has an empty tuple.</p></li>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FormulaSpec.formula">
 <span class="sig-name descname"><span class="pre">formula</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.FormulaSpec.formula" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Original model formula, including any shorthand.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.formula.lme4</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_formula</span>
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">parse_formula</span><span class="p">(</span><span class="s2">&quot;y ~ a*b + (1 | g/h)&quot;</span><span class="p">)</span>
+<span class="n">spec</span><span class="o">.</span><span class="n">formula</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>&#39;y ~ a*b + (1 | g/h)&#39;
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FormulaSpec.response">
 <span class="sig-name descname"><span class="pre">response</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.FormulaSpec.response" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Response column, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for a one-sided prediction selection.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spec</span><span class="o">.</span><span class="n">response</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>&#39;y&#39;
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FormulaSpec.fixed">
 <span class="sig-name descname"><span class="pre">fixed</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Effects</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.FormulaSpec.fixed" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Intercept flag and fixed-effect terms.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fixed.intercept</span></code> indicates whether to include an intercept. Each entry
+in <code class="docutils literal notranslate"><span class="pre">fixed.terms</span></code> is a tuple of column names, e.g. <code class="docutils literal notranslate"><span class="pre">(&quot;a&quot;,</span> <span class="pre">&quot;b&quot;)</span></code> for
+<code class="docutils literal notranslate"><span class="pre">a:b</span></code>.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spec</span><span class="o">.</span><span class="n">fixed</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>Effects(intercept=True, terms=((&#39;a&#39;,), (&#39;b&#39;,), (&#39;a&#39;, &#39;b&#39;)))
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FormulaSpec.random">
 <span class="sig-name descname"><span class="pre">random</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">RandomTerm</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#torch_openreml.formula.lme4.FormulaSpec.random" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Independent random blocks in expansion order.</p>
+<p>Each block has <code class="docutils literal notranslate"><span class="pre">effects</span></code>, <code class="docutils literal notranslate"><span class="pre">group</span></code> and <code class="docutils literal notranslate"><span class="pre">split</span></code> attributes. A
+fixed-only model has an empty tuple.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spec</span><span class="o">.</span><span class="n">random</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;g&#39;,), split=False),
+ RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;g&#39;, &#39;h&#39;), split=False))
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 </dd></dl>
 

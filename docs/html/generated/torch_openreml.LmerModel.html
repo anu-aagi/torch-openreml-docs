@@ -389,37 +389,41 @@ contrasts and estimates for new observations, call
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">LmerModel</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">)</span>
 <span class="n">design</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">john_alpha</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">design</span><span class="o">.</span><span class="n">fixed_info</span><span class="o">.</span><span class="n">column_names</span><span class="p">)</span>
+<span class="n">fit</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">fit</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>(&#39;(Intercept)&#39;, &#39;repR2&#39;, &#39;repR3&#39;)
-</pre></div>
-</div>
-</div>
-</div>
-<div class="jupyter_cell jupyter_container docutils container">
-<div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">z</span><span class="o">.</span><span class="n">shape</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">design</span><span class="o">.</span><span class="n">Z_terms</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;re_0&#39;: torch.Size([72, 24]), &#39;re_1&#39;: torch.Size([72, 18])}
-</pre></div>
-</div>
-</div>
-</div>
-<div class="jupyter_cell jupyter_container docutils container">
-<div class="cell_input code_cell docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fit</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">john_alpha</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">fit</span><span class="o">.</span><span class="n">is_converged</span><span class="p">())</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>True
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>Linear mixed model fitted by AI-REML
+yield ~ rep + (1 | gen) + (1 | rep:block)
+
+Observations                 72
+Omitted                      0
+Fixed coefficients           3
+Random coefficients          42
+Variance parameters          3
+Restricted log likelihood    -46.59690868473581
+Method                       cform
+Converged                    True
+Iterations                   5
+Groups  gen (24), rep:block (18)
+
+Scaled residuals
+      Min        1Q   Median       3Q      Max
+-1.789558 -0.372997 0.028814 0.372449 2.658028
+
+Variance components
+    Group        Name  Variance  Std. Dev.
+      gen (Intercept)  0.142902   0.378023
+rep:block (Intercept)  0.070218   0.264987
+ Residual              0.081617   0.285688
+
+Fixed effects
+Coefficient  Estimate  Std. Error   t value
+(Intercept)  4.518250    0.145114 31.135915
+      repR2  0.297846    0.173803  1.713696
+      repR3 -0.414046    0.173803 -2.382268
 </pre></div>
 </div>
 </div>

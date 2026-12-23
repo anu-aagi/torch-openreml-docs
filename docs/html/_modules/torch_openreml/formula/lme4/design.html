@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -438,23 +438,10 @@
 <span class="sd">    Without an intercept the first factor uses all its indicators.</span>
 <span class="sd">    Interaction columns multiply the corresponding values or indicators.</span>
 
-<span class="sd">    Attributes:</span>
-<span class="sd">        effects (Effects): Parsed intercept flag and terms.</span>
-<span class="sd">        levels (dict): Predictor names mapped to the category sequences</span>
-<span class="sd">            used for fitting. Unused categories are excluded.</span>
-<span class="sd">        column_names (tuple): Coefficient names in the same order as the</span>
-<span class="sd">            columns of the design matrix.</span>
-<span class="sd">        term_slices (dict): Each formula term maps to a slice of</span>
-<span class="sd">            ``column_names``. The slice is empty if rank reduction</span>
-<span class="sd">            removed every coefficient for the term.</span>
-<span class="sd">        columns (tuple): One tuple of ``(variable, level)`` pairs per</span>
-<span class="sd">            design column. Multiply the indicated values to form the</span>
-<span class="sd">            column. A level of ``None`` uses the numeric value directly.</span>
-<span class="sd">            An empty tuple represents the intercept.</span>
-<span class="sd">        dropped_columns (tuple): Names removed during fixed-effect rank</span>
-<span class="sd">            reduction. Initially empty.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
-<span class="sd">    Example:</span>
+    <span class="n">effects</span><span class="p">:</span> <span class="n">Effects</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parsed intercept flag and terms.</span>
 
 <span class="sd">    .. jupyter-execute::</span>
 
@@ -463,20 +450,59 @@
 
 <span class="sd">        design = LmerModel(&quot;yield ~ rep + (1 | gen)&quot;).build(john_alpha)</span>
 <span class="sd">        info = design.fixed_info</span>
-<span class="sd">        print(info.levels[&quot;rep&quot;])</span>
+<span class="sd">        info.effects</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">levels</span><span class="p">:</span> <span class="nb">dict</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Predictor names mapped to the category sequences used for fitting.</span>
+
+<span class="sd">    Unused categories are excluded.</span>
 
 <span class="sd">    .. jupyter-execute::</span>
 
-<span class="sd">        print(info.column_names[info.term_slices[&quot;rep&quot;]])</span>
+<span class="sd">        info.levels</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="n">effects</span><span class="p">:</span> <span class="n">Effects</span>
-    <span class="n">levels</span><span class="p">:</span> <span class="nb">dict</span>
     <span class="n">column_names</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Coefficient names in the same order as the columns of the design matrix.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        info.column_names</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">term_slices</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">slice</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Each formula term maps to a slice of ``column_names``.</span>
+
+<span class="sd">    The slice is empty if rank reduction removed every coefficient for the</span>
+<span class="sd">    term.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        info.term_slices</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="c1"># Each column is a product of (variable, optional indicator level) pairs.</span>
     <span class="n">columns</span><span class="p">:</span> <span class="nb">tuple</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One tuple of ``(variable, level)`` pairs per design column.</span>
+
+<span class="sd">    Multiply the indicated values to form the column. A level of ``None``</span>
+<span class="sd">    uses the numeric value directly. An empty tuple represents the intercept.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        info.columns</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">dropped_columns</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Names removed during fixed-effect rank reduction.</span>
+
+<span class="sd">    Initially empty.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        info.dropped_columns</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
 <div class="viewcode-block" id="DesignInfo.learn">
 <a class="viewcode-back" href="../../../../generated/torch_openreml.formula.lme4.DesignInfo.html#torch_openreml.formula.lme4.DesignInfo.learn">[docs]</a>
@@ -680,21 +706,49 @@
 <span class="sd">    next two represent the slopes for A and B, in that order.</span>
 <span class="sd">    Each coefficient uses the group order in ``group_levels``.</span>
 
-<span class="sd">    Attributes:</span>
-<span class="sd">        term_id (str): Block key such as ``&quot;re_0&quot;`` in ``Z_terms`` and</span>
-<span class="sd">            ``G_terms``. Several blocks may share one grouping factor.</span>
-<span class="sd">        term (RandomTerm): Parsed coefficients and grouping columns.</span>
-<span class="sd">        coefficients (DesignInfo): Encoding of the predictors to the left</span>
-<span class="sd">            of the bar, including any random intercept.</span>
-<span class="sd">        group_levels (pandas.DataFrame): One row per observed group</span>
-<span class="sd">            combination in factor order. Identifiers occupy separate</span>
-<span class="sd">            columns. The pandas index is ignored.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">term_id</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Block key such as ``&quot;re_0&quot;`` in ``Z_terms`` and ``G_terms``.</span>
+
+<span class="sd">    Several blocks may share one grouping factor.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        from torch_openreml import LmerModel</span>
+<span class="sd">        from torch_openreml.example_data import john_alpha</span>
+
+<span class="sd">        design = LmerModel(&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;).build(john_alpha)</span>
+<span class="sd">        info = design.random_info[0]</span>
+<span class="sd">        info.term_id</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">term</span><span class="p">:</span> <span class="n">RandomTerm</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parsed coefficients and grouping columns.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        info.term</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">coefficients</span><span class="p">:</span> <span class="n">DesignInfo</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Encoding of the predictors to the left of the bar, including any</span>
+<span class="sd">    random intercept.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        info.coefficients</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">group_levels</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One row per observed group combination in factor order.</span>
+
+<span class="sd">    Identifiers occupy separate columns. The pandas index is ignored.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        info.group_levels</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">group</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -777,37 +831,104 @@
 <span class="sd">    variance. With ``(x || g)`` the intercept and slope occupy independent</span>
 <span class="sd">    blocks, each with its own variance.</span>
 
-<span class="sd">    Attributes:</span>
-<span class="sd">        spec (FormulaSpec): Parsed two-sided model formula.</span>
-<span class="sd">        row_positions (tuple): Row numbers used for fitting, starting at</span>
-<span class="sd">            zero. Use ``data.iloc[list(design.row_positions)]`` to retrieve</span>
-<span class="sd">            these observations from the original DataFrame.</span>
-<span class="sd">        dropped_positions (tuple): Row numbers skipped because of missing</span>
-<span class="sd">            values. Both sets of row numbers ignore the pandas index.</span>
-<span class="sd">        y (torch.Tensor): Response vector of shape ``(n,)`` after omissions.</span>
-<span class="sd">        X (torch.Tensor): Fixed-effect design matrix of shape ``(n, p)``.</span>
-<span class="sd">        fixed_info (DesignInfo): Encoding of the retained fixed columns.</span>
-<span class="sd">        random_info (tuple): One :class:`~torch_openreml.formula.lme4.RandomDesignInfo`</span>
-<span class="sd">            per independent random block, in formula expansion order.</span>
-<span class="sd">        Z_terms (dict): One design matrix per random term, keyed by block</span>
-<span class="sd">            ID. Each matrix has ``n`` rows and ``q * m`` columns, one for</span>
-<span class="sd">            each combination of coefficient and group.</span>
-<span class="sd">        G_terms (dict): Covariance of the random coefficients for each</span>
-<span class="sd">            block ID. Its rows and columns follow the column order of the</span>
-<span class="sd">            corresponding design matrix. Each block has its own ``q`` and ``m``.</span>
-<span class="sd">        R (ScalarMatrix): Residual covariance :math:`\sigma_e^2\symbf{I}_n`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">spec</span><span class="p">:</span> <span class="n">FormulaSpec</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Parsed two-sided model formula.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        from torch_openreml import LmerModel</span>
+<span class="sd">        from torch_openreml.example_data import john_alpha</span>
+
+<span class="sd">        model = LmerModel(&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;)</span>
+<span class="sd">        design = model.build(john_alpha)</span>
+<span class="sd">        design.spec</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">row_positions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Row numbers used for fitting, starting at zero.</span>
+
+<span class="sd">    Use ``data.iloc[list(design.row_positions)]`` to retrieve these</span>
+<span class="sd">    observations from the original DataFrame.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        design.row_positions[:5]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">dropped_positions</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Row numbers skipped because of missing values.</span>
+
+<span class="sd">    Both sets of row numbers ignore the pandas index.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        design.dropped_positions</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">y</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Response vector of shape ``(n,)`` after omissions.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        design.y[:5]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">X</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fixed-effect design matrix of shape ``(n, p)``.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        design.X[:3]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">fixed_info</span><span class="p">:</span> <span class="n">DesignInfo</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Encoding of the retained fixed columns.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        design.fixed_info.column_names</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">random_info</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">RandomDesignInfo</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One :class:`~torch_openreml.formula.lme4.RandomDesignInfo` per</span>
+<span class="sd">    independent random block, in formula expansion order.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        design.random_info[0]</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">Z_terms</span><span class="p">:</span> <span class="nb">dict</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One design matrix per random term, keyed by block ID.</span>
+
+<span class="sd">    Each matrix has ``n`` rows and ``q * m`` columns, one for each</span>
+<span class="sd">    combination of coefficient and group.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        {key: z.shape for key, z in design.Z_terms.items()}</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">G_terms</span><span class="p">:</span> <span class="nb">dict</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Covariance of the random coefficients for each block ID.</span>
+
+<span class="sd">    Its rows and columns follow the column order of the corresponding</span>
+<span class="sd">    design matrix. Each block has its own ``q`` and ``m``.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        {key: g.shape for key, g in design.G_terms.items()}</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">R</span><span class="p">:</span> <span class="n">ScalarMatrix</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Residual covariance :math:`\sigma_e^2\symbf{I}_n`.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        design.R.shape</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
 <div class="viewcode-block" id="ModelDesign.build">
 <a class="viewcode-back" href="../../../../generated/torch_openreml.formula.lme4.ModelDesign.html#torch_openreml.formula.lme4.ModelDesign.build">[docs]</a>

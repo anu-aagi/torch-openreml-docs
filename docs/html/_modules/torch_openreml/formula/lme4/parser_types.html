@@ -8,10 +8,10 @@
         <title>torch_openreml.formula.lme4.parser_types - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -408,24 +408,49 @@
 <a class="viewcode-back" href="../../../../generated/torch_openreml.formula.lme4.FormulaSpec.html#torch_openreml.formula.lme4.FormulaSpec">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">FormulaSpec</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store a parsed formula before learning any factor levels.</span>
-
-<span class="sd">    Attributes:</span>
-<span class="sd">        formula (str): Original text, including any shorthand.</span>
-<span class="sd">        response (str or None): Response column, or ``None`` for a one-sided</span>
-<span class="sd">            prediction selection.</span>
-<span class="sd">        fixed (Effects): ``fixed.intercept`` indicates whether to include</span>
-<span class="sd">            an intercept. Each entry in ``fixed.terms`` is a tuple of</span>
-<span class="sd">            column names, e.g. ``(&quot;a&quot;, &quot;b&quot;)`` for ``a:b``.</span>
-<span class="sd">        random (tuple): Independent random blocks in expansion order.</span>
-<span class="sd">            Each block has ``effects``, ``group`` and ``split`` attributes.</span>
-<span class="sd">            A fixed-only model has an empty tuple.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store a parsed formula before learning any factor levels.&quot;&quot;&quot;</span>
 
     <span class="n">formula</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Original model formula, including any shorthand.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        from torch_openreml.formula.lme4 import parse_formula</span>
+
+<span class="sd">        spec = parse_formula(&quot;y ~ a*b + (1 | g/h)&quot;)</span>
+<span class="sd">        spec.formula</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">response</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Response column, or ``None`` for a one-sided prediction selection.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        spec.response</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
     <span class="n">fixed</span><span class="p">:</span> <span class="n">Effects</span>
-    <span class="n">random</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">RandomTerm</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Intercept flag and fixed-effect terms.</span>
+
+<span class="sd">    ``fixed.intercept`` indicates whether to include an intercept. Each entry</span>
+<span class="sd">    in ``fixed.terms`` is a tuple of column names, e.g. ``(&quot;a&quot;, &quot;b&quot;)`` for</span>
+<span class="sd">    ``a:b``.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        spec.fixed</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">random</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">RandomTerm</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Independent random blocks in expansion order.</span>
+
+<span class="sd">    Each block has ``effects``, ``group`` and ``split`` attributes. A</span>
+<span class="sd">    fixed-only model has an empty tuple.</span>
+
+<span class="sd">    .. jupyter-execute::</span>
+
+<span class="sd">        spec.random</span>
+<span class="sd">    &quot;&quot;&quot;</span></div>
 
 </pre></div>
         </article>

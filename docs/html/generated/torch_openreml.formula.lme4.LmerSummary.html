@@ -9,10 +9,10 @@
         <title>torch_openreml.formula.lme4.LmerSummary - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -363,64 +363,36 @@
 this object. Use <code class="docutils literal notranslate"><span class="pre">print(report)</span></code> to display the summary and
 <code class="docutils literal notranslate"><span class="pre">report.fixed_effects</span></code> to access the coefficient table. All identifiers
 are ordinary columns. You can export any table with <code class="docutils literal notranslate"><span class="pre">index=False</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Variables<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>formula</strong> (<em>str</em>) – Original model formula.</p></li>
-<li><p><strong>fixed_effects</strong> (<em>pandas.DataFrame</em>) – <code class="docutils literal notranslate"><span class="pre">Coefficient</span></code>, <code class="docutils literal notranslate"><span class="pre">Estimate</span></code>,
-<code class="docutils literal notranslate"><span class="pre">Std.</span> <span class="pre">Error</span></code> and <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">value</span></code> for each retained coefficient.</p></li>
-<li><p><strong>random_effects</strong> (<em>dict</em>) – One table of predicted random effects per
-grouping expression, as returned by
-<a class="reference internal" href="torch_openreml.formula.lme4.FittedLmerModel.html#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="torch_openreml.formula.lme4.FittedLmerModel.ranef"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ranef()</span></code></a>. For example,
-<code class="docutils literal notranslate"><span class="pre">report.random_effects[&quot;gen&quot;]</span></code> gives the individual genotype
-predictions omitted from the printed summary.</p></li>
-<li><p><strong>variance_components</strong> (<em>pandas.DataFrame</em>) – <code class="docutils literal notranslate"><span class="pre">Group</span></code>, <code class="docutils literal notranslate"><span class="pre">Name</span></code>,
-<code class="docutils literal notranslate"><span class="pre">Variance</span></code> and <code class="docutils literal notranslate"><span class="pre">Std.</span> <span class="pre">Dev.</span></code>, including the residual variance.</p></li>
-<li><p><strong>correlations</strong> (<em>pandas.DataFrame</em>) – <code class="docutils literal notranslate"><span class="pre">Group</span></code>, <code class="docutils literal notranslate"><span class="pre">var1</span></code>, <code class="docutils literal notranslate"><span class="pre">var2</span></code> and
-<code class="docutils literal notranslate"><span class="pre">Correlation</span></code> for pairs of coefficients in the same block.</p></li>
-<li><p><strong>scaled_residuals</strong> (<em>pandas.DataFrame</em>) – Minimum, quartiles and maximum
-of conditional residuals divided by the residual standard deviation.</p></li>
-<li><p><strong>groups</strong> (<em>dict</em>) – Number of distinct groups in the retained training
-rows for each grouping expression.</p></li>
-<li><p><strong>fit_statistics</strong> (<em>dict</em>) – <code class="docutils literal notranslate"><span class="pre">observations</span></code> counts retained rows and
-<code class="docutils literal notranslate"><span class="pre">omitted</span></code> counts excluded rows. The other keys are
-<code class="docutils literal notranslate"><span class="pre">fixed_coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">random_coefficients</span></code>,
-<code class="docutils literal notranslate"><span class="pre">variance_parameters</span></code> and <code class="docutils literal notranslate"><span class="pre">restricted_log_likelihood</span></code>.</p></li>
-<li><p><strong>convergence</strong> (<em>dict</em>) – Last numerical <code class="docutils literal notranslate"><span class="pre">method</span></code>, <code class="docutils literal notranslate"><span class="pre">converged</span></code> flag
-and number of <code class="docutils literal notranslate"><span class="pre">iterations</span></code>.</p></li>
-</ul>
-</dd>
-</dl>
 <p class="rubric">Attributes</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.LmerSummary.formula" title="torch_openreml.formula.lme4.LmerSummary.formula"><code class="xref py py-obj docutils literal notranslate"><span class="pre">formula</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Original model formula.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.LmerSummary.fixed_effects" title="torch_openreml.formula.lme4.LmerSummary.fixed_effects"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixed_effects</span></code></a></p></td>
-<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Coefficient</span></code>, <code class="docutils literal notranslate"><span class="pre">Estimate</span></code>, standard error and <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">value</span></code> for each retained coefficient.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.LmerSummary.random_effects" title="torch_openreml.formula.lme4.LmerSummary.random_effects"><code class="xref py py-obj docutils literal notranslate"><span class="pre">random_effects</span></code></a></p></td>
-<td><p></p></td>
+<td><p>One table of predicted random effects per grouping expression, as returned by <a class="reference internal" href="torch_openreml.formula.lme4.FittedLmerModel.html#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="torch_openreml.formula.lme4.FittedLmerModel.ranef"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ranef()</span></code></a>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.LmerSummary.variance_components" title="torch_openreml.formula.lme4.LmerSummary.variance_components"><code class="xref py py-obj docutils literal notranslate"><span class="pre">variance_components</span></code></a></p></td>
-<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Group</span></code>, <code class="docutils literal notranslate"><span class="pre">Name</span></code>, <code class="docutils literal notranslate"><span class="pre">Variance</span></code> and standard deviation, including the residual variance.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.LmerSummary.correlations" title="torch_openreml.formula.lme4.LmerSummary.correlations"><code class="xref py py-obj docutils literal notranslate"><span class="pre">correlations</span></code></a></p></td>
-<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Group</span></code>, <code class="docutils literal notranslate"><span class="pre">var1</span></code>, <code class="docutils literal notranslate"><span class="pre">var2</span></code> and <code class="docutils literal notranslate"><span class="pre">Correlation</span></code> for pairs of coefficients in the same block.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.LmerSummary.scaled_residuals" title="torch_openreml.formula.lme4.LmerSummary.scaled_residuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scaled_residuals</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Minimum, quartiles and maximum of conditional residuals divided by the residual standard deviation.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.LmerSummary.groups" title="torch_openreml.formula.lme4.LmerSummary.groups"><code class="xref py py-obj docutils literal notranslate"><span class="pre">groups</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Number of distinct groups in the retained training rows for each grouping expression.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.LmerSummary.fit_statistics" title="torch_openreml.formula.lme4.LmerSummary.fit_statistics"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_statistics</span></code></a></p></td>
-<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">observations</span></code> counts retained rows and <code class="docutils literal notranslate"><span class="pre">omitted</span></code> counts excluded rows.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.LmerSummary.convergence" title="torch_openreml.formula.lme4.LmerSummary.convergence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">convergence</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Last numerical <code class="docutils literal notranslate"><span class="pre">method</span></code>, <code class="docutils literal notranslate"><span class="pre">converged</span></code> flag and number of <code class="docutils literal notranslate"><span class="pre">iterations</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -428,47 +400,382 @@ and number of <code class="docutils literal notranslate"><span class="pre">itera
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.LmerSummary.formula">
 <span class="sig-name descname"><span class="pre">formula</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.LmerSummary.formula" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Original model formula.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">lmer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">fit</span> <span class="o">=</span> <span class="n">lmer</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">,</span> <span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">fit</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+<span class="n">report</span><span class="o">.</span><span class="n">formula</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>&#39;yield ~ rep + (1 | gen) + (1 | rep:block)&#39;
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.LmerSummary.fixed_effects">
 <span class="sig-name descname"><span class="pre">fixed_effects</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.LmerSummary.fixed_effects" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p><code class="docutils literal notranslate"><span class="pre">Coefficient</span></code>, <code class="docutils literal notranslate"><span class="pre">Estimate</span></code>, standard error and <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">value</span></code> for
+each retained coefficient.</p>
+<p>The standard-error column is named <code class="docutils literal notranslate"><span class="pre">Std.</span> <span class="pre">Error</span></code>.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span><span class="o">.</span><span class="n">fixed_effects</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Coefficient</th>
+      <th>Estimate</th>
+      <th>Std. Error</th>
+      <th>t value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>(Intercept)</td>
+      <td>4.518250</td>
+      <td>0.145114</td>
+      <td>31.135915</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>repR2</td>
+      <td>0.297846</td>
+      <td>0.173803</td>
+      <td>1.713696</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>repR3</td>
+      <td>-0.414046</td>
+      <td>0.173803</td>
+      <td>-2.382268</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.LmerSummary.random_effects">
 <span class="sig-name descname"><span class="pre">random_effects</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">DataFrame</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#torch_openreml.formula.lme4.LmerSummary.random_effects" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>One table of predicted random effects per grouping expression, as
+returned by <a class="reference internal" href="torch_openreml.formula.lme4.FittedLmerModel.html#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="torch_openreml.formula.lme4.FittedLmerModel.ranef"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ranef()</span></code></a>.
+For example, <code class="docutils literal notranslate"><span class="pre">report.random_effects[&quot;gen&quot;]</span></code> gives the individual
+genotype predictions omitted from the printed summary.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span><span class="o">.</span><span class="n">random_effects</span><span class="p">[</span><span class="s2">&quot;gen&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>gen</th>
+      <th>(Intercept)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>G01</td>
+      <td>0.501182</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>G02</td>
+      <td>0.004963</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>G03</td>
+      <td>-0.784561</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>G04</td>
+      <td>0.006125</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>G05</td>
+      <td>0.474949</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.LmerSummary.variance_components">
 <span class="sig-name descname"><span class="pre">variance_components</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.LmerSummary.variance_components" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p><code class="docutils literal notranslate"><span class="pre">Group</span></code>, <code class="docutils literal notranslate"><span class="pre">Name</span></code>, <code class="docutils literal notranslate"><span class="pre">Variance</span></code> and standard deviation, including
+the residual variance.</p>
+<p>The standard-deviation column is named <code class="docutils literal notranslate"><span class="pre">Std.</span> <span class="pre">Dev.</span></code>.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span><span class="o">.</span><span class="n">variance_components</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Group</th>
+      <th>Name</th>
+      <th>Variance</th>
+      <th>Std. Dev.</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>gen</td>
+      <td>(Intercept)</td>
+      <td>0.142902</td>
+      <td>0.378023</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>rep:block</td>
+      <td>(Intercept)</td>
+      <td>0.070218</td>
+      <td>0.264987</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Residual</td>
+      <td>NaN</td>
+      <td>0.081617</td>
+      <td>0.285688</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.LmerSummary.correlations">
 <span class="sig-name descname"><span class="pre">correlations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.LmerSummary.correlations" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p><code class="docutils literal notranslate"><span class="pre">Group</span></code>, <code class="docutils literal notranslate"><span class="pre">var1</span></code>, <code class="docutils literal notranslate"><span class="pre">var2</span></code> and <code class="docutils literal notranslate"><span class="pre">Correlation</span></code> for pairs of
+coefficients in the same block.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span><span class="o">.</span><span class="n">correlations</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Group</th>
+      <th>var1</th>
+      <th>var2</th>
+      <th>Correlation</th>
+    </tr>
+  </thead>
+  <tbody>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.LmerSummary.scaled_residuals">
 <span class="sig-name descname"><span class="pre">scaled_residuals</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">DataFrame</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.LmerSummary.scaled_residuals" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Minimum, quartiles and maximum of conditional residuals divided by
+the residual standard deviation.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span><span class="o">.</span><span class="n">scaled_residuals</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Min</th>
+      <th>1Q</th>
+      <th>Median</th>
+      <th>3Q</th>
+      <th>Max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>-1.789558</td>
+      <td>-0.372997</td>
+      <td>0.028814</td>
+      <td>0.372449</td>
+      <td>2.658028</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.LmerSummary.groups">
 <span class="sig-name descname"><span class="pre">groups</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.LmerSummary.groups" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Number of distinct groups in the retained training rows for each
+grouping expression.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span><span class="o">.</span><span class="n">groups</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;gen&#39;: 24, &#39;rep:block&#39;: 18}
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.LmerSummary.fit_statistics">
 <span class="sig-name descname"><span class="pre">fit_statistics</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.LmerSummary.fit_statistics" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p><code class="docutils literal notranslate"><span class="pre">observations</span></code> counts retained rows and <code class="docutils literal notranslate"><span class="pre">omitted</span></code> counts excluded
+rows. The other keys are <code class="docutils literal notranslate"><span class="pre">fixed_coefficients</span></code>,
+<code class="docutils literal notranslate"><span class="pre">random_coefficients</span></code>, <code class="docutils literal notranslate"><span class="pre">variance_parameters</span></code> and
+<code class="docutils literal notranslate"><span class="pre">restricted_log_likelihood</span></code>.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span><span class="o">.</span><span class="n">fit_statistics</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;observations&#39;: 72,
+ &#39;omitted&#39;: 0,
+ &#39;fixed_coefficients&#39;: 3,
+ &#39;random_coefficients&#39;: 42,
+ &#39;variance_parameters&#39;: 3,
+ &#39;restricted_log_likelihood&#39;: -46.59690868473581}
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.LmerSummary.convergence">
 <span class="sig-name descname"><span class="pre">convergence</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.LmerSummary.convergence" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Last numerical <code class="docutils literal notranslate"><span class="pre">method</span></code>, <code class="docutils literal notranslate"><span class="pre">converged</span></code> flag and number of
+<code class="docutils literal notranslate"><span class="pre">iterations</span></code>.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">report</span><span class="o">.</span><span class="n">convergence</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;method&#39;: &#39;cform&#39;, &#39;converged&#39;: True, &#39;iterations&#39;: 5}
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 </dd></dl>
 

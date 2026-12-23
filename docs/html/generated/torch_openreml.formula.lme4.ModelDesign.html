@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -384,30 +384,6 @@ covariance is <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma}=\
 for a lower triangular factor. A single coefficient uses a scalar
 variance. With <code class="docutils literal notranslate"><span class="pre">(x</span> <span class="pre">||</span> <span class="pre">g)</span></code> the intercept and slope occupy independent
 blocks, each with its own variance.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Variables<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>spec</strong> (<a class="reference internal" href="torch_openreml.formula.lme4.FormulaSpec.html#torch_openreml.formula.lme4.FormulaSpec" title="torch_openreml.formula.lme4.FormulaSpec"><em>FormulaSpec</em></a>) – Parsed two-sided model formula.</p></li>
-<li><p><strong>row_positions</strong> (<em>tuple</em>) – Row numbers used for fitting, starting at
-zero. Use <code class="docutils literal notranslate"><span class="pre">data.iloc[list(design.row_positions)]</span></code> to retrieve
-these observations from the original DataFrame.</p></li>
-<li><p><strong>dropped_positions</strong> (<em>tuple</em>) – Row numbers skipped because of missing
-values. Both sets of row numbers ignore the pandas index.</p></li>
-<li><p><strong>y</strong> (<em>torch.Tensor</em>) – Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code> after omissions.</p></li>
-<li><p><strong>X</strong> (<em>torch.Tensor</em>) – Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></li>
-<li><p><strong>fixed_info</strong> (<a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html#torch_openreml.formula.lme4.DesignInfo" title="torch_openreml.formula.lme4.DesignInfo"><em>DesignInfo</em></a>) – Encoding of the retained fixed columns.</p></li>
-<li><p><strong>random_info</strong> (<em>tuple</em>) – One <a class="reference internal" href="torch_openreml.formula.lme4.RandomDesignInfo.html#torch_openreml.formula.lme4.RandomDesignInfo" title="torch_openreml.formula.lme4.RandomDesignInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomDesignInfo</span></code></a>
-per independent random block, in formula expansion order.</p></li>
-<li><p><strong>Z_terms</strong> (<em>dict</em>) – One design matrix per random term, keyed by block
-ID. Each matrix has <code class="docutils literal notranslate"><span class="pre">n</span></code> rows and <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">*</span> <span class="pre">m</span></code> columns, one for
-each combination of coefficient and group.</p></li>
-<li><p><strong>G_terms</strong> (<em>dict</em>) – Covariance of the random coefficients for each
-block ID. Its rows and columns follow the column order of the
-corresponding design matrix. Each block has its own <code class="docutils literal notranslate"><span class="pre">q</span></code> and <code class="docutils literal notranslate"><span class="pre">m</span></code>.</p></li>
-<li><p><strong>R</strong> (<a class="reference internal" href="torch_openreml.covariance.ScalarMatrix.html#torch_openreml.covariance.ScalarMatrix" title="torch_openreml.covariance.ScalarMatrix"><em>ScalarMatrix</em></a>) – Residual covariance <span class="math notranslate nohighlight">\(\sigma_e^2\symbf{I}_n\)</span>.</p></li>
-</ul>
-</dd>
-</dl>
 <p class="rubric">Methods</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
@@ -423,34 +399,34 @@ corresponding design matrix. Each block has its own <code class="docutils litera
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.ModelDesign.spec" title="torch_openreml.formula.lme4.ModelDesign.spec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spec</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Parsed two-sided model formula.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.ModelDesign.row_positions" title="torch_openreml.formula.lme4.ModelDesign.row_positions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">row_positions</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Row numbers used for fitting, starting at zero.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.ModelDesign.dropped_positions" title="torch_openreml.formula.lme4.ModelDesign.dropped_positions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dropped_positions</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Row numbers skipped because of missing values.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.ModelDesign.y" title="torch_openreml.formula.lme4.ModelDesign.y"><code class="xref py py-obj docutils literal notranslate"><span class="pre">y</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code> after omissions.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.ModelDesign.X" title="torch_openreml.formula.lme4.ModelDesign.X"><code class="xref py py-obj docutils literal notranslate"><span class="pre">X</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.ModelDesign.fixed_info" title="torch_openreml.formula.lme4.ModelDesign.fixed_info"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixed_info</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Encoding of the retained fixed columns.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.ModelDesign.random_info" title="torch_openreml.formula.lme4.ModelDesign.random_info"><code class="xref py py-obj docutils literal notranslate"><span class="pre">random_info</span></code></a></p></td>
-<td><p></p></td>
+<td><p>One <a class="reference internal" href="torch_openreml.formula.lme4.RandomDesignInfo.html#torch_openreml.formula.lme4.RandomDesignInfo" title="torch_openreml.formula.lme4.RandomDesignInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomDesignInfo</span></code></a> per independent random block, in formula expansion order.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.ModelDesign.Z_terms" title="torch_openreml.formula.lme4.ModelDesign.Z_terms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Z_terms</span></code></a></p></td>
-<td><p></p></td>
+<td><p>One design matrix per random term, keyed by block ID.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.ModelDesign.G_terms" title="torch_openreml.formula.lme4.ModelDesign.G_terms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">G_terms</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Covariance of the random coefficients for each block ID.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.ModelDesign.R" title="torch_openreml.formula.lme4.ModelDesign.R"><code class="xref py py-obj docutils literal notranslate"><span class="pre">R</span></code></a></p></td>
-<td><p></p></td>
+<td><p>Residual covariance <span class="math notranslate nohighlight">\(\sigma_e^2\symbf{I}_n\)</span>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -458,52 +434,221 @@ corresponding design matrix. Each block has its own <code class="docutils litera
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.ModelDesign.spec">
 <span class="sig-name descname"><span class="pre">spec</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="torch_openreml.formula.lme4.FormulaSpec.html#torch_openreml.formula.lme4.FormulaSpec" title="torch_openreml.formula.lme4.parser_types.FormulaSpec"><span class="pre">FormulaSpec</span></a></span><a class="headerlink" href="#torch_openreml.formula.lme4.ModelDesign.spec" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Parsed two-sided model formula.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml</span><span class="w"> </span><span class="kn">import</span> <span class="n">LmerModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.example_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">john_alpha</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">LmerModel</span><span class="p">(</span><span class="s2">&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;</span><span class="p">)</span>
+<span class="n">design</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">john_alpha</span><span class="p">)</span>
+<span class="n">design</span><span class="o">.</span><span class="n">spec</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>FormulaSpec(formula=&#39;yield ~ rep + (1 | gen) + (1 | rep:block)&#39;, response=&#39;yield&#39;, fixed=Effects(intercept=True, terms=((&#39;rep&#39;,),)), random=(RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;gen&#39;,), split=False), RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;rep&#39;, &#39;block&#39;), split=False)))
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.ModelDesign.row_positions">
 <span class="sig-name descname"><span class="pre">row_positions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#torch_openreml.formula.lme4.ModelDesign.row_positions" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Row numbers used for fitting, starting at zero.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">data.iloc[list(design.row_positions)]</span></code> to retrieve these
+observations from the original DataFrame.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">design</span><span class="o">.</span><span class="n">row_positions</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(0, 1, 2, 3, 4)
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.ModelDesign.dropped_positions">
 <span class="sig-name descname"><span class="pre">dropped_positions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#torch_openreml.formula.lme4.ModelDesign.dropped_positions" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Row numbers skipped because of missing values.</p>
+<p>Both sets of row numbers ignore the pandas index.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">design</span><span class="o">.</span><span class="n">dropped_positions</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>()
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.ModelDesign.y">
 <span class="sig-name descname"><span class="pre">y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tensor</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.ModelDesign.y" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Response vector of shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code> after omissions.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">design</span><span class="o">.</span><span class="n">y</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([4.1172, 4.4461, 5.8757, 4.5784, 4.6540], dtype=torch.float64)
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.ModelDesign.X">
 <span class="sig-name descname"><span class="pre">X</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tensor</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.ModelDesign.X" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Fixed-effect design matrix of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">p)</span></code>.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">design</span><span class="o">.</span><span class="n">X</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[1., 0., 0.],
+        [1., 0., 0.],
+        [1., 0., 0.]], dtype=torch.float64)
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.ModelDesign.fixed_info">
 <span class="sig-name descname"><span class="pre">fixed_info</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html#torch_openreml.formula.lme4.DesignInfo" title="torch_openreml.formula.lme4.design.DesignInfo"><span class="pre">DesignInfo</span></a></span><a class="headerlink" href="#torch_openreml.formula.lme4.ModelDesign.fixed_info" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Encoding of the retained fixed columns.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">design</span><span class="o">.</span><span class="n">fixed_info</span><span class="o">.</span><span class="n">column_names</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(&#39;(Intercept)&#39;, &#39;repR2&#39;, &#39;repR3&#39;)
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.ModelDesign.random_info">
 <span class="sig-name descname"><span class="pre">random_info</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="torch_openreml.formula.lme4.RandomDesignInfo.html#torch_openreml.formula.lme4.RandomDesignInfo" title="torch_openreml.formula.lme4.design.RandomDesignInfo"><span class="pre">RandomDesignInfo</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#torch_openreml.formula.lme4.ModelDesign.random_info" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>One <a class="reference internal" href="torch_openreml.formula.lme4.RandomDesignInfo.html#torch_openreml.formula.lme4.RandomDesignInfo" title="torch_openreml.formula.lme4.RandomDesignInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">RandomDesignInfo</span></code></a> per
+independent random block, in formula expansion order.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">design</span><span class="o">.</span><span class="n">random_info</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>RandomDesignInfo(term_id=&#39;re_0&#39;, term=RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;gen&#39;,), split=False), coefficients=DesignInfo(effects=Effects(intercept=True, terms=()), levels={}, column_names=(&#39;(Intercept)&#39;,), term_slices={&#39;(Intercept)&#39;: slice(0, 1, None)}, columns=((),), dropped_columns=()), group_levels=    gen
+0   G01
+1   G02
+2   G03
+3   G04
+4   G05
+5   G06
+6   G07
+7   G08
+8   G09
+9   G10
+10  G11
+11  G12
+12  G13
+13  G14
+14  G15
+15  G16
+16  G17
+17  G18
+18  G19
+19  G20
+20  G21
+21  G22
+22  G23
+23  G24)
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.ModelDesign.Z_terms">
 <span class="sig-name descname"><span class="pre">Z_terms</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.ModelDesign.Z_terms" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>One design matrix per random term, keyed by block ID.</p>
+<p>Each matrix has <code class="docutils literal notranslate"><span class="pre">n</span></code> rows and <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">*</span> <span class="pre">m</span></code> columns, one for each
+combination of coefficient and group.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">z</span><span class="o">.</span><span class="n">shape</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">design</span><span class="o">.</span><span class="n">Z_terms</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;re_0&#39;: torch.Size([72, 24]), &#39;re_1&#39;: torch.Size([72, 18])}
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.ModelDesign.G_terms">
 <span class="sig-name descname"><span class="pre">G_terms</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.ModelDesign.G_terms" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Covariance of the random coefficients for each block ID.</p>
+<p>Its rows and columns follow the column order of the corresponding
+design matrix. Each block has its own <code class="docutils literal notranslate"><span class="pre">q</span></code> and <code class="docutils literal notranslate"><span class="pre">m</span></code>.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">shape</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">design</span><span class="o">.</span><span class="n">G_terms</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>{&#39;re_0&#39;: (24, 24), &#39;re_1&#39;: (18, 18)}
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.ModelDesign.R">
 <span class="sig-name descname"><span class="pre">R</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="torch_openreml.covariance.ScalarMatrix.html#torch_openreml.covariance.ScalarMatrix" title="torch_openreml.covariance.scalar_matrix.ScalarMatrix"><span class="pre">ScalarMatrix</span></a></span><a class="headerlink" href="#torch_openreml.formula.lme4.ModelDesign.R" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><p>Residual covariance <span class="math notranslate nohighlight">\(\sigma_e^2\symbf{I}_n\)</span>.</p>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">design</span><span class="o">.</span><span class="n">R</span><span class="o">.</span><span class="n">shape</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(72, 72)
+</pre></div>
+</div>
+</div>
+</div>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.ModelDesign.build">
