@@ -218,9 +218,14 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.Effects.html">torch_openreml.formula.lme4.parser_types.Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.RandomTerm.html">torch_openreml.formula.lme4.parser_types.RandomTerm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.Term.html">torch_openreml.formula.lme4.parser_types.Term</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.prediction.predict_values.html">torch_openreml.formula.lme4.prediction.predict_values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.design.check_data.html">torch_openreml.formula.lme4.design.check_data</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -284,12 +289,14 @@
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.sed.html">torch_openreml.post.sed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.blup.html">torch_openreml.post.blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.cov_blup.html">torch_openreml.post.cov_blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.var_blup.html">torch_openreml.post.var_blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.c_inverse_blocks.html">torch_openreml.post.c_inverse_blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.marginal_predict.html">torch_openreml.post.marginal_predict</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.marginal_residual.html">torch_openreml.post.marginal_residual</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.predict.html">torch_openreml.post.predict</a></li>
@@ -363,7 +370,7 @@
 to obtain a fit. Estimates are cached on first use. Create a new fit
 when changing training data or covariance parameters.</p>
 <p>Result tables store identifiers in columns and ignore the pandas index.
-Fitted values, residuals and predictions return one value column.
+By default, fitted values, residuals and predictions return one value column.
 Training results follow <code class="docutils literal notranslate"><span class="pre">design.row_positions</span></code>: if fitting skips the
 second of three rows, there are two values, for positions <code class="docutils literal notranslate"><span class="pre">0</span></code> and
 <code class="docutils literal notranslate"><span class="pre">2</span></code>.</p>
@@ -395,7 +402,7 @@ and coefficient order as <code class="docutils literal notranslate"><span class=
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fitted" title="torch_openreml.formula.lme4.FittedLmerModel.fitted"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fitted</span></code></a>()</p></td>
 <td><p>Return a fitted response for each observation used to fit the model.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fixef" title="torch_openreml.formula.lme4.FittedLmerModel.fixef"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixef</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.fixef" title="torch_openreml.formula.lme4.FittedLmerModel.fixef"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixef</span></code></a>(*[, se])</p></td>
 <td><p>Return the best linear unbiased estimates (BLUEs) of the fixed effects.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.is_converged" title="torch_openreml.formula.lme4.FittedLmerModel.is_converged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_converged</span></code></a>()</p></td>
@@ -404,7 +411,7 @@ and coefficient order as <code class="docutils literal notranslate"><span class=
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.predict" title="torch_openreml.formula.lme4.FittedLmerModel.predict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">predict</span></code></a>([newdata, re_form, ...])</p></td>
 <td><p>Predict responses for the training data or for new observations.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="torch_openreml.formula.lme4.FittedLmerModel.ranef"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ranef</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="torch_openreml.formula.lme4.FittedLmerModel.ranef"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ranef</span></code></a>(*[, se])</p></td>
 <td><p>Return the best linear unbiased predictors (BLUPs) of the random effects.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.residuals" title="torch_openreml.formula.lme4.FittedLmerModel.residuals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">residuals</span></code></a>()</p></td>
@@ -424,7 +431,7 @@ and coefficient order as <code class="docutils literal notranslate"><span class=
 </div>
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.fixef">
-<span class="sig-name descname"><span class="pre">fixef</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.fixef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.fixef" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">fixef</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">se</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.fixef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.fixef" title="Link to this definition">¶</a></dt>
 <dd><p>Return the best linear unbiased estimates (BLUEs) of the fixed effects.</p>
 <p>For example, in <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">~</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">|</span> <span class="pre">site)</span></code> with numeric <code class="docutils literal notranslate"><span class="pre">x</span></code>, the
 table gives the population intercept and the common slope for
@@ -439,14 +446,18 @@ from the population intercept.</p>
 \symbf{X}^{\top}\widehat{\symbf{V}}^{-1}\symbf{y}.\]</div>
 </div>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>One row per estimated coefficient. The
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>se</strong> (<em>bool</em>) – Include the standard error of each estimate in
+<code class="docutils literal notranslate"><span class="pre">Std.</span> <span class="pre">Error</span></code>, treating fitted covariance parameters as known.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One row per estimated coefficient. The
 <code class="docutils literal notranslate"><span class="pre">Coefficient</span></code> column gives its name and <code class="docutils literal notranslate"><span class="pre">Estimate</span></code> gives its
 value. Rows follow <code class="docutils literal notranslate"><span class="pre">fixed_info.column_names</span></code>. See <a class="reference internal" href="#torch_openreml.formula.lme4.FittedLmerModel.summary" title="torch_openreml.formula.lme4.FittedLmerModel.summary"><code class="xref py py-meth docutils literal notranslate"><span class="pre">summary()</span></code></a>
-for standard errors.</p>
+for t statistics.</p>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>pandas.DataFrame</p>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
 </dd>
 </dl>
 <p>Example:</p>
@@ -596,7 +607,7 @@ the order in <a class="reference internal" href="#torch_openreml.formula.lme4.Fi
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.ranef">
-<span class="sig-name descname"><span class="pre">ranef</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.ranef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">ranef</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">se</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.ranef"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.ranef" title="Link to this definition">¶</a></dt>
 <dd><p>Return the best linear unbiased predictors (BLUPs) of the random effects.</p>
 <p>For <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">~</span> <span class="pre">x</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">|</span> <span class="pre">site)</span></code>, <code class="docutils literal notranslate"><span class="pre">fit.ranef()[&quot;site&quot;]</span></code> gives one
 deviation per site. Add each deviation to the intercept from
@@ -610,8 +621,13 @@ give the predictor</p>
 (\symbf{y} - \symbf{X}\widehat{\boldsymbol{\beta}}).\]</div>
 </div>
 <dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Each grouping expression maps to a pandas DataFrame with
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>se</strong> (<em>bool</em>) – Append a <code class="docutils literal notranslate"><span class="pre">&lt;coefficient&gt;_se</span></code> column for each BLUP.
+These are prediction-error standard deviations, treating
+the estimated covariance parameters as known.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Each grouping expression maps to a pandas DataFrame with
 one row per observed group and one column per random coefficient.
 For example, <code class="docutils literal notranslate"><span class="pre">fit.ranef()[&quot;rep:block&quot;]</span></code> identifies each group
 by the pair of values in <code class="docutils literal notranslate"><span class="pre">rep</span></code> and <code class="docutils literal notranslate"><span class="pre">block</span></code>.
@@ -619,8 +635,8 @@ Random terms with the same grouping expression share
 a table. A block ID prefix distinguishes duplicate coefficient
 names. A fixed-only model returns an empty dictionary.</p>
 </dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>dict</p>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
 </dd>
 </dl>
 <p>Example:</p>
@@ -1202,7 +1218,7 @@ observations have no entry.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.FittedLmerModel.predict">
-<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newdata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_new_levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dataframe'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.predict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.predict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">newdata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">re_form</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_new_levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dataframe'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">se_fit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_cov</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_sed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.95</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/fitted_model.html#FittedLmerModel.predict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.FittedLmerModel.predict" title="Link to this definition">¶</a></dt>
 <dd><p>Predict responses for the training data or for new observations.</p>
 <p>Call <code class="docutils literal notranslate"><span class="pre">fit.predict()</span></code> to include all random effects or
 <code class="docutils literal notranslate"><span class="pre">fit.predict(re_form=&quot;~0&quot;)</span></code> for a population prediction using
@@ -1239,6 +1255,25 @@ by default. With <code class="docutils literal notranslate"><span class="pre">Tr
 in that block. Known groups in other blocks still contribute.
 Unseen predictor categories always raise an error.</p></li>
 <li><p><strong>return_type</strong> (<em>str</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;dataframe&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;tensor&quot;</span></code>.</p></li>
+<li><p><strong>se_fit</strong> (<em>bool</em>) – Include <code class="docutils literal notranslate"><span class="pre">std_error</span></code> for the selected mean.</p></li>
+<li><p><strong>return_cov</strong> (<em>bool</em>) – Return <code class="docutils literal notranslate"><span class="pre">(output,</span> <span class="pre">covariance)</span></code>. <code class="docutils literal notranslate"><span class="pre">covariance</span></code>
+is the full <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">×</span> <span class="pre">n</span></code> prediction-error covariance for the
+selected mean, in the same row order. Residual variance is
+not included, it enters only the <code class="docutils literal notranslate"><span class="pre">interval=&quot;prediction&quot;</span></code>
+calculation.</p></li>
+<li><p><strong>return_sed</strong> (<em>bool</em>) – Return <code class="docutils literal notranslate"><span class="pre">(output,</span> <span class="pre">sed)</span></code>. <code class="docutils literal notranslate"><span class="pre">sed</span></code> is the
+<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">×</span> <span class="pre">n</span></code> matrix of standard errors of pairwise differences
+between the selected means, in prediction order. Its diagonal
+is zero. Residual variance is not included. When both
+<code class="docutils literal notranslate"><span class="pre">return_cov</span></code> and <code class="docutils literal notranslate"><span class="pre">return_sed</span></code> are true, return
+<code class="docutils literal notranslate"><span class="pre">(output,</span> <span class="pre">covariance,</span> <span class="pre">sed)</span></code>.</p></li>
+<li><p><strong>interval</strong> (<em>str</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;confidence&quot;</span></code> gives pointwise normal
+limits for the selected mean. <code class="docutils literal notranslate"><span class="pre">&quot;prediction&quot;</span></code> adds independent
+residual variance for future observations and requires all
+random effects. Standard errors and covariance always refer
+to the selected mean. Covariance parameters are treated as
+known. New groups contribute their prior variance.</p></li>
+<li><p><strong>level</strong> (<em>float</em>) – Coverage probability between zero and one.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1248,19 +1283,25 @@ observation. Training predictions skip any rows excluded from
 the fit and follow the order of <code class="xref py py-attr docutils literal notranslate"><span class="pre">design.row_positions</span></code>.</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">return_type=&quot;tensor&quot;</span></code>, the result is a vector of
 shape <code class="docutils literal notranslate"><span class="pre">(n,)</span></code> on the fitted device, with one value per
-predicted observation in the same order as the table.</p>
+predicted observation in the same order as the table.
+With extra columns the tensor is two-dimensional, in order
+<code class="docutils literal notranslate"><span class="pre">predicted</span></code>, optional <code class="docutils literal notranslate"><span class="pre">std_error</span></code>, then <code class="docutils literal notranslate"><span class="pre">lower</span></code> and <code class="docutils literal notranslate"><span class="pre">upper</span></code>
+for intervals. Each requested covariance or SED matrix is an n by n
+DataFrame or tensor, matching the return type. With both
+<code class="docutils literal notranslate"><span class="pre">return_cov</span></code> and <code class="docutils literal notranslate"><span class="pre">return_sed</span></code> the return is
+<code class="docutils literal notranslate"><span class="pre">(output,</span> <span class="pre">covariance,</span> <span class="pre">sed)</span></code>.</p>
 </p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pandas.DataFrame or torch.Tensor</p>
+<dd class="field-odd"><p>pandas.DataFrame or torch.Tensor or tuple</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>TypeError</strong> – If the input frame, a numeric predictor or the selection
     formula has the wrong type.</p></li>
 <li><p><strong>ValueError</strong> – If the selection or return type is invalid, a required
-    column is absent, a predictor is missing or has a new level,
-    or a new group occurs with <code class="docutils literal notranslate"><span class="pre">allow_new_levels=False</span></code>.</p></li>
+    column is absent, a predictor is missing or has a new level, or
+    a new group occurs with <code class="docutils literal notranslate"><span class="pre">allow_new_levels=False</span></code>.</p></li>
 </ul>
 </dd>
 </dl>

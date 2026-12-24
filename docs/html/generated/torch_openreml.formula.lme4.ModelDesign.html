@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="torch_openreml.formula.lme4.DesignInfo" href="torch_openreml.formula.lme4.DesignInfo.html"><link rel="prev" title="torch_openreml.formula.lme4.FormulaSpec" href="torch_openreml.formula.lme4.FormulaSpec.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="torch_openreml.formula.lme4.DesignInfo" href="torch_openreml.formula.lme4.DesignInfo.html"><link rel="prev" title="torch_openreml.formula.lme4.prediction.predict_values" href="torch_openreml.formula.lme4.prediction.predict_values.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
         <title>torch_openreml.formula.lme4.ModelDesign - torch-openreml 1.1.1 documentation</title>
@@ -218,9 +218,14 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.Effects.html">torch_openreml.formula.lme4.parser_types.Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.RandomTerm.html">torch_openreml.formula.lme4.parser_types.RandomTerm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.Term.html">torch_openreml.formula.lme4.parser_types.Term</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.prediction.predict_values.html">torch_openreml.formula.lme4.prediction.predict_values</a></li>
 <li class="toctree-l3 current current-page"><a class="current reference internal" href="#">torch_openreml.formula.lme4.ModelDesign</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.design.check_data.html">torch_openreml.formula.lme4.design.check_data</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -447,7 +452,7 @@ blocks, each with its own variance.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>FormulaSpec(formula=&#39;yield ~ rep + (1 | gen) + (1 | rep:block)&#39;, response=&#39;yield&#39;, fixed=Effects(intercept=True, terms=((&#39;rep&#39;,),)), random=(RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;gen&#39;,), split=False), RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;rep&#39;, &#39;block&#39;), split=False)))
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>FormulaSpec(formula=&#39;yield ~ rep + (1 | gen) + (1 | rep:block)&#39;, response=&#39;yield&#39;, fixed=Effects(intercept=True, terms=((&#39;rep&#39;,),)), random=(RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;gen&#39;,), split=False, covariance=None, hom=None), RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;rep&#39;, &#39;block&#39;), split=False, covariance=None, hom=None)))
 </pre></div>
 </div>
 </div>
@@ -561,7 +566,7 @@ independent random block, in formula expansion order.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>RandomDesignInfo(term_id=&#39;re_0&#39;, term=RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;gen&#39;,), split=False), coefficients=DesignInfo(effects=Effects(intercept=True, terms=()), levels={}, column_names=(&#39;(Intercept)&#39;,), term_slices={&#39;(Intercept)&#39;: slice(0, 1, None)}, columns=((),), dropped_columns=()), group_levels=    gen
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>RandomDesignInfo(term_id=&#39;re_0&#39;, term=RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;gen&#39;,), split=False, covariance=None, hom=None), coefficients=DesignInfo(effects=Effects(intercept=True, terms=()), levels={}, column_names=(&#39;(Intercept)&#39;,), term_slices={&#39;(Intercept)&#39;: slice(0, 1, None)}, columns=((),), dropped_columns=()), group_levels=    gen
 0   G01
 1   G02
 2   G03
@@ -712,14 +717,14 @@ warning. <code class="docutils literal notranslate"><span class="pre">&quot;erro
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="torch_openreml.formula.lme4.FormulaSpec.html">
+          <a class="prev-page" href="torch_openreml.formula.lme4.prediction.predict_values.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">torch_openreml.formula.lme4.FormulaSpec</div>
+                <div class="title">torch_openreml.formula.lme4.prediction.predict_values</div>
                 
               </div>
             </a>

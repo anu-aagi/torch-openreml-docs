@@ -218,9 +218,14 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parser_types.Effects.html">torch_openreml.formula.lme4.parser_types.Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parser_types.RandomTerm.html">torch_openreml.formula.lme4.parser_types.RandomTerm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parser_types.Term.html">torch_openreml.formula.lme4.parser_types.Term</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.prediction.predict_values.html">torch_openreml.formula.lme4.prediction.predict_values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.design.check_data.html">torch_openreml.formula.lme4.design.check_data</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -284,12 +289,14 @@
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.sed.html">torch_openreml.post.sed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.blup.html">torch_openreml.post.blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.cov_blup.html">torch_openreml.post.cov_blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.var_blup.html">torch_openreml.post.var_blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.c_inverse_blocks.html">torch_openreml.post.c_inverse_blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.marginal_predict.html">torch_openreml.post.marginal_predict</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.marginal_residual.html">torch_openreml.post.marginal_residual</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.predict.html">torch_openreml.post.predict</a></li>
@@ -381,6 +388,18 @@ examples.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="../generated/torch_openreml.formula.lme4.FormulaSpec.html#torch_openreml.formula.lme4.FormulaSpec" title="torch_openreml.formula.lme4.FormulaSpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.formula.lme4.FormulaSpec</span></code></a>(...)</p></td>
 <td><p>Store a parsed formula before learning any factor levels.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parser_types.Effects.html#torch_openreml.formula.lme4.parser_types.Effects" title="torch_openreml.formula.lme4.parser_types.Effects"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.formula.lme4.parser_types.Effects</span></code></a>(...)</p></td>
+<td><p>Describe the terms of a fixed design or one random block.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parser_types.RandomTerm.html#torch_openreml.formula.lme4.parser_types.RandomTerm" title="torch_openreml.formula.lme4.parser_types.RandomTerm"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.formula.lme4.parser_types.RandomTerm</span></code></a>(...)</p></td>
+<td><p>Describe one independent random-effect block after expansion.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parser_types.Term.html#torch_openreml.formula.lme4.parser_types.Term" title="torch_openreml.formula.lme4.parser_types.Term"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.formula.lme4.parser_types.Term</span></code></a></p></td>
+<td><p>Built-in immutable sequence.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../generated/torch_openreml.formula.lme4.prediction.predict_values.html#torch_openreml.formula.lme4.prediction.predict_values" title="torch_openreml.formula.lme4.prediction.predict_values"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.formula.lme4.prediction.predict_values</span></code></a>(...)</p></td>
+<td><p>Predict the response for each observation in the order supplied.</p></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.formula.lme4.ModelDesign.html#torch_openreml.formula.lme4.ModelDesign" title="torch_openreml.formula.lme4.ModelDesign"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.formula.lme4.ModelDesign</span></code></a>(...)</p></td>
 <td><p>Store the response, design matrices and covariances for a model.</p></td>
 </tr>
@@ -389,6 +408,9 @@ examples.</p>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.formula.lme4.RandomDesignInfo.html#torch_openreml.formula.lme4.RandomDesignInfo" title="torch_openreml.formula.lme4.RandomDesignInfo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.formula.lme4.RandomDesignInfo</span></code></a>(...)</p></td>
 <td><p>Record which group and coefficient each random-effect column represents.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../generated/torch_openreml.formula.lme4.design.check_data.html#torch_openreml.formula.lme4.design.check_data" title="torch_openreml.formula.lme4.design.check_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.formula.lme4.design.check_data</span></code></a>(...)</p></td>
+<td><p>Validate the columns required by a formula or prediction.</p></td>
 </tr>
 </tbody>
 </table>

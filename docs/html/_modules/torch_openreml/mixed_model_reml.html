@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -217,9 +217,14 @@
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.parser_types.Effects.html">torch_openreml.formula.lme4.parser_types.Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.parser_types.RandomTerm.html">torch_openreml.formula.lme4.parser_types.RandomTerm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.parser_types.Term.html">torch_openreml.formula.lme4.parser_types.Term</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.prediction.predict_values.html">torch_openreml.formula.lme4.prediction.predict_values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.design.check_data.html">torch_openreml.formula.lme4.design.check_data</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -283,12 +288,14 @@
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.sed.html">torch_openreml.post.sed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.blup.html">torch_openreml.post.blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.cov_blup.html">torch_openreml.post.cov_blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.var_blup.html">torch_openreml.post.var_blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.c_inverse_blocks.html">torch_openreml.post.c_inverse_blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.marginal_predict.html">torch_openreml.post.marginal_predict</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.marginal_residual.html">torch_openreml.post.marginal_residual</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.predict.html">torch_openreml.post.predict</a></li>
@@ -394,6 +401,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.post</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">blue</span><span class="p">,</span>
     <span class="n">blup</span><span class="p">,</span>
+    <span class="n">c_inverse_blocks</span> <span class="k">as</span> <span class="n">marginal_c_inverse_blocks</span><span class="p">,</span>
     <span class="n">cov_blue</span><span class="p">,</span>
     <span class="n">cov_blup</span><span class="p">,</span>
     <span class="n">loglik</span><span class="p">,</span>
@@ -915,7 +923,10 @@
 <span class="sd">        :math:`\symbf{C}_{11} = (\symbf{X}^\top\symbf{V}^{-1}\symbf{X})^{-1}`</span>
 <span class="sd">        is the covariance of the fixed-effect estimates and</span>
 <span class="sd">        :math:`\symbf{C}_{22}` is the prediction-error covariance of the</span>
-<span class="sd">        random-effect predictions.</span>
+<span class="sd">        random-effect predictions. If the C-form cannot be inverted because</span>
+<span class="sd">        :math:`\symbf{G}` is singular, the blocks are evaluated through the</span>
+<span class="sd">        marginal covariance :math:`\symbf{V}`, without inverting</span>
+<span class="sd">        :math:`\symbf{G}`.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x (torch.Tensor, optional): Fixed-effect design matrix of shape ``(n, p)``.</span>
@@ -953,7 +964,21 @@
         <span class="n">free_params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_post_free_params</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cform</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_cform</span> <span class="o">=</span> <span class="n">CForm</span><span class="p">()</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cform</span><span class="o">.</span><span class="n">c_inverse_blocks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">free_params</span><span class="p">)</span></div>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cform</span><span class="o">.</span><span class="n">c_inverse_blocks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">free_params</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">:</span>
+            <span class="n">z_is_matrix</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Z</span><span class="p">,</span> <span class="n">Matrix</span><span class="p">)</span>
+            <span class="n">kz</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Z</span><span class="o">.</span><span class="n">num_free_params</span> <span class="k">if</span> <span class="n">z_is_matrix</span> <span class="k">else</span> <span class="mi">0</span>
+            <span class="n">kg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">G</span><span class="o">.</span><span class="n">num_free_params</span>
+            <span class="n">z</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Z</span><span class="p">(</span><span class="n">free_params</span><span class="p">[:</span><span class="n">kz</span><span class="p">])</span> <span class="k">if</span> <span class="n">z_is_matrix</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">Z</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">G</span><span class="p">(</span><span class="n">free_params</span><span class="p">[</span><span class="n">kz</span><span class="p">:</span><span class="n">kz</span> <span class="o">+</span> <span class="n">kg</span><span class="p">])</span>
+            <span class="n">device</span><span class="p">,</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">free_params</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">free_params</span><span class="o">.</span><span class="n">dtype</span>
+            <span class="k">return</span> <span class="n">marginal_c_inverse_blocks</span><span class="p">(</span>
+                <span class="n">x</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">),</span>
+                <span class="n">z</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">),</span>
+                <span class="n">g</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">),</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">V</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">),</span>
+            <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="MixedModelREML.marginal_predict">

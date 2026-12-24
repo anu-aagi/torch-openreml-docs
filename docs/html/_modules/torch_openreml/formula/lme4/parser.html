@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -356,7 +356,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.formula.lme4.parser_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Effects</span><span class="p">,</span> <span class="n">FormulaSpec</span><span class="p">,</span> <span class="n">RandomTerm</span>
 
 
-<span class="n">_TOKEN</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;`[^`]+`|(?:[^\W\d]|\.[^\W\d])[\w.]*|\|\||[01~+*():/|\-]&quot;</span><span class="p">)</span>
+<span class="n">_TOKEN</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;`[^`]+`|(?:[^\W\d]|\.[^\W\d])[\w.]*|\|\||[01~+*():/,=|\-]&quot;</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_tokenize</span><span class="p">(</span><span class="n">formula</span><span class="p">):</span>
@@ -377,7 +377,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_column_name</span><span class="p">(</span><span class="n">token</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">token</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">token</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="s2">&quot;~+*():/|-&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">token</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">token</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="s2">&quot;~+*():/,=|-&quot;</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Expected a column name, got </span><span class="si">{</span><span class="n">token</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">token</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">&quot;`&quot;</span><span class="p">)</span>
 
@@ -453,7 +453,7 @@
         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_token</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;0&quot;</span><span class="p">):</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">intercept</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">consume_token</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">sign</span> <span class="o">==</span> <span class="s2">&quot;+&quot;</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">allow_random</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_token</span> <span class="o">==</span> <span class="s2">&quot;(&quot;</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current_group_has_bar</span><span class="p">():</span>
+            <span class="k">elif</span> <span class="n">allow_random</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_starts_random_term</span><span class="p">():</span>
                 <span class="k">if</span> <span class="n">sign</span> <span class="o">==</span> <span class="s2">&quot;-&quot;</span><span class="p">:</span>
                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Subtracting random terms is unsupported&quot;</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">parse_random_term</span><span class="p">()</span>
@@ -469,7 +469,11 @@
             <span class="n">sign</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">consume_token</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">terms</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_current_group_has_bar</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_starts_random_term</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_token</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;us&quot;</span><span class="p">,</span> <span class="s2">&quot;diag&quot;</span><span class="p">,</span> <span class="s2">&quot;cs&quot;</span><span class="p">,</span> <span class="s2">&quot;ar1&quot;</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tokens</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;(&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_token</span> <span class="o">!=</span> <span class="s2">&quot;(&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
         <span class="n">depth</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">for</span> <span class="n">tok</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="p">:]:</span>
             <span class="k">if</span> <span class="n">tok</span> <span class="o">==</span> <span class="s2">&quot;(&quot;</span><span class="p">:</span>
@@ -495,12 +499,17 @@
         <span class="k">return</span> <span class="n">effects</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">parse_random_term</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">tag</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_token</span> <span class="o">==</span> <span class="s2">&quot;(&quot;</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">consume_token</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">expect_token</span><span class="p">(</span><span class="s2">&quot;(&quot;</span><span class="p">)</span>
         <span class="n">start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos</span>
         <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_token</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;|&quot;</span><span class="p">,</span> <span class="s2">&quot;||&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_token</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Expected a random-effect bar&quot;</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">consume_token</span><span class="p">()</span>
         <span class="n">effects</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parse_effects_from_tokens</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos</span><span class="p">])</span>
         <span class="n">split</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">consume_token</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;||&quot;</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="ow">and</span> <span class="n">split</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Use a single bar inside a covariance tag&quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">effects</span><span class="o">.</span><span class="n">intercept</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">effects</span><span class="o">.</span><span class="n">terms</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;A random term must have at least one coefficient&quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">split</span><span class="p">:</span>
@@ -510,13 +519,24 @@
             <span class="n">blocks</span> <span class="o">=</span> <span class="p">[</span><span class="n">effects</span><span class="p">]</span>
 
         <span class="c1"># g/h/k expands to g, g:h, g:h:k. Use tuples to avoid label collisions.</span>
+        <span class="n">groups</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">group</span> <span class="o">=</span> <span class="p">[</span><span class="n">_column_name</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">consume_token</span><span class="p">())]</span>
         <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_token</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="s2">&quot;/&quot;</span><span class="p">):</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">consume_token</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;/&quot;</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">RandomTerm</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">group</span><span class="p">),</span> <span class="n">split</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">)</span>
+                <span class="n">groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">group</span><span class="p">))</span>
             <span class="n">group</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_column_name</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">consume_token</span><span class="p">()))</span>
+        <span class="n">groups</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">group</span><span class="p">))</span>
+        <span class="n">hom</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;diag&quot;</span><span class="p">,</span> <span class="s2">&quot;cs&quot;</span><span class="p">,</span> <span class="s2">&quot;ar1&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_token</span> <span class="o">==</span> <span class="s2">&quot;,&quot;</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">consume_token</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">expect_token</span><span class="p">(</span><span class="s2">&quot;hom&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">expect_token</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="p">)</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">consume_token</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">value</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;TRUE&quot;</span><span class="p">,</span> <span class="s2">&quot;FALSE&quot;</span><span class="p">,</span> <span class="s2">&quot;True&quot;</span><span class="p">,</span> <span class="s2">&quot;False&quot;</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;hom must be TRUE or FALSE&quot;</span><span class="p">)</span>
+            <span class="n">hom</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;TRUE&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">expect_token</span><span class="p">(</span><span class="s2">&quot;)&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">RandomTerm</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">group</span><span class="p">),</span> <span class="n">split</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">RandomTerm</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">hom</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">groups</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="parse_formula">
@@ -539,11 +559,12 @@
 <span class="sd">    ``(1 | g/h)`` expands to ``(1 | g) + (1 | g:h)``. Double bars</span>
 <span class="sd">    split the intercept and slope into separate blocks, so ``(x || g)``</span>
 <span class="sd">    expands to ``(1 | g) + (0 + x | g)``. The design builder checks</span>
-<span class="sd">    that slopes specified with ``||`` are numeric.</span>
+<span class="sd">    that slopes specified with ``||`` are numeric. Single-bar terms accept</span>
+<span class="sd">    the covariance tags ``us``, ``diag``, ``cs`` and ``ar1``.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        formula (str): Model formula, or a one-sided formula when</span>
-<span class="sd">            ``one_sided=True``. Calls, powers and the ``.`` shorthand</span>
+<span class="sd">            ``one_sided=True``. Other calls, powers and the ``.`` shorthand</span>
 <span class="sd">            are unsupported.</span>
 <span class="sd">        one_sided (bool, optional): Defaults to ``False`` for a model</span>
 <span class="sd">            formula with a response. Set to ``True`` to parse a prediction</span>

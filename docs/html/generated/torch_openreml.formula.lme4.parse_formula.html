@@ -371,12 +371,13 @@ their order after expansion. For example, <code class="docutils literal notransl
 <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">|</span> <span class="pre">g/h)</span></code> expands to <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">|</span> <span class="pre">g)</span> <span class="pre">+</span> <span class="pre">(1</span> <span class="pre">|</span> <span class="pre">g:h)</span></code>. Double bars
 split the intercept and slope into separate blocks, so <code class="docutils literal notranslate"><span class="pre">(x</span> <span class="pre">||</span> <span class="pre">g)</span></code>
 expands to <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">|</span> <span class="pre">g)</span> <span class="pre">+</span> <span class="pre">(0</span> <span class="pre">+</span> <span class="pre">x</span> <span class="pre">|</span> <span class="pre">g)</span></code>. The design builder checks
-that slopes specified with <code class="docutils literal notranslate"><span class="pre">||</span></code> are numeric.</p>
+that slopes specified with <code class="docutils literal notranslate"><span class="pre">||</span></code> are numeric. Single-bar terms accept
+the covariance tags <code class="docutils literal notranslate"><span class="pre">us</span></code>, <code class="docutils literal notranslate"><span class="pre">diag</span></code>, <code class="docutils literal notranslate"><span class="pre">cs</span></code> and <code class="docutils literal notranslate"><span class="pre">ar1</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>formula</strong> (<em>str</em>) – Model formula, or a one-sided formula when
-<code class="docutils literal notranslate"><span class="pre">one_sided=True</span></code>. Calls, powers and the <code class="docutils literal notranslate"><span class="pre">.</span></code> shorthand
+<code class="docutils literal notranslate"><span class="pre">one_sided=True</span></code>. Other calls, powers and the <code class="docutils literal notranslate"><span class="pre">.</span></code> shorthand
 are unsupported.</p></li>
 <li><p><strong>one_sided</strong> (<em>bool</em><em>, </em><em>optional</em>) – Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code> for a model
 formula with a response. Set to <code class="docutils literal notranslate"><span class="pre">True</span></code> to parse a prediction

@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="torch_openreml.post.blue" href="../generated/torch_openreml.post.blue.html"><link rel="prev" title="torch_openreml.covariance.transform.TransformSigmoid" href="../generated/torch_openreml.covariance.transform.TransformSigmoid.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="torch_openreml.post.sed" href="../generated/torch_openreml.post.sed.html"><link rel="prev" title="torch_openreml.covariance.transform.TransformSigmoid" href="../generated/torch_openreml.covariance.transform.TransformSigmoid.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
         <title>Post-hoc estimation - torch-openreml 1.1.1 documentation</title>
@@ -218,9 +218,14 @@
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parser_types.Effects.html">torch_openreml.formula.lme4.parser_types.Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parser_types.RandomTerm.html">torch_openreml.formula.lme4.parser_types.RandomTerm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.parser_types.Term.html">torch_openreml.formula.lme4.parser_types.Term</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.prediction.predict_values.html">torch_openreml.formula.lme4.prediction.predict_values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.formula.lme4.design.check_data.html">torch_openreml.formula.lme4.design.check_data</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -284,12 +289,14 @@
 </ul>
 </li>
 <li class="toctree-l2 current has-children current-page"><a class="current reference internal" href="#">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" checked="" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.sed.html">torch_openreml.post.sed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.blup.html">torch_openreml.post.blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.cov_blup.html">torch_openreml.post.cov_blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.var_blup.html">torch_openreml.post.var_blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.c_inverse_blocks.html">torch_openreml.post.c_inverse_blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.marginal_predict.html">torch_openreml.post.marginal_predict</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.marginal_residual.html">torch_openreml.post.marginal_residual</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/torch_openreml.post.predict.html">torch_openreml.post.predict</a></li>
@@ -362,6 +369,10 @@ methods on the fitted model.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">blue</span></code> estimates the fixed effects and <code class="docutils literal notranslate"><span class="pre">blup</span></code> predicts the random effects.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">marginal_predict</span></code> uses only the fixed effects. <code class="docutils literal notranslate"><span class="pre">predict</span></code> includes the
 random effects as well.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sed</span></code> computes pairwise standard errors of differences from a covariance
+matrix without requiring a fitted model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">c_inverse_blocks</span></code> returns the joint blocks of the inverse mixed-model
+coefficient matrix from the marginal covariance, without inverting <code class="docutils literal notranslate"><span class="pre">G</span></code>.</p></li>
 <li><p>The residuals are the observed responses minus the corresponding predictions.</p></li>
 </ul>
 <p>For numerical stability, the functions add <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> to each diagonal entry
@@ -370,23 +381,29 @@ already regularised <code class="docutils literal notranslate"><span class="pre"
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.post.blue.html#torch_openreml.post.blue" title="torch_openreml.post.blue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.blue</span></code></a>(y, x, v)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.post.sed.html#torch_openreml.post.sed" title="torch_openreml.post.sed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.sed</span></code></a>(cov)</p></td>
+<td><p>Compute pairwise standard errors of differences.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../generated/torch_openreml.post.blue.html#torch_openreml.post.blue" title="torch_openreml.post.blue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.blue</span></code></a>(y, x, v)</p></td>
 <td><p>Compute the best linear unbiased estimator (BLUE) of the fixed effects.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../generated/torch_openreml.post.cov_blue.html#torch_openreml.post.cov_blue" title="torch_openreml.post.cov_blue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.cov_blue</span></code></a>(x, v)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.post.cov_blue.html#torch_openreml.post.cov_blue" title="torch_openreml.post.cov_blue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.cov_blue</span></code></a>(x, v)</p></td>
 <td><p>Return the covariance matrix of the fixed-effect estimates.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.post.var_blue.html#torch_openreml.post.var_blue" title="torch_openreml.post.var_blue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.var_blue</span></code></a>(x, v)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../generated/torch_openreml.post.var_blue.html#torch_openreml.post.var_blue" title="torch_openreml.post.var_blue"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.var_blue</span></code></a>(x, v)</p></td>
 <td><p>Return the sampling variance of each fixed-effect estimate.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../generated/torch_openreml.post.blup.html#torch_openreml.post.blup" title="torch_openreml.post.blup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.blup</span></code></a>(y, x, z, g, v)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.post.blup.html#torch_openreml.post.blup" title="torch_openreml.post.blup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.blup</span></code></a>(y, x, z, g, v)</p></td>
 <td><p>Compute the best linear unbiased predictor (BLUP) of the random effects.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.post.cov_blup.html#torch_openreml.post.cov_blup" title="torch_openreml.post.cov_blup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.cov_blup</span></code></a>(x, z, g, v)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../generated/torch_openreml.post.cov_blup.html#torch_openreml.post.cov_blup" title="torch_openreml.post.cov_blup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.cov_blup</span></code></a>(x, z, g, v)</p></td>
 <td><p>Return the covariance matrix of the random-effect predictions (BLUPs).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../generated/torch_openreml.post.var_blup.html#torch_openreml.post.var_blup" title="torch_openreml.post.var_blup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.var_blup</span></code></a>(x, z, g, v)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.post.var_blup.html#torch_openreml.post.var_blup" title="torch_openreml.post.var_blup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.var_blup</span></code></a>(x, z, g, v)</p></td>
 <td><p>Return the sampling variance of each random-effect prediction.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../generated/torch_openreml.post.c_inverse_blocks.html#torch_openreml.post.c_inverse_blocks" title="torch_openreml.post.c_inverse_blocks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.c_inverse_blocks</span></code></a>(x, z, g, v)</p></td>
+<td><p>Compute the blocks of the inverse mixed-model coefficient matrix.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="../generated/torch_openreml.post.marginal_predict.html#torch_openreml.post.marginal_predict" title="torch_openreml.post.marginal_predict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">torch_openreml.post.marginal_predict</span></code></a>(y, x, v)</p></td>
 <td><p>Compute marginal fitted values from fixed effects only.</p></td>
@@ -413,12 +430,12 @@ already regularised <code class="docutils literal notranslate"><span class="pre"
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../generated/torch_openreml.post.blue.html">
+          <a class="next-page" href="../generated/torch_openreml.post.sed.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">torch_openreml.post.blue</div>
+                <div class="title">torch_openreml.post.sed</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>

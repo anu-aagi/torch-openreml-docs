@@ -51,15 +51,15 @@ Fixed effects and their uncertainty
 
 The intercept estimates the mean yield for R1. The coefficients for
 R2 and R3 give the differences in mean yield from R1. To get just
-the estimates, use ``fit.fixef()``. The summary also gives the standard
-errors and t statistics.
+the estimates, use ``fit.fixef()``. Use ``fit.fixef(se=True)`` to include standard
+errors. The summary also gives t statistics.
 
 The diagonal of ``fit.vcov()`` contains the variances of the estimates.
 Taking their square roots reproduces the standard errors in the summary.
 
 .. jupyter-execute::
 
-    coefficients = fit.fixef()
+    coefficients = fit.fixef(se=True)
     print(coefficients)
 
 .. jupyter-execute::
@@ -140,6 +140,66 @@ All three rows now have the same prediction because they share a
 replicate and block. Missing predictors and unseen levels of fixed
 factors still raise errors.
 
+Prediction uncertainty
+~~~~~~~~~~~~~~~~~~~~~~
+
+For a genotype comparison, include the genotype effect and leave out
+the block effect. The standard error describes uncertainty in the
+predicted mean for that combination of replicate and genotype.
+
+.. jupyter-execute::
+
+    selection = "~(1 | gen)"
+    means, pec = fit.predict(new, re_form=selection, se_fit=True, return_cov=True)
+    print(means)
+    print(pec)
+
+The diagonal of the prediction-error covariance matrix (``pec``) gives
+the prediction-error variances (PEV). Their square roots are the
+``std_error`` column. The calculation includes covariance between the
+fixed and random estimation errors. For population means alone, use
+``re_form="~0"``. Omit ``return_cov=True`` to avoid building a square
+matrix of predictions.
+
+For a difference between rows i and j, the variance is the sum of
+their two PEVs minus twice their prediction-error covariance. The first
+and third rows below repeat the same prediction, so the standard error
+of their difference is zero.
+
+.. jupyter-execute::
+
+    _, sed_matrix = fit.predict(new, re_form=selection, return_sed=True)
+    print(sed_matrix)
+    print(fit.ranef(se=True)["gen"].head())
+
+If you already have a prediction-error covariance tensor, use
+:func:`torch_openreml.post.sed` directly. This gives the same matrix as
+the second element of ``fit.predict(..., return_sed=True)`` for the same
+rows and random-effect selection.
+
+.. jupyter-execute::
+
+    from torch_openreml.post import sed
+
+    _, pec_tensor = fit.predict(new, re_form=selection, return_cov=True, return_type="tensor")
+    print(sed(pec_tensor))
+
+The ``_se`` columns in ``ranef`` measure prediction error for each random
+effect alone. For an unseen group allowed by ``allow_new_levels=True``,
+the predicted effect is zero but its uncertainty includes the fitted
+group variance. Rows sharing a new group share that random effect.
+
+.. jupyter-execute::
+
+    print(fit.predict(new, interval="confidence", level=0.95))
+    print(fit.predict(new, interval="prediction", level=0.95))
+
+These pointwise normal intervals treat fitted covariance parameters as
+known. A confidence interval targets the selected mean. A prediction
+interval targets a future observation and adds independent residual
+variance. Use the default ``re_form=None`` for prediction intervals.
+The optional ``std_error`` and ``pec`` always refer to the mean.
+
 Random intercepts and slopes
 ----------------------------
 
@@ -201,3 +261,31 @@ responses at the middle visit tend to have smaller slopes. The
 double-bar model fixes the covariance at zero, so its table has no
 covariance row.
 
+Structured random-effect covariance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A tag around a single-bar term controls the covariance of the random
+coefficients within each group. For example, these two models give the
+same fitted values as the single-bar and double-bar models above.
+
+.. jupyter-execute::
+
+    full = lmer("response ~ time + us(time | subject)", visits)
+    diagonal = lmer("response ~ time + diag(time | subject)", visits)
+    print(diagonal.varcorr())
+
+The diagonal model keeps both coefficients in one block, so the table
+includes their zero covariance. It also accepts factor predictors.
+
+* ``us(x | g)`` estimates all variances and covariances.
+* ``diag(x | g)`` estimates separate variances with zero correlations.
+  Use ``diag(x | g, hom=TRUE)`` to share one variance.
+* ``cs(0 + visit | subject)`` estimates a separate variance for each
+  visit and a common correlation for every pair of visits.
+  Use ``cs(0 + visit | subject, hom=TRUE)`` to share one variance.
+* ``ar1(0 + visit | subject)`` estimates one variance and an adjacent
+  correlation. Visits two positions apart have correlation equal to
+  the square of the adjacent correlation.
+
+Both ``cs`` and ``ar1`` require at least two coefficient columns.
+Use ``ar1(0 + visit | subject, hom=FALSE)`` for separate visit variances.

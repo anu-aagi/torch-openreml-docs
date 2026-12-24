@@ -8,10 +8,10 @@
         <title>torch_openreml.post - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/jupyter-sphinx.css?v=572af1d6" />
     <link rel="stylesheet" type="text/css" href="../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -217,9 +217,14 @@
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.parser_types.Effects.html">torch_openreml.formula.lme4.parser_types.Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.parser_types.RandomTerm.html">torch_openreml.formula.lme4.parser_types.RandomTerm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.parser_types.Term.html">torch_openreml.formula.lme4.parser_types.Term</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.prediction.predict_values.html">torch_openreml.formula.lme4.prediction.predict_values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.formula.lme4.design.check_data.html">torch_openreml.formula.lme4.design.check_data</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -283,12 +288,14 @@
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.sed.html">torch_openreml.post.sed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.blup.html">torch_openreml.post.blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.cov_blup.html">torch_openreml.post.cov_blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.var_blup.html">torch_openreml.post.var_blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.c_inverse_blocks.html">torch_openreml.post.c_inverse_blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.marginal_predict.html">torch_openreml.post.marginal_predict</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.marginal_residual.html">torch_openreml.post.marginal_residual</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../generated/torch_openreml.post.predict.html">torch_openreml.post.predict</a></li>
@@ -360,11 +367,13 @@
 <span class="sd">values include random effects as well. In both cases, residuals are</span>
 <span class="sd">the observed responses minus the corresponding fitted values.</span>
 
-<span class="sd">For numerical stability, these functions add :math:`10^{-6}\symbf{I}`</span>
+<span class="sd">For numerical stability, functions that factorise the marginal covariance add :math:`10^{-6}\symbf{I}`</span>
 <span class="sd">to :math:`\symbf{V}` before factorisation. This adjustment also applies</span>
 <span class="sd">if you have already regularised ``v``.</span>
 
 <span class="sd">Functions:</span>
+<span class="sd">    sed:</span>
+<span class="sd">        Pairwise standard errors of differences from a covariance matrix.</span>
 <span class="sd">    blue:</span>
 <span class="sd">        Best linear unbiased estimator of the fixed effects</span>
 <span class="sd">        :math:`\boldsymbol{\beta}`.</span>
@@ -382,6 +391,9 @@
 <span class="sd">    var_blup:</span>
 <span class="sd">        Variances of the best linear unbiased predictor, the diagonal of</span>
 <span class="sd">        :func:`cov_blup`.</span>
+<span class="sd">    c_inverse_blocks:</span>
+<span class="sd">        Blocks of the inverse mixed-model coefficient matrix, computed from</span>
+<span class="sd">        the marginal covariance.</span>
 <span class="sd">    loglik:</span>
 <span class="sd">        Restricted log-likelihood evaluated at given covariance parameters.</span>
 <span class="sd">    marginal_predict:</span>
@@ -398,6 +410,31 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_device</span><span class="p">,</span> <span class="n">get_dtype</span>
+
+
+<div class="viewcode-block" id="sed">
+<a class="viewcode-back" href="../../generated/torch_openreml.post.sed.html#torch_openreml.post.sed">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sed</span><span class="p">(</span><span class="n">cov</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute pairwise standard errors of differences.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        cov (torch.Tensor): Square covariance matrix of estimates. For</span>
+<span class="sd">            predicted random effects, supply their prediction-error</span>
+<span class="sd">            covariance, e.g. the last block of ``reml.c_inverse_blocks()``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        torch.Tensor: A matrix in the same order as ``cov``. Entry (i, j)</span>
+<span class="sd">        is the square root of ``cov[i, i] + cov[j, j] - 2 * cov[i, j]``.</span>
+<span class="sd">        Negative values from rounding are clipped before taking square roots.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cov</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;cov must be a torch.Tensor&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cov</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">cov</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">cov</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;cov must be a square matrix&quot;</span><span class="p">)</span>
+    <span class="n">var</span> <span class="o">=</span> <span class="n">cov</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">var</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">var</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">cov</span><span class="p">)</span><span class="o">.</span><span class="n">clamp_min</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span></div>
+
+
 
 <div class="viewcode-block" id="blue">
 <a class="viewcode-back" href="../../generated/torch_openreml.post.blue.html#torch_openreml.post.blue">[docs]</a>
@@ -689,6 +726,83 @@
 <span class="sd">        torch.Tensor: BLUP variances of shape ``(q,)``.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">diagonal</span><span class="p">(</span><span class="n">cov_blup</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="c_inverse_blocks">
+<a class="viewcode-back" href="../../generated/torch_openreml.post.c_inverse_blocks.html#torch_openreml.post.c_inverse_blocks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">c_inverse_blocks</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the blocks of the inverse mixed-model coefficient matrix.</span>
+
+<span class="sd">    The blocks are</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        \symbf{C}_{11} &amp;= (\symbf{X}^\top \symbf{V}^{-1}\symbf{X})^{-1}, \\</span>
+<span class="sd">        \symbf{C}_{12} &amp;= -\symbf{C}_{11}\symbf{X}^\top\symbf{V}^{-1}</span>
+<span class="sd">                          \symbf{Z}\symbf{G}, \\</span>
+<span class="sd">        \symbf{C}_{22} &amp;= \symbf{G}</span>
+<span class="sd">                          - \symbf{G}\symbf{Z}^\top\symbf{P}\symbf{Z}\symbf{G},</span>
+
+<span class="sd">    where</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        \symbf{P}</span>
+<span class="sd">        = \symbf{V}^{-1}</span>
+<span class="sd">          - \symbf{V}^{-1}\symbf{X}</span>
+<span class="sd">            (\symbf{X}^\top\symbf{V}^{-1}\symbf{X})^{-1}</span>
+<span class="sd">            \symbf{X}^\top\symbf{V}^{-1}.</span>
+
+<span class="sd">    These are the blocks returned by</span>
+<span class="sd">    :meth:`~torch_openreml.MixedModelREML.c_inverse_blocks`, but the</span>
+<span class="sd">    computation only needs the marginal covariance :math:`\symbf{V}`. It</span>
+<span class="sd">    never inverts :math:`\symbf{G}`, so the blocks remain defined when</span>
+<span class="sd">    :math:`\symbf{G}` is singular.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        x (torch.Tensor): Fixed-effect design matrix of shape ``(n, p)``.</span>
+<span class="sd">        z (torch.Tensor): Random-effect design matrix of shape ``(n, q)``.</span>
+<span class="sd">        g (torch.Tensor): Random-effect covariance matrix of shape ``(q, q)``.</span>
+<span class="sd">        v (torch.Tensor): Marginal covariance matrix of shape ``(n, n)``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        tuple: ``(c11, c12, c21, c22)``, the blocks of</span>
+<span class="sd">        :math:`\symbf{C}^{-1}`, with shapes ``(p, p)``, ``(p, q)``,</span>
+<span class="sd">        ``(q, p)`` and ``(q, q)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">device</span> <span class="o">=</span> <span class="n">get_device</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+    <span class="n">dtype</span> <span class="o">=</span> <span class="n">get_dtype</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+
+    <span class="n">scalar</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">matrix</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="n">scalar</span><span class="p">[</span><span class="s2">&quot;N&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;X&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;Z&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">z</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;V&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span> <span class="o">+</span> <span class="mf">1e-6</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">scalar</span><span class="p">[</span><span class="s2">&quot;N&quot;</span><span class="p">],</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;V&quot;</span><span class="p">])</span>
+
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;V^{-1} X&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_solve</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;X&quot;</span><span class="p">],</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L&quot;</span><span class="p">])</span>
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;X^T V^{-1} X&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;X&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;V^{-1} X&quot;</span><span class="p">]</span>
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_x&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cholesky</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;X^T V^{-1} X&quot;</span><span class="p">])</span>
+
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C11&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_inverse</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_x&quot;</span><span class="p">])</span>
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C11&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C11&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C11&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;Z G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;Z&quot;</span><span class="p">]</span> <span class="o">@</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">]</span>
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;V^{-1} Z G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_solve</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;Z G&quot;</span><span class="p">],</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L&quot;</span><span class="p">])</span>
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;X^T V^{-1} Z G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;X&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;V^{-1} Z G&quot;</span><span class="p">]</span>
+
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C12&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C11&quot;</span><span class="p">]</span> <span class="o">@</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;X^T V^{-1} Z G&quot;</span><span class="p">]</span>
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;P Z G&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;V^{-1} Z G&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;V^{-1} X&quot;</span><span class="p">]</span> <span class="o">@</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_solve</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;X^T V^{-1} Z G&quot;</span><span class="p">],</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;L_x&quot;</span><span class="p">])</span>
+
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C22&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;G&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;Z G&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;P Z G&quot;</span><span class="p">]</span>
+    <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C22&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C22&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C22&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C11&quot;</span><span class="p">],</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C12&quot;</span><span class="p">],</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C12&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">matrix</span><span class="p">[</span><span class="s2">&quot;C22&quot;</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="predict">

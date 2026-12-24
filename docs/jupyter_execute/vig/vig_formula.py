@@ -23,7 +23,7 @@ report
 # In[3]:
 
 
-coefficients = fit.fixef()
+coefficients = fit.fixef(se=True)
 print(coefficients)
 
 
@@ -93,6 +93,39 @@ print(fit.predict(new_genotype, allow_new_levels=True))
 # In[13]:
 
 
+selection = "~(1 | gen)"
+means, pec = fit.predict(new, re_form=selection, se_fit=True, return_cov=True)
+print(means)
+print(pec)
+
+
+# In[14]:
+
+
+_, sed_matrix = fit.predict(new, re_form=selection, return_sed=True)
+print(sed_matrix)
+print(fit.ranef(se=True)["gen"].head())
+
+
+# In[15]:
+
+
+from torch_openreml.post import sed
+
+_, pec_tensor = fit.predict(new, re_form=selection, return_cov=True, return_type="tensor")
+print(sed(pec_tensor))
+
+
+# In[16]:
+
+
+print(fit.predict(new, interval="confidence", level=0.95))
+print(fit.predict(new, interval="prediction", level=0.95))
+
+
+# In[17]:
+
+
 from math import cos, sin
 
 time = list(range(-2, 3)) * 8
@@ -105,28 +138,36 @@ visits = pd.DataFrame(dict(subject=subject, time=time, response=response))
 print(visits.head())
 
 
-# In[14]:
+# In[18]:
 
 
 slopes = lmer("response ~ time + (time | subject)", visits)
 print(slopes.fixef())
 
 
-# In[15]:
+# In[19]:
 
 
 print(slopes.ranef()["subject"].head())
 
 
-# In[16]:
+# In[20]:
 
 
 independent = lmer("response ~ time + (time || subject)", visits)
 print(slopes.varcorr())
 
 
-# In[17]:
+# In[21]:
 
 
 print(independent.varcorr())
+
+
+# In[22]:
+
+
+full = lmer("response ~ time + us(time | subject)", visits)
+diagonal = lmer("response ~ time + diag(time | subject)", visits)
+print(diagonal.varcorr())
 

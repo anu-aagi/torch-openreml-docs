@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Mixed models" href="../api/reml.html"><link rel="prev" title="torch_openreml.formula.lme4.DesignInfo" href="torch_openreml.formula.lme4.DesignInfo.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="torch_openreml.formula.lme4.design.check_data" href="torch_openreml.formula.lme4.design.check_data.html"><link rel="prev" title="torch_openreml.formula.lme4.DesignInfo" href="torch_openreml.formula.lme4.DesignInfo.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
         <title>torch_openreml.formula.lme4.RandomDesignInfo - torch-openreml 1.1.1 documentation</title>
@@ -218,9 +218,14 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.Effects.html">torch_openreml.formula.lme4.parser_types.Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.RandomTerm.html">torch_openreml.formula.lme4.parser_types.RandomTerm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.Term.html">torch_openreml.formula.lme4.parser_types.Term</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.prediction.predict_values.html">torch_openreml.formula.lme4.prediction.predict_values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
 <li class="toctree-l3 current current-page"><a class="current reference internal" href="#">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.design.check_data.html">torch_openreml.formula.lme4.design.check_data</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -356,7 +361,7 @@
 <h1>torch_openreml.formula.lme4.RandomDesignInfo<a class="headerlink" href="#torch-openreml-formula-lme4-randomdesigninfo" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.RandomDesignInfo">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">torch_openreml.formula.lme4.</span></span><span class="sig-name descname"><span class="pre">RandomDesignInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">term_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">term</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">RandomTerm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coefficients</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html#torch_openreml.formula.lme4.DesignInfo" title="torch_openreml.formula.lme4.design.DesignInfo"><span class="pre">DesignInfo</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_levels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/design.html#RandomDesignInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.RandomDesignInfo" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">torch_openreml.formula.lme4.</span></span><span class="sig-name descname"><span class="pre">RandomDesignInfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">term_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">term</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.RandomTerm.html#torch_openreml.formula.lme4.parser_types.RandomTerm" title="torch_openreml.formula.lme4.parser_types.RandomTerm"><span class="pre">RandomTerm</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">coefficients</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html#torch_openreml.formula.lme4.DesignInfo" title="torch_openreml.formula.lme4.design.DesignInfo"><span class="pre">DesignInfo</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_levels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataFrame</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/formula/lme4/design.html#RandomDesignInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.formula.lme4.RandomDesignInfo" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Record which group and coefficient each random-effect column represents.</p>
 <p>For example, suppose <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">+</span> <span class="pre">x</span> <span class="pre">|</span> <span class="pre">site)</span></code> has two sites, A and B.
@@ -421,7 +426,7 @@ Each coefficient uses the group order in <code class="docutils literal notransla
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="torch_openreml.formula.lme4.RandomDesignInfo.term">
-<span class="sig-name descname"><span class="pre">term</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">RandomTerm</span></span><a class="headerlink" href="#torch_openreml.formula.lme4.RandomDesignInfo.term" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">term</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.RandomTerm.html#torch_openreml.formula.lme4.parser_types.RandomTerm" title="torch_openreml.formula.lme4.parser_types.RandomTerm"><span class="pre">RandomTerm</span></a></span><a class="headerlink" href="#torch_openreml.formula.lme4.RandomDesignInfo.term" title="Link to this definition">¶</a></dt>
 <dd><p>Parsed coefficients and grouping columns.</p>
 <div class="jupyter_cell jupyter_container docutils container">
 <div class="cell_input code_cell docutils container">
@@ -430,7 +435,7 @@ Each coefficient uses the group order in <code class="docutils literal notransla
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;gen&#39;,), split=False)
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>RandomTerm(effects=Effects(intercept=True, terms=()), group=(&#39;gen&#39;,), split=False, covariance=None, hom=None)
 </pre></div>
 </div>
 </div>
@@ -647,12 +652,12 @@ Each index is the zero-based position of the matching group in
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../api/reml.html">
+          <a class="next-page" href="torch_openreml.formula.lme4.design.check_data.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Mixed models</div>
+                <div class="title">torch_openreml.formula.lme4.design.check_data</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>

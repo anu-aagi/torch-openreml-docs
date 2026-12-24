@@ -217,9 +217,14 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.formula.lme4.parser_types.Effects.html">torch_openreml.formula.lme4.parser_types.Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.formula.lme4.parser_types.RandomTerm.html">torch_openreml.formula.lme4.parser_types.RandomTerm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.formula.lme4.parser_types.Term.html">torch_openreml.formula.lme4.parser_types.Term</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.formula.lme4.prediction.predict_values.html">torch_openreml.formula.lme4.prediction.predict_values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.formula.lme4.design.check_data.html">torch_openreml.formula.lme4.design.check_data</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -283,12 +288,14 @@
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.post.sed.html">torch_openreml.post.sed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.post.blup.html">torch_openreml.post.blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.post.cov_blup.html">torch_openreml.post.cov_blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.post.var_blup.html">torch_openreml.post.var_blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.post.c_inverse_blocks.html">torch_openreml.post.c_inverse_blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.post.marginal_predict.html">torch_openreml.post.marginal_predict</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.post.marginal_residual.html">torch_openreml.post.marginal_residual</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../generated/torch_openreml.post.predict.html">torch_openreml.post.predict</a></li>
@@ -355,12 +362,14 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span><span class="p">,</span> <span class="n">pi</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">NormalDist</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.formula.lme4.model_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LmerSummary</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.formula.lme4.prediction</span><span class="w"> </span><span class="kn">import</span> <span class="n">predict_values</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.post</span><span class="w"> </span><span class="kn">import</span> <span class="n">sed</span>
 
 
 <div class="viewcode-block" id="FittedLmerModel">
@@ -373,7 +382,7 @@
 <span class="sd">    when changing training data or covariance parameters.</span>
 
 <span class="sd">    Result tables store identifiers in columns and ignore the pandas index.</span>
-<span class="sd">    Fitted values, residuals and predictions return one value column.</span>
+<span class="sd">    By default, fitted values, residuals and predictions return one value column.</span>
 <span class="sd">    Training results follow ``design.row_positions``: if fitting skips the</span>
 <span class="sd">    second of three rows, there are two values, for positions ``0`` and</span>
 <span class="sd">    ``2``.</span>
@@ -413,7 +422,7 @@
 
 <div class="viewcode-block" id="FittedLmerModel.fixef">
 <a class="viewcode-back" href="../../../../generated/torch_openreml.formula.lme4.FittedLmerModel.html#torch_openreml.formula.lme4.FittedLmerModel.fixef">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">fixef</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fixef</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">se</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Return the best linear unbiased estimates (BLUEs) of the fixed effects.</span>
 
 <span class="sd">        For example, in ``y ~ x + (1 | site)`` with numeric ``x``, the</span>
@@ -430,11 +439,15 @@
 <span class="sd">            (\symbf{X}^{\top}\widehat{\symbf{V}}^{-1}\symbf{X})^{-1}</span>
 <span class="sd">            \symbf{X}^{\top}\widehat{\symbf{V}}^{-1}\symbf{y}.</span>
 
+<span class="sd">        Args:</span>
+<span class="sd">            se (bool): Include the standard error of each estimate in</span>
+<span class="sd">                ``Std. Error``, treating fitted covariance parameters as known.</span>
+
 <span class="sd">        Returns:</span>
 <span class="sd">            pandas.DataFrame: One row per estimated coefficient. The</span>
 <span class="sd">            ``Coefficient`` column gives its name and ``Estimate`` gives its</span>
 <span class="sd">            value. Rows follow ``fixed_info.column_names``. See :meth:`summary`</span>
-<span class="sd">            for standard errors.</span>
+<span class="sd">            for t statistics.</span>
 
 <span class="sd">        Example:</span>
 
@@ -446,7 +459,10 @@
 <span class="sd">            fit = lmer(&quot;yield ~ rep + (1 | gen) + (1 | rep:block)&quot;, john_alpha)</span>
 <span class="sd">            fit.fixef()</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;Coefficient&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">fixed_info</span><span class="o">.</span><span class="n">column_names</span><span class="p">,</span> <span class="s2">&quot;Estimate&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_beta</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()})</span></div>
+        <span class="n">fixed</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;Coefficient&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">fixed_info</span><span class="o">.</span><span class="n">column_names</span><span class="p">,</span> <span class="s2">&quot;Estimate&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_beta</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()})</span>
+        <span class="k">if</span> <span class="n">se</span><span class="p">:</span>
+            <span class="n">fixed</span><span class="p">[</span><span class="s2">&quot;Std. Error&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reml</span><span class="o">.</span><span class="n">var_blue</span><span class="p">()</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">fixed</span></div>
 
 
 <div class="viewcode-block" id="FittedLmerModel.vcov">
@@ -490,9 +506,14 @@
         <span class="k">return</span> <span class="n">table</span></div>
 
 
+    <span class="nd">@cached_property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_c_inverse_blocks</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Joint estimation errors, including at a singular random-effect fit.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">reml</span><span class="o">.</span><span class="n">c_inverse_blocks</span><span class="p">()</span>
+
 <div class="viewcode-block" id="FittedLmerModel.ranef">
 <a class="viewcode-back" href="../../../../generated/torch_openreml.formula.lme4.FittedLmerModel.html#torch_openreml.formula.lme4.FittedLmerModel.ranef">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">ranef</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ranef</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">se</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Return the best linear unbiased predictors (BLUPs) of the random effects.</span>
 
 <span class="sd">        For ``y ~ x + (1 | site)``, ``fit.ranef()[&quot;site&quot;]`` gives one</span>
@@ -507,6 +528,11 @@
 <span class="sd">            \widehat{\symbf{u}}_i = \widehat{\symbf{G}}_i</span>
 <span class="sd">            \symbf{Z}_i^{\top}\widehat{\symbf{V}}^{-1}</span>
 <span class="sd">            (\symbf{y} - \symbf{X}\widehat{\boldsymbol{\beta}}).</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            se (bool): Append a ``&lt;coefficient&gt;_se`` column for each BLUP.</span>
+<span class="sd">                These are prediction-error standard deviations, treating</span>
+<span class="sd">                the estimated covariance parameters as known.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            dict: Each grouping expression maps to a pandas DataFrame with</span>
@@ -532,22 +558,31 @@
 <span class="sd">            fit.ranef()[&quot;rep:block&quot;].head()</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">groups</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">offset</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">random_info</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">group</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
                 <span class="n">groups</span><span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">group</span><span class="p">]</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">group_levels</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
             <span class="n">frame</span> <span class="o">=</span> <span class="n">groups</span><span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">group</span><span class="p">]</span>
             <span class="n">values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_blocks</span><span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">term_id</span><span class="p">]</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">se</span><span class="p">:</span>
+                <span class="n">stop</span> <span class="o">=</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">values</span><span class="o">.</span><span class="n">size</span>
+                <span class="n">errors</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_c_inverse_blocks</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()[</span><span class="n">offset</span><span class="p">:</span><span class="n">stop</span><span class="p">]</span><span class="o">.</span><span class="n">clamp_min</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span>
+                <span class="n">errors</span> <span class="o">=</span> <span class="n">errors</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+                <span class="n">offset</span> <span class="o">=</span> <span class="n">stop</span>
             <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">coefficients</span><span class="o">.</span><span class="n">column_names</span><span class="p">):</span>
-                <span class="k">while</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">frame</span><span class="p">:</span>
+                <span class="k">while</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">frame</span> <span class="ow">or</span> <span class="p">(</span><span class="n">se</span> <span class="ow">and</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_se&quot;</span> <span class="ow">in</span> <span class="n">frame</span><span class="p">):</span>
                     <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">term_id</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
                 <span class="n">frame</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">se</span><span class="p">:</span>
+                    <span class="n">frame</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_se&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">errors</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">groups</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_variance_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Build model-scale components once for either public table layout.&quot;&quot;&quot;</span>
+    <span class="nd">@cached_property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_random_effect_covariances</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fitted covariance within one group, in coefficient order.&quot;&quot;&quot;</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reml</span><span class="o">.</span><span class="n">get_free_params</span><span class="p">()</span>
-        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">blocks</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">random_info</span><span class="p">:</span>
             <span class="n">covariance</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">design</span><span class="o">.</span><span class="n">G_terms</span><span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">term_id</span><span class="p">]</span>
             <span class="n">n</span> <span class="o">=</span> <span class="n">covariance</span><span class="o">.</span><span class="n">num_free_params</span>
@@ -557,13 +592,26 @@
                 <span class="n">sigma</span> <span class="o">=</span> <span class="n">covariance</span><span class="o">.</span><span class="n">build_params</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">sigma</span> <span class="o">=</span> <span class="n">covariance</span><span class="o">.</span><span class="n">operands</span><span class="p">[</span><span class="s2">&quot;covariance&quot;</span><span class="p">](</span><span class="n">theta</span><span class="p">)</span>
+            <span class="n">blocks</span><span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">term_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">sigma</span>
+        <span class="k">return</span> <span class="n">blocks</span>
+
+    <span class="nd">@cached_property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_residual_variance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">params</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reml</span><span class="o">.</span><span class="n">get_free_params</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">design</span><span class="o">.</span><span class="n">R</span><span class="o">.</span><span class="n">build_params</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">design</span><span class="o">.</span><span class="n">R</span><span class="o">.</span><span class="n">num_free_params</span><span class="p">:])</span><span class="o">.</span><span class="n">squeeze</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_variance_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">info</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">random_info</span><span class="p">:</span>
+            <span class="n">names</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">coefficients</span><span class="o">.</span><span class="n">column_names</span>
+            <span class="n">sigma</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_random_effect_covariances</span><span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">term_id</span><span class="p">]</span>
             <span class="n">sd</span> <span class="o">=</span> <span class="n">sigma</span><span class="o">.</span><span class="n">diag</span><span class="p">()</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span>
             <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
                 <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">info</span><span class="o">.</span><span class="n">term_id</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">group</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sigma</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">sd</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()))</span>
                 <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">j</span><span class="p">):</span>
                     <span class="n">corr</span> <span class="o">=</span> <span class="n">sigma</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">sd</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">*</span> <span class="n">sd</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
                     <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">info</span><span class="o">.</span><span class="n">term_id</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">group</span><span class="p">,</span> <span class="n">names</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">name</span><span class="p">,</span> <span class="n">sigma</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">corr</span><span class="o">.</span><span class="n">item</span><span class="p">()))</span>
-        <span class="n">residual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">design</span><span class="o">.</span><span class="n">R</span><span class="o">.</span><span class="n">build_params</span><span class="p">(</span><span class="n">params</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+        <span class="n">residual</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_residual_variance</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
         <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;Residual&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">residual</span><span class="p">,</span> <span class="n">residual</span><span class="o">**</span><span class="mf">0.5</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">rows</span>
 
@@ -661,10 +709,8 @@
 
 <span class="sd">            report.fixed_effects</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">fixed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fixef</span><span class="p">()</span>
-        <span class="n">se</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reml</span><span class="o">.</span><span class="n">var_blue</span><span class="p">()</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
-        <span class="n">fixed</span><span class="p">[</span><span class="s2">&quot;Std. Error&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">se</span>
-        <span class="n">fixed</span><span class="p">[</span><span class="s2">&quot;t value&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fixed</span><span class="p">[</span><span class="s2">&quot;Estimate&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">/</span> <span class="n">se</span>
+        <span class="n">fixed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fixef</span><span class="p">(</span><span class="n">se</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">fixed</span><span class="p">[</span><span class="s2">&quot;t value&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fixed</span><span class="p">[</span><span class="s2">&quot;Estimate&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">fixed</span><span class="p">[</span><span class="s2">&quot;Std. Error&quot;</span><span class="p">]</span>
         <span class="n">components</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_variance_rows</span><span class="p">()</span>
         <span class="n">variances</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([(</span><span class="n">g</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">sd</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">sd</span> <span class="ow">in</span> <span class="n">components</span> <span class="k">if</span> <span class="n">b</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Group&quot;</span><span class="p">,</span> <span class="s2">&quot;Name&quot;</span><span class="p">,</span> <span class="s2">&quot;Variance&quot;</span><span class="p">,</span> <span class="s2">&quot;Std. Dev.&quot;</span><span class="p">])</span>
         <span class="n">correlations</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([(</span><span class="n">g</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">corr</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">corr</span> <span class="ow">in</span> <span class="n">components</span> <span class="k">if</span> <span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Group&quot;</span><span class="p">,</span> <span class="s2">&quot;var1&quot;</span><span class="p">,</span> <span class="s2">&quot;var2&quot;</span><span class="p">,</span> <span class="s2">&quot;Correlation&quot;</span><span class="p">])</span>
@@ -763,7 +809,7 @@
 
 <div class="viewcode-block" id="FittedLmerModel.predict">
 <a class="viewcode-back" href="../../../../generated/torch_openreml.formula.lme4.FittedLmerModel.html#torch_openreml.formula.lme4.FittedLmerModel.predict">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">newdata</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">re_form</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow_new_levels</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">return_type</span><span class="o">=</span><span class="s2">&quot;dataframe&quot;</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">newdata</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">re_form</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">allow_new_levels</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">return_type</span><span class="o">=</span><span class="s2">&quot;dataframe&quot;</span><span class="p">,</span> <span class="n">se_fit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">return_cov</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">return_sed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">interval</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">):</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Predict responses for the training data or for new observations.</span>
 
 <span class="sd">        Call ``fit.predict()`` to include all random effects or</span>
@@ -803,9 +849,28 @@
 <span class="sd">                in that block. Known groups in other blocks still contribute.</span>
 <span class="sd">                Unseen predictor categories always raise an error.</span>
 <span class="sd">            return_type (str, optional): ``&quot;dataframe&quot;`` (default) or ``&quot;tensor&quot;``.</span>
+<span class="sd">            se_fit (bool): Include ``std_error`` for the selected mean.</span>
+<span class="sd">            return_cov (bool): Return ``(output, covariance)``. ``covariance``</span>
+<span class="sd">                is the full ``n × n`` prediction-error covariance for the</span>
+<span class="sd">                selected mean, in the same row order. Residual variance is</span>
+<span class="sd">                not included, it enters only the ``interval=&quot;prediction&quot;``</span>
+<span class="sd">                calculation.</span>
+<span class="sd">            return_sed (bool): Return ``(output, sed)``. ``sed`` is the</span>
+<span class="sd">                ``n × n`` matrix of standard errors of pairwise differences</span>
+<span class="sd">                between the selected means, in prediction order. Its diagonal</span>
+<span class="sd">                is zero. Residual variance is not included. When both</span>
+<span class="sd">                ``return_cov`` and ``return_sed`` are true, return</span>
+<span class="sd">                ``(output, covariance, sed)``.</span>
+<span class="sd">            interval (str, optional): ``&quot;confidence&quot;`` gives pointwise normal</span>
+<span class="sd">                limits for the selected mean. ``&quot;prediction&quot;`` adds independent</span>
+<span class="sd">                residual variance for future observations and requires all</span>
+<span class="sd">                random effects. Standard errors and covariance always refer</span>
+<span class="sd">                to the selected mean. Covariance parameters are treated as</span>
+<span class="sd">                known. New groups contribute their prior variance.</span>
+<span class="sd">            level (float): Coverage probability between zero and one.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            pandas.DataFrame or torch.Tensor: The default table gives</span>
+<span class="sd">            pandas.DataFrame or torch.Tensor or tuple: The default table gives</span>
 <span class="sd">            the predicted response in ``predicted``, one row per predicted</span>
 <span class="sd">            observation. Training predictions skip any rows excluded from</span>
 <span class="sd">            the fit and follow the order of :attr:`design.row_positions`.</span>
@@ -813,13 +878,19 @@
 <span class="sd">            With ``return_type=&quot;tensor&quot;``, the result is a vector of</span>
 <span class="sd">            shape ``(n,)`` on the fitted device, with one value per</span>
 <span class="sd">            predicted observation in the same order as the table.</span>
+<span class="sd">            With extra columns the tensor is two-dimensional, in order</span>
+<span class="sd">            ``predicted``, optional ``std_error``, then ``lower`` and ``upper``</span>
+<span class="sd">            for intervals. Each requested covariance or SED matrix is an n by n</span>
+<span class="sd">            DataFrame or tensor, matching the return type. With both</span>
+<span class="sd">            ``return_cov`` and ``return_sed`` the return is</span>
+<span class="sd">            ``(output, covariance, sed)``.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            TypeError: If the input frame, a numeric predictor or the selection</span>
 <span class="sd">                formula has the wrong type.</span>
 <span class="sd">            ValueError: If the selection or return type is invalid, a required</span>
-<span class="sd">                column is absent, a predictor is missing or has a new level,</span>
-<span class="sd">                or a new group occurs with ``allow_new_levels=False``.</span>
+<span class="sd">                column is absent, a predictor is missing or has a new level, or</span>
+<span class="sd">                a new group occurs with ``allow_new_levels=False``.</span>
 
 <span class="sd">        Note:</span>
 <span class="sd">            To add predictions to ``newdata``, use</span>
@@ -844,10 +915,39 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="n">return_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;dataframe&quot;</span><span class="p">,</span> <span class="s2">&quot;tensor&quot;</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;return_type must be &#39;dataframe&#39; or &#39;tensor&#39;&quot;</span><span class="p">)</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">predict_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">newdata</span><span class="p">,</span> <span class="n">re_form</span><span class="p">,</span> <span class="n">allow_new_levels</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">interval</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;confidence&quot;</span><span class="p">,</span> <span class="s2">&quot;prediction&quot;</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;interval must be None, &#39;confidence&#39; or &#39;prediction&#39;&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">interval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">level</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;level must be between 0 and 1&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">interval</span> <span class="o">==</span> <span class="s2">&quot;prediction&quot;</span> <span class="ow">and</span> <span class="n">re_form</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">random_info</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Prediction intervals require all random effects. Use re_form=None.&quot;</span><span class="p">)</span>
+        <span class="n">result</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="n">predict_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">newdata</span><span class="p">,</span> <span class="n">re_form</span><span class="p">,</span> <span class="n">allow_new_levels</span><span class="p">,</span> <span class="n">uncertainty</span><span class="o">=</span><span class="n">se_fit</span> <span class="ow">or</span> <span class="n">return_cov</span> <span class="ow">or</span> <span class="n">return_sed</span> <span class="ow">or</span> <span class="n">interval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="n">full</span><span class="o">=</span><span class="n">return_cov</span> <span class="ow">or</span> <span class="n">return_sed</span><span class="p">)</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;predicted&quot;</span><span class="p">:</span> <span class="n">result</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">se_fit</span> <span class="ow">or</span> <span class="n">interval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">variance</span> <span class="o">=</span> <span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span> <span class="k">if</span> <span class="n">return_cov</span> <span class="ow">or</span> <span class="n">return_sed</span> <span class="k">else</span> <span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="n">clamp_min</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">se_fit</span><span class="p">:</span>
+                <span class="n">columns</span><span class="p">[</span><span class="s2">&quot;std_error&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">variance</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">interval</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">interval</span> <span class="o">==</span> <span class="s2">&quot;prediction&quot;</span><span class="p">:</span>
+                    <span class="n">variance</span> <span class="o">=</span> <span class="n">variance</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_residual_variance</span>
+                <span class="n">half</span> <span class="o">=</span> <span class="o">-</span><span class="n">NormalDist</span><span class="p">()</span><span class="o">.</span><span class="n">inv_cdf</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">level</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">variance</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span>
+                <span class="n">columns</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="n">result</span> <span class="o">-</span> <span class="n">half</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="n">result</span> <span class="o">+</span> <span class="n">half</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">return_type</span> <span class="o">==</span> <span class="s2">&quot;tensor&quot;</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">result</span>
-        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;predicted&quot;</span><span class="p">:</span> <span class="n">result</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()})</span></div>
+            <span class="n">output</span> <span class="o">=</span> <span class="n">result</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">columns</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">pairwise</span> <span class="o">=</span> <span class="n">sed</span><span class="p">(</span><span class="n">error</span><span class="p">)</span> <span class="k">if</span> <span class="n">return_sed</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">output</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">columns</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+            <span class="k">if</span> <span class="n">return_sed</span><span class="p">:</span>
+                <span class="n">pairwise</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">sed</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+            <span class="k">if</span> <span class="n">return_cov</span><span class="p">:</span>
+                <span class="n">error</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">error</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">return_cov</span> <span class="ow">and</span> <span class="n">return_sed</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">output</span><span class="p">,</span> <span class="n">error</span><span class="p">,</span> <span class="n">pairwise</span>
+        <span class="k">if</span> <span class="n">return_cov</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">output</span><span class="p">,</span> <span class="n">error</span>
+        <span class="k">if</span> <span class="n">return_sed</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">output</span><span class="p">,</span> <span class="n">pairwise</span>
+        <span class="k">return</span> <span class="n">output</span></div>
 </div>
 
 </pre></div>
