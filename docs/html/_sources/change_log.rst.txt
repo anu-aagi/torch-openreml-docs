@@ -4,9 +4,30 @@ Changelog
 1.1.1 (2026-12-22)
 ------------------
 
-This release adds an lme4-style formula interface for Gaussian linear mixed
-models and an option to include the Gaussian normalisation constant in
-the restricted log-likelihood.
+The new lme4-style formula interface fits Gaussian linear mixed models
+with structured random-effect covariances and reports uncertainty for
+estimates, predictions and pairwise differences. This release also makes
+the Cholesky parameterisation the default for ``UnconstrainedMatrix`` and
+adds an option to include the Gaussian normalisation constant in the
+restricted log-likelihood.
+
+Breaking changes
+~~~~~~~~~~~~~~~~
+
+* ``UnconstrainedMatrix(n)`` now defaults to ``cholesky=True`` and constructs
+  :math:`V = LL^\top`. Pass ``cholesky=False`` to retain the previous
+  behaviour when reusing parameter values or specifications for individual
+  covariance entries.
+
+  In Cholesky mode, the parameters specify entries of the lower-triangular
+  factor :math:`L`. The default names change from ``sigma^2_i_j`` to ``L_i_j``.
+  The diagonal uses :math:`e^\theta` and entries below it are unconstrained
+  by default. Fixing a parameter fixes the corresponding entry of :math:`L`.
+
+  Cholesky mode supports ``manual_grad()``, ``manual_cholesky()`` and
+  ``manual_inverse()``. Custom transforms must give finite, strictly positive
+  diagonal entries at initialisation. The factor and inverse methods also
+  check the diagonal at evaluation.
 
 New features
 ~~~~~~~~~~~~
@@ -23,6 +44,16 @@ New features
   column names. For numeric ``x``, ``(x | group)`` estimates the covariance
   between the random intercept and slope. ``(x || group)`` fits them
   independently.
+* Random-effect terms can specify a covariance structure explicitly.
+  ``us(x | group)`` fits the same unstructured covariance as ``(x | group)``.
+  ``diag(x | group)`` sets correlations to zero and accepts factor predictors.
+  ``cs(0 + f | group)`` fits a common correlation and ``ar1(0 + f | group)``
+  fits a first-order autoregressive correlation in coefficient order.
+
+  By default, ``diag`` and ``cs`` estimate a separate variance for each
+  coefficient. Use ``hom=TRUE`` to share one variance. For ``ar1``, a shared
+  variance is the default. Use ``ar1(0 + f | group, hom=FALSE)`` to estimate
+  separate variances.
 * ``ModelDesign`` omits rows with missing model variables and records the
   zero-based positions of retained and omitted rows, ignoring the pandas
   index. By default, ``rank_deficient="drop"`` drops linearly dependent
@@ -38,14 +69,31 @@ New features
   per-term BLUPs (``ranef``), variance components (``varcorr``), fitted
   values (``fitted``) and residuals (``residuals``). Its ``summary`` method
   returns an ``LmerSummary`` with fit statistics and convergence diagnostics.
+* ``fixef(se=True)`` reports standard errors of fixed-effect estimates.
+  ``ranef(se=True)`` reports prediction-error standard deviations for the
+  BLUPs. Both treat the estimated covariance parameters as known.
 * ``FittedLmerModel.predict`` preserves the order of new observations,
   including repeated rows. It includes all random effects by default.
   ``re_form="~0"`` selects fixed effects alone and a formula such as
   ``re_form="~(1 | group)"`` selects individual random effects.
 
   Unseen groups raise an error by default. With ``allow_new_levels=True``,
-  their random effects contribute zero. New fixed-effect factor levels
-  still raise an error.
+  their random effects contribute zero to the predicted mean and their
+  prior variance contributes to prediction uncertainty. New fixed-effect
+  factor levels still raise an error.
+* ``FittedLmerModel.predict`` can return standard errors (``se_fit=True``),
+  the prediction-error covariance matrix (``return_cov=True``) and standard
+  errors of pairwise differences (``return_sed=True``). These refer to the
+  selected means and exclude residual variance.
+
+  ``interval="confidence"`` gives pointwise normal intervals for the means.
+  ``interval="prediction"`` adds residual variance for future observations
+  and requires all random effects. Both treat the estimated covariance
+  parameters as known. The coverage level defaults to ``level=0.95``.
+* ``post.sed(cov)`` computes standard errors of pairwise differences from
+  a covariance matrix. ``post.c_inverse_blocks(x, z, g, v)`` computes the
+  four blocks of the inverse mixed-model coefficient matrix from the
+  marginal covariance without inverting the random-effect covariance.
 * ``MixedModelREML.loglik`` and ``post.loglik`` (also exported as
   ``torch_openreml.loglik``) accept ``include_constant=True`` to include
   :math:`-(n-p)\log(2\pi)/2`, where :math:`n` is the number of observations
@@ -56,6 +104,11 @@ New features
 Changes
 ~~~~~~~
 
+* ``MixedModelREML.c_inverse_blocks()`` now falls back to
+  ``post.c_inverse_blocks()`` if the C-form calculation raises
+  ``torch.linalg.LinAlgError``. This allows the blocks to be computed
+  when the random-effect covariance is singular and the marginal
+  calculation remains well defined.
 * ``DummyMatrix`` now builds the indicator matrix directly in PyTorch
   without an intermediate pandas DataFrame. It continues to pair values
   from pandas Series by position, ignoring index labels.
@@ -86,6 +139,14 @@ Testing
   parsing, design matrices, fitting and prediction. The fitting tests
   compare the ``john_alpha`` and random-slope fits with lme4 reference
   values.
+* Added tests for structured covariance terms, shared and separate
+  variances, prediction uncertainty for new groups, intervals and
+  standard errors of pairwise differences.
+* Tested the marginal calculation of inverse coefficient matrix blocks
+  and the fallback from the C-form calculation.
+* Checked the analytical derivatives of ``UnconstrainedMatrix`` in Cholesky
+  mode against automatic differentiation and compared the factor and
+  inverse with PyTorch results.
 * Extended the ``MixedModelREML``, ``CForm``, ``Marginal`` and ``post`` tests
   to check the Gaussian normalisation constant.
 * Added a ``DummyMatrix`` test for pandas Series with mismatched indexes.

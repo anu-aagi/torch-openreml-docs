@@ -23,3 +23,10 @@ mat(free_params)
 
 mat.grad(free_params)
 
+
+# In[4]:
+
+
+direct = UnconstrainedMatrix(3, cholesky=False)
+direct(free_params)
+

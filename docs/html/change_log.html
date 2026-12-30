@@ -218,9 +218,14 @@
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.formula.lme4.parser_types.Effects.html">torch_openreml.formula.lme4.parser_types.Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.formula.lme4.parser_types.RandomTerm.html">torch_openreml.formula.lme4.parser_types.RandomTerm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.formula.lme4.parser_types.Term.html">torch_openreml.formula.lme4.parser_types.Term</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.formula.lme4.prediction.predict_values.html">torch_openreml.formula.lme4.prediction.predict_values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.formula.lme4.design.check_data.html">torch_openreml.formula.lme4.design.check_data</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -284,12 +289,14 @@
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.post.sed.html">torch_openreml.post.sed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.post.blup.html">torch_openreml.post.blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.post.cov_blup.html">torch_openreml.post.cov_blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.post.var_blup.html">torch_openreml.post.var_blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.post.c_inverse_blocks.html">torch_openreml.post.c_inverse_blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.post.marginal_predict.html">torch_openreml.post.marginal_predict</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.post.marginal_residual.html">torch_openreml.post.marginal_residual</a></li>
 <li class="toctree-l3"><a class="reference internal" href="generated/torch_openreml.post.predict.html">torch_openreml.post.predict</a></li>
@@ -356,9 +363,30 @@
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
 <section id="id1">
 <h2>1.1.1 (2026-12-22)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<p>This release adds an lme4-style formula interface for Gaussian linear mixed
-models and an option to include the Gaussian normalisation constant in
-the restricted log-likelihood.</p>
+<p>The new lme4-style formula interface fits Gaussian linear mixed models
+with structured random-effect covariances and reports uncertainty for
+estimates, predictions and pairwise differences. This release also makes
+the Cholesky parameterisation the default for <code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix</span></code> and
+adds an option to include the Gaussian normalisation constant in the
+restricted log-likelihood.</p>
+<section id="breaking-changes">
+<h3>Breaking changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix(n)</span></code> now defaults to <code class="docutils literal notranslate"><span class="pre">cholesky=True</span></code> and constructs
+<span class="math notranslate nohighlight">\(V = LL^\top\)</span>. Pass <code class="docutils literal notranslate"><span class="pre">cholesky=False</span></code> to retain the previous
+behaviour when reusing parameter values or specifications for individual
+covariance entries.</p>
+<p>In Cholesky mode, the parameters specify entries of the lower-triangular
+factor <span class="math notranslate nohighlight">\(L\)</span>. The default names change from <code class="docutils literal notranslate"><span class="pre">sigma^2_i_j</span></code> to <code class="docutils literal notranslate"><span class="pre">L_i_j</span></code>.
+The diagonal uses <span class="math notranslate nohighlight">\(e^\theta\)</span> and entries below it are unconstrained
+by default. Fixing a parameter fixes the corresponding entry of <span class="math notranslate nohighlight">\(L\)</span>.</p>
+<p>Cholesky mode supports <code class="docutils literal notranslate"><span class="pre">manual_grad()</span></code>, <code class="docutils literal notranslate"><span class="pre">manual_cholesky()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">manual_inverse()</span></code>. Custom transforms must give finite, strictly positive
+diagonal entries at initialisation. The factor and inverse methods also
+check the diagonal at evaluation.</p>
+</li>
+</ul>
+</section>
 <section id="new-features">
 <h3>New features<a class="headerlink" href="#new-features" title="Link to this heading">¶</a></h3>
 <ul>
@@ -374,6 +402,16 @@ on the CPU.</p></li>
 column names. For numeric <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">(x</span> <span class="pre">|</span> <span class="pre">group)</span></code> estimates the covariance
 between the random intercept and slope. <code class="docutils literal notranslate"><span class="pre">(x</span> <span class="pre">||</span> <span class="pre">group)</span></code> fits them
 independently.</p></li>
+<li><p>Random-effect terms can specify a covariance structure explicitly.
+<code class="docutils literal notranslate"><span class="pre">us(x</span> <span class="pre">|</span> <span class="pre">group)</span></code> fits the same unstructured covariance as <code class="docutils literal notranslate"><span class="pre">(x</span> <span class="pre">|</span> <span class="pre">group)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">diag(x</span> <span class="pre">|</span> <span class="pre">group)</span></code> sets correlations to zero and accepts factor predictors.
+<code class="docutils literal notranslate"><span class="pre">cs(0</span> <span class="pre">+</span> <span class="pre">f</span> <span class="pre">|</span> <span class="pre">group)</span></code> fits a common correlation and <code class="docutils literal notranslate"><span class="pre">ar1(0</span> <span class="pre">+</span> <span class="pre">f</span> <span class="pre">|</span> <span class="pre">group)</span></code>
+fits a first-order autoregressive correlation in coefficient order.</p>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">diag</span></code> and <code class="docutils literal notranslate"><span class="pre">cs</span></code> estimate a separate variance for each
+coefficient. Use <code class="docutils literal notranslate"><span class="pre">hom=TRUE</span></code> to share one variance. For <code class="docutils literal notranslate"><span class="pre">ar1</span></code>, a shared
+variance is the default. Use <code class="docutils literal notranslate"><span class="pre">ar1(0</span> <span class="pre">+</span> <span class="pre">f</span> <span class="pre">|</span> <span class="pre">group,</span> <span class="pre">hom=FALSE)</span></code> to estimate
+separate variances.</p>
+</li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ModelDesign</span></code> omits rows with missing model variables and records the
 zero-based positions of retained and omitted rows, ignoring the pandas
 index. By default, <code class="docutils literal notranslate"><span class="pre">rank_deficient=&quot;drop&quot;</span></code> drops linearly dependent
@@ -389,14 +427,31 @@ fixed-effect estimates (<code class="docutils literal notranslate"><span class="
 per-term BLUPs (<code class="docutils literal notranslate"><span class="pre">ranef</span></code>), variance components (<code class="docutils literal notranslate"><span class="pre">varcorr</span></code>), fitted
 values (<code class="docutils literal notranslate"><span class="pre">fitted</span></code>) and residuals (<code class="docutils literal notranslate"><span class="pre">residuals</span></code>). Its <code class="docutils literal notranslate"><span class="pre">summary</span></code> method
 returns an <code class="docutils literal notranslate"><span class="pre">LmerSummary</span></code> with fit statistics and convergence diagnostics.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fixef(se=True)</span></code> reports standard errors of fixed-effect estimates.
+<code class="docutils literal notranslate"><span class="pre">ranef(se=True)</span></code> reports prediction-error standard deviations for the
+BLUPs. Both treat the estimated covariance parameters as known.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">FittedLmerModel.predict</span></code> preserves the order of new observations,
 including repeated rows. It includes all random effects by default.
 <code class="docutils literal notranslate"><span class="pre">re_form=&quot;~0&quot;</span></code> selects fixed effects alone and a formula such as
 <code class="docutils literal notranslate"><span class="pre">re_form=&quot;~(1</span> <span class="pre">|</span> <span class="pre">group)&quot;</span></code> selects individual random effects.</p>
 <p>Unseen groups raise an error by default. With <code class="docutils literal notranslate"><span class="pre">allow_new_levels=True</span></code>,
-their random effects contribute zero. New fixed-effect factor levels
-still raise an error.</p>
+their random effects contribute zero to the predicted mean and their
+prior variance contributes to prediction uncertainty. New fixed-effect
+factor levels still raise an error.</p>
 </li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FittedLmerModel.predict</span></code> can return standard errors (<code class="docutils literal notranslate"><span class="pre">se_fit=True</span></code>),
+the prediction-error covariance matrix (<code class="docutils literal notranslate"><span class="pre">return_cov=True</span></code>) and standard
+errors of pairwise differences (<code class="docutils literal notranslate"><span class="pre">return_sed=True</span></code>). These refer to the
+selected means and exclude residual variance.</p>
+<p><code class="docutils literal notranslate"><span class="pre">interval=&quot;confidence&quot;</span></code> gives pointwise normal intervals for the means.
+<code class="docutils literal notranslate"><span class="pre">interval=&quot;prediction&quot;</span></code> adds residual variance for future observations
+and requires all random effects. Both treat the estimated covariance
+parameters as known. The coverage level defaults to <code class="docutils literal notranslate"><span class="pre">level=0.95</span></code>.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">post.sed(cov)</span></code> computes standard errors of pairwise differences from
+a covariance matrix. <code class="docutils literal notranslate"><span class="pre">post.c_inverse_blocks(x,</span> <span class="pre">z,</span> <span class="pre">g,</span> <span class="pre">v)</span></code> computes the
+four blocks of the inverse mixed-model coefficient matrix from the
+marginal covariance without inverting the random-effect covariance.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MixedModelREML.loglik</span></code> and <code class="docutils literal notranslate"><span class="pre">post.loglik</span></code> (also exported as
 <code class="docutils literal notranslate"><span class="pre">torch_openreml.loglik</span></code>) accept <code class="docutils literal notranslate"><span class="pre">include_constant=True</span></code> to include
 <span class="math notranslate nohighlight">\(-(n-p)\log(2\pi)/2\)</span>, where <span class="math notranslate nohighlight">\(n\)</span> is the number of observations
@@ -408,6 +463,11 @@ The default remains <code class="docutils literal notranslate"><span class="pre"
 <section id="changes">
 <h3>Changes<a class="headerlink" href="#changes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MixedModelREML.c_inverse_blocks()</span></code> now falls back to
+<code class="docutils literal notranslate"><span class="pre">post.c_inverse_blocks()</span></code> if the C-form calculation raises
+<code class="docutils literal notranslate"><span class="pre">torch.linalg.LinAlgError</span></code>. This allows the blocks to be computed
+when the random-effect covariance is singular and the marginal
+calculation remains well defined.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">DummyMatrix</span></code> now builds the indicator matrix directly in PyTorch
 without an intermediate pandas DataFrame. It continues to pair values
 from pandas Series by position, ignoring index labels.</p></li>
@@ -441,6 +501,14 @@ matrix-based vignettes.</p></li>
 parsing, design matrices, fitting and prediction. The fitting tests
 compare the <code class="docutils literal notranslate"><span class="pre">john_alpha</span></code> and random-slope fits with lme4 reference
 values.</p></li>
+<li><p>Added tests for structured covariance terms, shared and separate
+variances, prediction uncertainty for new groups, intervals and
+standard errors of pairwise differences.</p></li>
+<li><p>Tested the marginal calculation of inverse coefficient matrix blocks
+and the fallback from the C-form calculation.</p></li>
+<li><p>Checked the analytical derivatives of <code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix</span></code> in Cholesky
+mode against automatic differentiation and compared the factor and
+inverse with PyTorch results.</p></li>
 <li><p>Extended the <code class="docutils literal notranslate"><span class="pre">MixedModelREML</span></code>, <code class="docutils literal notranslate"><span class="pre">CForm</span></code>, <code class="docutils literal notranslate"><span class="pre">Marginal</span></code> and <code class="docutils literal notranslate"><span class="pre">post</span></code> tests
 to check the Gaussian normalisation constant.</p></li>
 <li><p>Added a <code class="docutils literal notranslate"><span class="pre">DummyMatrix</span></code> test for pandas Series with mismatched indexes.</p></li>
@@ -582,8 +650,8 @@ short-circuiting, the residual ridge and manual-Cholesky selection.</p></li>
 It establishes <code class="docutils literal notranslate"><span class="pre">MixedModelREML</span></code> and the numerical methods in <code class="docutils literal notranslate"><span class="pre">methods</span></code>
 as the stable interface. Subsequent releases in the same major version
 will maintain backward compatibility.</p>
-<section id="breaking-changes">
-<h3>Breaking changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">¶</a></h3>
+<section id="id8">
+<h3>Breaking changes<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">MarginalREML</span></code> and <code class="docutils literal notranslate"><span class="pre">torch_openreml.marginal_reml</span></code> have been removed.
 Migrate to <a class="reference internal" href="generated/torch_openreml.MixedModelREML.html#torch_openreml.MixedModelREML" title="torch_openreml.mixed_model_reml.MixedModelREML"><code class="xref py py-class docutils literal notranslate"><span class="pre">MixedModelREML</span></code></a>.
@@ -600,8 +668,8 @@ gives the evaluated matrix and <code class="docutils literal notranslate"><span 
 parameters passed to each node.</p></li>
 </ul>
 </section>
-<section id="id8">
-<h3>Changes<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<section id="id9">
+<h3>Changes<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Matrix.set_param_specs</span></code> distributes each field it is given: a single value
 is broadcast to every resolved specification, while a sequence holding one
@@ -636,8 +704,8 @@ under <code class="docutils literal notranslate"><span class="pre">&quot;method&
 return the method with their numerical result.</p></li>
 </ul>
 </section>
-<section id="id9">
-<h3>New features<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<section id="id10">
+<h3>New features<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">MixedModelREML</span></code>, the new frontend for linear mixed models. Each
 random-effect term is a <code class="docutils literal notranslate"><span class="pre">(design,</span> <span class="pre">covariance)</span></code> pair; <code class="docutils literal notranslate"><span class="pre">R=</span></code> supplies the
@@ -736,8 +804,8 @@ keywords, defaulting to the PyTorch defaults, and emits no warning, since it
 cannot tell a dropped reference from an unseen level.</p></li>
 </ul>
 </section>
-<section id="id10">
-<h3>Bug fixes<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<section id="id11">
+<h3>Bug fixes<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">post.blue</span></code>, <code class="docutils literal notranslate"><span class="pre">post.blup</span></code> and <code class="docutils literal notranslate"><span class="pre">post.predict</span></code> now keep at least one
 dimension: they end in <code class="docutils literal notranslate"><span class="pre">.squeeze(-1)</span></code> instead of <code class="docutils literal notranslate"><span class="pre">.squeeze()</span></code>, so a
@@ -772,8 +840,8 @@ masked <code class="docutils literal notranslate"><span class="pre">IndexError</
 assignment.</p></li>
 </ul>
 </section>
-<section id="id11">
-<h3>Documentation<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<section id="id12">
+<h3>Documentation<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Updated the API, README, R-user guide and examples for <code class="docutils literal notranslate"><span class="pre">MixedModelREML</span></code>,
 the <code class="docutils literal notranslate"><span class="pre">methods</span></code> backends, <code class="docutils literal notranslate"><span class="pre">manual_inverse</span></code> and the path-keyed <code class="docutils literal notranslate"><span class="pre">tree</span></code>
@@ -801,8 +869,8 @@ states that <code class="docutils literal notranslate"><span class="pre">require
 added before factorising <code class="docutils literal notranslate"><span class="pre">V</span></code>; the behaviour itself is unchanged.</p></li>
 </ul>
 </section>
-<section id="id12">
-<h3>Testing<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<section id="id13">
+<h3>Testing<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added <code class="docutils literal notranslate"><span class="pre">tests/test_mixed_model_reml.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tests/methods/test_cform.py</span></code> and
 <code class="docutils literal notranslate"><span class="pre">tests/methods/test_marginal.py</span></code>, with matching planning documents, for the
@@ -830,8 +898,8 @@ tree rather than only <code class="docutils literal notranslate"><span class="pr
 </section>
 <section id="alpha-2026-10-05">
 <h2>0.4.0-alpha (2026-10-05)<a class="headerlink" href="#alpha-2026-10-05" title="Link to this heading">¶</a></h2>
-<section id="id13">
-<h3>Breaking changes<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<section id="id14">
+<h3>Breaking changes<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">simple_param_specs</span></code> and <code class="docutils literal notranslate"><span class="pre">SimpleMatrix</span></code> now take their default as a 1D
 tensor of shape <code class="docutils literal notranslate"><span class="pre">(1,)</span></code>. A default passed as a float raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>,
@@ -841,8 +909,8 @@ path syntax of <code class="docutils literal notranslate"><span class="pre">set_
 in an operator follow the same rule.</p></li>
 </ul>
 </section>
-<section id="id14">
-<h3>New features<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<section id="id15">
+<h3>New features<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>New operators: <code class="docutils literal notranslate"><span class="pre">Product</span></code>, the matrix product <span class="math notranslate nohighlight">\(V = A B\)</span> of exactly
 two operands; <code class="docutils literal notranslate"><span class="pre">Transpose</span></code>, <span class="math notranslate nohighlight">\(V = A^\top\)</span>; <code class="docutils literal notranslate"><span class="pre">Stack</span></code>, binding two or
@@ -864,24 +932,24 @@ stored while caching was on cannot come back when it is turned on again.
 <code class="docutils literal notranslate"><span class="pre">Adapter</span></code> into its adaptee, so one call covers a whole composite.</p></li>
 </ul>
 </section>
-<section id="id15">
-<h3>Changes<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+<section id="id16">
+<h3>Changes<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">MarginalREML.ai_step</span></code> now resolves the dtype and device from <code class="docutils literal notranslate"><span class="pre">theta</span></code>
 alone and converts <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> to them, rather than resolving a common
 dtype and device from the three.</p></li>
 </ul>
 </section>
-<section id="id16">
-<h3>Documentation<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<section id="id17">
+<h3>Documentation<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added API reference pages for <code class="docutils literal notranslate"><span class="pre">Product</span></code>, <code class="docutils literal notranslate"><span class="pre">Transpose</span></code>, <code class="docutils literal notranslate"><span class="pre">Stack</span></code> and
 <code class="docutils literal notranslate"><span class="pre">Inverse</span></code>, listed them on the operators page, and regenerated the
 per-class pages.</p></li>
 </ul>
 </section>
-<section id="id17">
-<h3>Testing<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
+<section id="id18">
+<h3>Testing<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added test modules and planning documents for <code class="docutils literal notranslate"><span class="pre">Product</span></code>, <code class="docutils literal notranslate"><span class="pre">Transpose</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Stack</span></code> and <code class="docutils literal notranslate"><span class="pre">Inverse</span></code>.</p></li>
@@ -890,8 +958,8 @@ per-class pages.</p></li>
 </section>
 <section id="alpha-2026-09-20">
 <h2>0.3.0-alpha (2026-09-20)<a class="headerlink" href="#alpha-2026-09-20" title="Link to this heading">¶</a></h2>
-<section id="id18">
-<h3>Breaking changes<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+<section id="id19">
+<h3>Breaking changes<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">IdentityMatrix</span></code> and <code class="docutils literal notranslate"><span class="pre">DummyMatrix</span></code> no longer accept <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and
 <code class="docutils literal notranslate"><span class="pre">device</span></code> arguments. Both follow the dtype and the device of their input
@@ -903,8 +971,8 @@ Where the operands’ own defaults disagree and no input parameters override
 them, a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> is raised instead of <code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> silently promoting.</p></li>
 </ul>
 </section>
-<section id="id19">
-<h3>New features<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
+<section id="id20">
+<h3>New features<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Operator.call_tree</span></code>, a debugging view of a composite. It returns two
 dictionaries over one key set, keyed by the path to each node — the operand
@@ -922,8 +990,8 @@ joining the path to a name gives the name the composite exposes in
 be resolved from the current parameters.</p></li>
 </ul>
 </section>
-<section id="id20">
-<h3>Changes<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
+<section id="id21">
+<h3>Changes<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The dtype and device of a composite are resolved once for the whole
 structure: the input parameters first, then the free-parameter defaults of
@@ -942,8 +1010,8 @@ already cached.</p></li>
 the free, untransformed parameters.</p></li>
 </ul>
 </section>
-<section id="id21">
-<h3>Bug fixes<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
+<section id="id22">
+<h3>Bug fixes<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed silent dtype promotion in the operators, where <code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> would
 promote the results of the operands.</p></li>
@@ -960,8 +1028,8 @@ raises even there.</p></li>
 are sized by the number of free parameters.</p></li>
 </ul>
 </section>
-<section id="id22">
-<h3>Documentation<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h3>
+<section id="id23">
+<h3>Documentation<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Regenerated and extended the API reference, adding pages for <code class="docutils literal notranslate"><span class="pre">Adapter</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Augment</span></code>, <code class="docutils literal notranslate"><span class="pre">Gram</span></code> and the post-estimation functions.</p></li>
@@ -969,8 +1037,8 @@ are sized by the number of free parameters.</p></li>
 of <code class="docutils literal notranslate"><span class="pre">call_tree</span></code> and <code class="docutils literal notranslate"><span class="pre">grad_tree</span></code>.</p></li>
 </ul>
 </section>
-<section id="id23">
-<h3>Testing<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
+<section id="id24">
+<h3>Testing<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added test modules for the adapter and for <code class="docutils literal notranslate"><span class="pre">Augment</span></code>, and extended the
 operator, matrix, identity, dummy and scalar matrix suites to cover the dtype
@@ -983,8 +1051,8 @@ recording what must be covered and the risks worth testing.</p></li>
 </section>
 <section id="alpha-2026-09-15">
 <h2>0.2.0-alpha (2026-09-15)<a class="headerlink" href="#alpha-2026-09-15" title="Link to this heading">¶</a></h2>
-<section id="id24">
-<h3>Breaking changes<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
+<section id="id25">
+<h3>Breaking changes<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Renamed the <code class="docutils literal notranslate"><span class="pre">REML</span></code> estimator to <code class="docutils literal notranslate"><span class="pre">MarginalREML</span></code>. The module
 <code class="docutils literal notranslate"><span class="pre">torch_openreml.reml</span></code> is now <code class="docutils literal notranslate"><span class="pre">torch_openreml.marginal_reml</span></code>, and
@@ -1015,8 +1083,8 @@ convenience methods.</p></li>
 handled by <code class="docutils literal notranslate"><span class="pre">DummyMatrix</span></code>.</p></li>
 </ul>
 </section>
-<section id="id25">
-<h3>New features<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
+<section id="id26">
+<h3>New features<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>New covariance matrices: <code class="docutils literal notranslate"><span class="pre">EqualEntryMatrix</span></code>, <code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix</span></code>,
 <code class="docutils literal notranslate"><span class="pre">LowerTriangularMatrix</span></code> and <code class="docutils literal notranslate"><span class="pre">SimpleMatrix</span></code>.</p></li>
@@ -1041,8 +1109,8 @@ attribute, together with <code class="docutils literal notranslate"><span class=
 <li><p>The package now exposes <code class="docutils literal notranslate"><span class="pre">__version__</span></code>.</p></li>
 </ul>
 </section>
-<section id="id26">
-<h3>Changes<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h3>
+<section id="id27">
+<h3>Changes<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The default Jacobian method for automatic differentiation is now
 <code class="docutils literal notranslate"><span class="pre">&quot;jacfwd&quot;</span></code>, which avoids the memory blow-up that <code class="docutils literal notranslate"><span class="pre">&quot;jacrev&quot;</span></code> suffers as
@@ -1056,8 +1124,8 @@ contain no observations.</p></li>
 for <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">1</span></code>.</p></li>
 </ul>
 </section>
-<section id="id27">
-<h3>Bug fixes<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h3>
+<section id="id28">
+<h3>Bug fixes<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Fixed incorrect gradient computation in <code class="docutils literal notranslate"><span class="pre">DiagonalMatrix</span></code>, including the
 gradient masking and the selection of the manual gradient for all parameters.</p></li>
@@ -1070,8 +1138,8 @@ intermediates reset correctly during automatic differentiation.</p></li>
 <code class="docutils literal notranslate"><span class="pre">free_params</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 </ul>
 </section>
-<section id="id28">
-<h3>Documentation<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h3>
+<section id="id29">
+<h3>Documentation<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added this changelog, a vignette on marginal REML, and a guide for using
 <code class="docutils literal notranslate"><span class="pre">torch-openreml</span></code> from R via <code class="docutils literal notranslate"><span class="pre">reticulate</span></code>.</p></li>
@@ -1081,8 +1149,8 @@ functions and the new matrices and operators.</p></li>
 instructions.</p></li>
 </ul>
 </section>
-<section id="id29">
-<h3>Testing<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h3>
+<section id="id30">
+<h3>Testing<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added a pytest suite under <code class="docutils literal notranslate"><span class="pre">tests/covariance</span></code> covering the matrices, the
 operators, the transforms, <code class="docutils literal notranslate"><span class="pre">utils</span></code> and the example data, and registered it
@@ -1154,6 +1222,7 @@ as the default test path in <code class="docutils literal notranslate"><span cla
             <ul>
 <li><a class="reference internal" href="#">Changelog</a><ul>
 <li><a class="reference internal" href="#id1">1.1.1 (2026-12-22)</a><ul>
+<li><a class="reference internal" href="#breaking-changes">Breaking changes</a></li>
 <li><a class="reference internal" href="#new-features">New features</a></li>
 <li><a class="reference internal" href="#changes">Changes</a></li>
 <li><a class="reference internal" href="#bug-fixes">Bug fixes</a></li>
@@ -1169,38 +1238,38 @@ as the default test path in <code class="docutils literal notranslate"><span cla
 </ul>
 </li>
 <li><a class="reference internal" href="#id7">1.0.0 (2026-11-20)</a><ul>
-<li><a class="reference internal" href="#breaking-changes">Breaking changes</a></li>
-<li><a class="reference internal" href="#id8">Changes</a></li>
-<li><a class="reference internal" href="#id9">New features</a></li>
-<li><a class="reference internal" href="#id10">Bug fixes</a></li>
-<li><a class="reference internal" href="#id11">Documentation</a></li>
-<li><a class="reference internal" href="#id12">Testing</a></li>
+<li><a class="reference internal" href="#id8">Breaking changes</a></li>
+<li><a class="reference internal" href="#id9">Changes</a></li>
+<li><a class="reference internal" href="#id10">New features</a></li>
+<li><a class="reference internal" href="#id11">Bug fixes</a></li>
+<li><a class="reference internal" href="#id12">Documentation</a></li>
+<li><a class="reference internal" href="#id13">Testing</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#alpha-2026-10-05">0.4.0-alpha (2026-10-05)</a><ul>
-<li><a class="reference internal" href="#id13">Breaking changes</a></li>
-<li><a class="reference internal" href="#id14">New features</a></li>
-<li><a class="reference internal" href="#id15">Changes</a></li>
-<li><a class="reference internal" href="#id16">Documentation</a></li>
-<li><a class="reference internal" href="#id17">Testing</a></li>
+<li><a class="reference internal" href="#id14">Breaking changes</a></li>
+<li><a class="reference internal" href="#id15">New features</a></li>
+<li><a class="reference internal" href="#id16">Changes</a></li>
+<li><a class="reference internal" href="#id17">Documentation</a></li>
+<li><a class="reference internal" href="#id18">Testing</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#alpha-2026-09-20">0.3.0-alpha (2026-09-20)</a><ul>
-<li><a class="reference internal" href="#id18">Breaking changes</a></li>
-<li><a class="reference internal" href="#id19">New features</a></li>
-<li><a class="reference internal" href="#id20">Changes</a></li>
-<li><a class="reference internal" href="#id21">Bug fixes</a></li>
-<li><a class="reference internal" href="#id22">Documentation</a></li>
-<li><a class="reference internal" href="#id23">Testing</a></li>
+<li><a class="reference internal" href="#id19">Breaking changes</a></li>
+<li><a class="reference internal" href="#id20">New features</a></li>
+<li><a class="reference internal" href="#id21">Changes</a></li>
+<li><a class="reference internal" href="#id22">Bug fixes</a></li>
+<li><a class="reference internal" href="#id23">Documentation</a></li>
+<li><a class="reference internal" href="#id24">Testing</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#alpha-2026-09-15">0.2.0-alpha (2026-09-15)</a><ul>
-<li><a class="reference internal" href="#id24">Breaking changes</a></li>
-<li><a class="reference internal" href="#id25">New features</a></li>
-<li><a class="reference internal" href="#id26">Changes</a></li>
-<li><a class="reference internal" href="#id27">Bug fixes</a></li>
-<li><a class="reference internal" href="#id28">Documentation</a></li>
-<li><a class="reference internal" href="#id29">Testing</a></li>
+<li><a class="reference internal" href="#id25">Breaking changes</a></li>
+<li><a class="reference internal" href="#id26">New features</a></li>
+<li><a class="reference internal" href="#id27">Changes</a></li>
+<li><a class="reference internal" href="#id28">Bug fixes</a></li>
+<li><a class="reference internal" href="#id29">Documentation</a></li>
+<li><a class="reference internal" href="#id30">Testing</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#alpha-2026-05-08">0.1.0-alpha (2026-05-08)</a></li>

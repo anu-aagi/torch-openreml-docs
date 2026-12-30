@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/jupyter-sphinx.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=56b1aa1a" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=d920c7fa" />
     
     
 
@@ -217,9 +217,14 @@
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.formula.lme4.parser_types.Effects.html">torch_openreml.formula.lme4.parser_types.Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.formula.lme4.parser_types.RandomTerm.html">torch_openreml.formula.lme4.parser_types.RandomTerm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.formula.lme4.parser_types.Term.html">torch_openreml.formula.lme4.parser_types.Term</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.formula.lme4.prediction.predict_values.html">torch_openreml.formula.lme4.prediction.predict_values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.formula.lme4.design.check_data.html">torch_openreml.formula.lme4.design.check_data</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -283,12 +288,14 @@
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../../../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.post.sed.html">torch_openreml.post.sed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.post.blup.html">torch_openreml.post.blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.post.cov_blup.html">torch_openreml.post.cov_blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.post.var_blup.html">torch_openreml.post.var_blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.post.c_inverse_blocks.html">torch_openreml.post.c_inverse_blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.post.marginal_predict.html">torch_openreml.post.marginal_predict</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.post.marginal_residual.html">torch_openreml.post.marginal_residual</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../generated/torch_openreml.post.predict.html">torch_openreml.post.predict</a></li>
@@ -343,61 +350,47 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for torch_openreml.covariance.unconstrained_matrix</h1><div class="highlight"><pre>
 <span></span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">Unconstrained symmetric covariance matrix.</span>
+<span class="sd">Unstructured covariance matrix.</span>
 
-<span class="sd">This module provides a full symmetric covariance matrix parameterised by</span>
-<span class="sd">its lower-triangular entries, for use in linear mixed-effects models.</span>
-
-<span class="sd">Diagonal entries are transformed to positive values, while off-diagonal</span>
-<span class="sd">entries are unconstrained. The resulting matrix is symmetric but not</span>
-<span class="sd">guaranteed to be positive definite.</span>
+<span class="sd">This module provides an unstructured covariance matrix for use in linear</span>
+<span class="sd">mixed-effects models. The parameters specify the lower-triangular entries</span>
+<span class="sd">of the covariance matrix or its Cholesky factor.</span>
 
 <span class="sd">Classes:</span>
 <span class="sd">    UnconstrainedMatrix:</span>
-<span class="sd">        A symmetric matrix :math:`\\symbf{V}` built from its lower-triangular</span>
-<span class="sd">        entries :math:`(L_{ij})_{j \\le i}` with :math:`\\symbf{V} = \\symbf{L} + \\symbf{L}^\\top - \\mathrm{diag}(\\symbf{L})`.</span>
+<span class="sd">        A symmetric matrix :math:`V` constructed directly or as</span>
+<span class="sd">        :math:`V = LL^\\top` with ``cholesky=True``.</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformExpPow2</span><span class="p">,</span> <span class="n">TransformIdentity</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_openreml.covariance.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformExp</span><span class="p">,</span> <span class="n">TransformExpPow2</span><span class="p">,</span> <span class="n">TransformIdentity</span>
 
 
 <div class="viewcode-block" id="UnconstrainedMatrix">
 <a class="viewcode-back" href="../../../generated/torch_openreml.covariance.UnconstrainedMatrix.html#torch_openreml.covariance.UnconstrainedMatrix">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">UnconstrainedMatrix</span><span class="p">(</span><span class="n">Matrix</span><span class="p">):</span>
 <span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Build a symmetric matrix from its diagonal and lower triangle.</span>
+<span class="sd">    Build a symmetric matrix from lower-triangular parameters in row order.</span>
 
-<span class="sd">    The matrix is built from the lower triangle (including the diagonal),</span>
-<span class="sd">    then mirrored to the upper triangle to ensure symmetry:</span>
+<span class="sd">    By default, the transformed entries fill a lower-triangular factor</span>
+<span class="sd">    :math:`L` and the covariance is :math:`V = LL^\top`. The default</span>
+<span class="sd">    diagonal transform is :math:`e^\theta`, giving a positive-definite</span>
+<span class="sd">    covariance. Fixing a parameter fixes an entry of the factor in this mode.</span>
 
-<span class="sd">    .. math::</span>
-<span class="sd">        \symbf{V}_{ij} = \begin{cases}</span>
-<span class="sd">            \theta_{ij} &amp; i \ge j \\</span>
-<span class="sd">            \theta_{ji} &amp; i &lt; j</span>
-<span class="sd">        \end{cases}</span>
+<span class="sd">    With ``cholesky=False``, the transformed entries fill the lower triangle</span>
+<span class="sd">    of the covariance matrix and are mirrored above the diagonal. The default</span>
+<span class="sd">    diagonal transform is :math:`e^{2\theta}`. Positive marginal variances</span>
+<span class="sd">    alone do not guarantee positive definiteness.</span>
 
-<span class="sd">    Diagonal entries (:math:`i = j`) are transformed to positive values via</span>
-<span class="sd">    :class:`~torch_openreml.covariance.transform.TransformExpPow2` by default.</span>
-<span class="sd">    Off-diagonal entries (:math:`i &gt; j`) are unconstrained and use</span>
-<span class="sd">    :class:`~torch_openreml.covariance.transform.TransformIdentity`.</span>
-
-<span class="sd">    Note:</span>
-<span class="sd">        This parameterisation ensures symmetry but does **not** guarantee</span>
-<span class="sd">        positive definiteness. For a positive-definite covariance matrix,</span>
-<span class="sd">        consider a Cholesky-based parameterisation.</span>
+<span class="sd">    Both modes use identity transforms below the diagonal and start at</span>
+<span class="sd">    the identity matrix by default.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">param_specs</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">param_specs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">cholesky</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Initialize an unconstrained symmetric matrix of size ``n x n``.</span>
-
-<span class="sd">        By default, the matrix has :math:`n(n+1)/2` free parameters: one for</span>
-<span class="sd">        each lower-triangular entry. Diagonal entries are parameterised on the</span>
-<span class="sd">        positive real line (via :class:`~torch_openreml.covariance.transform.TransformExpPow2`);</span>
-<span class="sd">        off-diagonal entries are unconstrained (via</span>
-<span class="sd">        :class:`~torch_openreml.covariance.transform.TransformIdentity`).</span>
+<span class="sd">        Initialize an unstructured covariance matrix of size ``n x n``.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            n (int, list, tuple or pandas.Series): Number of rows and columns.</span>
@@ -407,7 +400,11 @@
 <span class="sd">            param_specs (dict, optional): Custom settings for each parameter.</span>
 <span class="sd">                Map each name to a dictionary with ``&quot;fixed&quot;`` (bool), ``&quot;default&quot;``</span>
 <span class="sd">                (a one-dimensional tensor) and ``&quot;trans&quot;`` (a transform).</span>
-<span class="sd">                Omit this argument to use the built-in settings.</span>
+<span class="sd">                In Cholesky mode, transformed diagonal defaults must be</span>
+<span class="sd">                finite and positive. Custom transforms are responsible for</span>
+<span class="sd">                maintaining positivity beyond the initial values.</span>
+<span class="sd">            cholesky (bool): Use parameters of the Cholesky factor instead</span>
+<span class="sd">                of covariance entries. Defaults to True.</span>
 
 <span class="sd">        Example:</span>
 
@@ -427,38 +424,99 @@
 <span class="sd">        .. jupyter-execute::</span>
 
 <span class="sd">            mat.grad(free_params)</span>
+
+<span class="sd">        .. jupyter-execute::</span>
+
+<span class="sd">            direct = UnconstrainedMatrix(3, cholesky=False)</span>
+<span class="sd">            direct(free_params)</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolve_dim</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
 
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cholesky</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;cholesky must be a bool.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cholesky</span> <span class="o">=</span> <span class="n">cholesky</span>
+        <span class="n">prefix</span> <span class="o">=</span> <span class="s2">&quot;L&quot;</span> <span class="k">if</span> <span class="n">cholesky</span> <span class="k">else</span> <span class="s2">&quot;sigma^2&quot;</span>
+        <span class="n">diagonal_transform</span> <span class="o">=</span> <span class="n">TransformExp</span> <span class="k">if</span> <span class="n">cholesky</span> <span class="k">else</span> <span class="n">TransformExpPow2</span>
+
         <span class="n">param_specs</span> <span class="o">=</span> <span class="n">param_specs</span> <span class="ow">or</span> <span class="p">{</span>
-            <span class="sa">f</span><span class="s2">&quot;sigma^2_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">{</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">j</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">{</span>
                 <span class="s2">&quot;fixed&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
                 <span class="s2">&quot;default&quot;</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.0</span><span class="p">]),</span>
-                <span class="s2">&quot;trans&quot;</span><span class="p">:</span> <span class="n">TransformExpPow2</span><span class="p">()</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">j</span> <span class="k">else</span> <span class="n">TransformIdentity</span><span class="p">()</span>
+                <span class="s2">&quot;trans&quot;</span><span class="p">:</span> <span class="n">diagonal_transform</span><span class="p">()</span> <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="n">j</span> <span class="k">else</span> <span class="n">TransformIdentity</span><span class="p">()</span>
             <span class="p">}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
         <span class="p">}</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">param_specs</span><span class="p">)</span>
 
         <span class="n">slot_count</span> <span class="o">=</span> <span class="n">n</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">param_specs</span><span class="p">)</span> <span class="o">!=</span> <span class="n">slot_count</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;UnconstrainedMatrix has one parameter per lower-triangular &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;entry; expected </span><span class="si">{</span><span class="n">slot_count</span><span class="si">}</span><span class="s2"> parameter specs, got &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">param_specs</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span>
-            <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;UnconstrainedMatrix has one parameter per lower-triangular entry; expected </span><span class="si">{</span><span class="n">slot_count</span><span class="si">}</span><span class="s2"> parameter specs, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">param_specs</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
 
-<div class="viewcode-block" id="UnconstrainedMatrix.__call__">
-<a class="viewcode-back" href="../../../generated/torch_openreml.covariance.UnconstrainedMatrix.html#torch_openreml.covariance.UnconstrainedMatrix.__call__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">cholesky</span><span class="p">:</span>
+            <span class="n">specs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">param_specs</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+                <span class="c1"># The diagonal is the last slot in each packed row.</span>
+                <span class="n">name</span><span class="p">,</span> <span class="n">spec</span> <span class="o">=</span> <span class="n">specs</span><span class="p">[(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+                <span class="n">value</span> <span class="o">=</span> <span class="n">spec</span><span class="p">[</span><span class="s2">&quot;trans&quot;</span><span class="p">](</span><span class="n">spec</span><span class="p">[</span><span class="s2">&quot;default&quot;</span><span class="p">])</span>
+                <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">value</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Diagonal parameter </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> requires a finite, strictly positive transformed default.&quot;</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cholesky</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Whether the parameters specify the Cholesky factor.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cholesky</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">repr_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Include the factor parameterization when enabled.&quot;&quot;&quot;</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">repr_dict</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cholesky</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">[</span><span class="s2">&quot;cholesky&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">result</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="p">):</span>
         <span class="n">tril_entries</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">build_params</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
 
         <span class="n">mat</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">device</span><span class="o">=</span><span class="n">tril_entries</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tril_entries</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
 
         <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tril_indices</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">device</span><span class="o">=</span><span class="n">tril_entries</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
         <span class="n">mat</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">tril_entries</span>
-        <span class="n">mat</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">tril_entries</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">cholesky</span><span class="p">:</span>
+            <span class="n">mat</span><span class="p">[</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">tril_entries</span>
 
-        <span class="k">return</span> <span class="n">mat</span></div>
+        <span class="k">return</span> <span class="n">mat</span>
+
+<div class="viewcode-block" id="UnconstrainedMatrix.__call__">
+<a class="viewcode-back" href="../../../generated/torch_openreml.covariance.UnconstrainedMatrix.html#torch_openreml.covariance.UnconstrainedMatrix.__call__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">mat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_matrix</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">mat</span> <span class="o">@</span> <span class="n">mat</span><span class="o">.</span><span class="n">T</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cholesky</span> <span class="k">else</span> <span class="n">mat</span></div>
+
+
+<div class="viewcode-block" id="UnconstrainedMatrix.manual_cholesky">
+<a class="viewcode-back" href="../../../generated/torch_openreml.covariance.UnconstrainedMatrix.html#torch_openreml.covariance.UnconstrainedMatrix.manual_cholesky">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">manual_cholesky</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the lower-triangular factor directly in Cholesky mode.</span>
+
+<span class="sd">        Raises ValueError for nonfinite or nonpositive diagonal entries.</span>
+<span class="sd">        Direct mode raises NotImplementedError.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">cholesky</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
+
+        <span class="n">lower</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_matrix</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
+        <span class="n">diagonal</span> <span class="o">=</span> <span class="n">lower</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">diagonal</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">diagonal</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Cholesky diagonal entries must be finite and strictly positive.&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">lower</span></div>
+
+
+<div class="viewcode-block" id="UnconstrainedMatrix.manual_inverse">
+<a class="viewcode-back" href="../../../generated/torch_openreml.covariance.UnconstrainedMatrix.html#torch_openreml.covariance.UnconstrainedMatrix.manual_inverse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">manual_inverse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">free_params</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute the inverse from the factor. Direct mode raises NotImplementedError.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">cholesky</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">manual_inverse</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">cholesky_inverse</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">manual_cholesky</span><span class="p">(</span><span class="n">free_params</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="UnconstrainedMatrix.manual_grad">
@@ -499,6 +557,15 @@
         <span class="n">j_idx</span> <span class="o">=</span> <span class="n">j_idx</span><span class="p">[</span><span class="n">free_mask</span><span class="p">]</span>
 
         <span class="n">trans_grad</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">trans_grad</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cholesky</span><span class="p">:</span>
+            <span class="c1"># d(LL.T) for slot (i, j) adds column j to row and column i, including both contributions at (i, i).</span>
+            <span class="n">lower</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_matrix</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">grad</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">lower</span><span class="p">[:,</span> <span class="n">j_idx</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">*</span> <span class="n">trans_grad</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span>
+            <span class="n">grad</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">i_idx</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">values</span>
+            <span class="n">grad</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="p">:,</span> <span class="n">i_idx</span><span class="p">]</span> <span class="o">+=</span> <span class="n">values</span>
+            <span class="k">return</span> <span class="n">grad</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">free_param_names</span>
 
         <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">grad</span><span class="p">)):</span>
             <span class="n">grad</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="n">i_idx</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">j_idx</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span> <span class="o">=</span> <span class="n">trans_grad</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>

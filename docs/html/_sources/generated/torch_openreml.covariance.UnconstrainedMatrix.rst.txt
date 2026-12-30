@@ -39,6 +39,7 @@
 
    .. autosummary::
    
+      ~UnconstrainedMatrix.cholesky
       ~UnconstrainedMatrix.fixed_param_defaults
       ~UnconstrainedMatrix.fixed_param_index
       ~UnconstrainedMatrix.fixed_param_names

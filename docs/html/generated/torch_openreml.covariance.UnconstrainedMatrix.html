@@ -9,7 +9,7 @@
         <title>torch_openreml.covariance.UnconstrainedMatrix - torch-openreml 1.1.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=572af1d6" />
+    <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d920c7fa" />
@@ -218,9 +218,14 @@
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.LmerSummary.html">torch_openreml.formula.lme4.LmerSummary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parse_formula.html">torch_openreml.formula.lme4.parse_formula</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.FormulaSpec.html">torch_openreml.formula.lme4.FormulaSpec</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.Effects.html">torch_openreml.formula.lme4.parser_types.Effects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.RandomTerm.html">torch_openreml.formula.lme4.parser_types.RandomTerm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.parser_types.Term.html">torch_openreml.formula.lme4.parser_types.Term</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.prediction.predict_values.html">torch_openreml.formula.lme4.prediction.predict_values</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.ModelDesign.html">torch_openreml.formula.lme4.ModelDesign</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.DesignInfo.html">torch_openreml.formula.lme4.DesignInfo</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.RandomDesignInfo.html">torch_openreml.formula.lme4.RandomDesignInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.formula.lme4.design.check_data.html">torch_openreml.formula.lme4.design.check_data</a></li>
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/reml.html">Mixed models</a><input aria-label="Toggle navigation of Mixed models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -284,12 +289,14 @@
 </ul>
 </li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/post.html">Post-hoc estimation</a><input aria-label="Toggle navigation of Post-hoc estimation" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.sed.html">torch_openreml.post.sed</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.blue.html">torch_openreml.post.blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.cov_blue.html">torch_openreml.post.cov_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.var_blue.html">torch_openreml.post.var_blue</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.blup.html">torch_openreml.post.blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.cov_blup.html">torch_openreml.post.cov_blup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.var_blup.html">torch_openreml.post.var_blup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.c_inverse_blocks.html">torch_openreml.post.c_inverse_blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.marginal_predict.html">torch_openreml.post.marginal_predict</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.marginal_residual.html">torch_openreml.post.marginal_residual</a></li>
 <li class="toctree-l3"><a class="reference internal" href="torch_openreml.post.predict.html">torch_openreml.post.predict</a></li>
@@ -356,34 +363,20 @@
 <h1>torch_openreml.covariance.UnconstrainedMatrix<a class="headerlink" href="#torch-openreml-covariance-unconstrainedmatrix" title="Link to this heading">¶</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="torch_openreml.covariance.UnconstrainedMatrix">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">torch_openreml.covariance.</span></span><span class="sig-name descname"><span class="pre">UnconstrainedMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param_specs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/unconstrained_matrix.html#UnconstrainedMatrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.UnconstrainedMatrix" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">torch_openreml.covariance.</span></span><span class="sig-name descname"><span class="pre">UnconstrainedMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param_specs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">cholesky</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/unconstrained_matrix.html#UnconstrainedMatrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.UnconstrainedMatrix" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="torch_openreml.covariance.Matrix.html#torch_openreml.covariance.Matrix" title="torch_openreml.covariance.matrix.Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a></p>
-<p>Build a symmetric matrix from its diagonal and lower triangle.</p>
-<p>The matrix is built from the lower triangle (including the diagonal),
-then mirrored to the upper triangle to ensure symmetry:</p>
-<div class="math-wrapper docutils container">
-<div class="math notranslate nohighlight">
-\[\begin{split}\symbf{V}_{ij} = \begin{cases}
-    \theta_{ij} &amp; i \ge j \\
-    \theta_{ji} &amp; i &lt; j
-\end{cases}\end{split}\]</div>
-</div>
-<p>Diagonal entries (<span class="math notranslate nohighlight">\(i = j\)</span>) are transformed to positive values via
-<a class="reference internal" href="torch_openreml.covariance.transform.TransformExpPow2.html#torch_openreml.covariance.transform.TransformExpPow2" title="torch_openreml.covariance.transform.TransformExpPow2"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformExpPow2</span></code></a> by default.
-Off-diagonal entries (<span class="math notranslate nohighlight">\(i &gt; j\)</span>) are unconstrained and use
-<a class="reference internal" href="torch_openreml.covariance.transform.TransformIdentity.html#torch_openreml.covariance.transform.TransformIdentity" title="torch_openreml.covariance.transform.TransformIdentity"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformIdentity</span></code></a>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This parameterisation ensures symmetry but does <strong>not</strong> guarantee
-positive definiteness. For a positive-definite covariance matrix,
-consider a Cholesky-based parameterisation.</p>
-</div>
-<p>Initialize an unconstrained symmetric matrix of size <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">x</span> <span class="pre">n</span></code>.</p>
-<p>By default, the matrix has <span class="math notranslate nohighlight">\(n(n+1)/2\)</span> free parameters: one for
-each lower-triangular entry. Diagonal entries are parameterised on the
-positive real line (via <a class="reference internal" href="torch_openreml.covariance.transform.TransformExpPow2.html#torch_openreml.covariance.transform.TransformExpPow2" title="torch_openreml.covariance.transform.TransformExpPow2"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformExpPow2</span></code></a>);
-off-diagonal entries are unconstrained (via
-<a class="reference internal" href="torch_openreml.covariance.transform.TransformIdentity.html#torch_openreml.covariance.transform.TransformIdentity" title="torch_openreml.covariance.transform.TransformIdentity"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformIdentity</span></code></a>).</p>
+<p>Build a symmetric matrix from lower-triangular parameters in row order.</p>
+<p>By default, the transformed entries fill a lower-triangular factor
+<span class="math notranslate nohighlight">\(L\)</span> and the covariance is <span class="math notranslate nohighlight">\(V = LL^\top\)</span>. The default
+diagonal transform is <span class="math notranslate nohighlight">\(e^\theta\)</span>, giving a positive-definite
+covariance. Fixing a parameter fixes an entry of the factor in this mode.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">cholesky=False</span></code>, the transformed entries fill the lower triangle
+of the covariance matrix and are mirrored above the diagonal. The default
+diagonal transform is <span class="math notranslate nohighlight">\(e^{2\theta}\)</span>. Positive marginal variances
+alone do not guarantee positive definiteness.</p>
+<p>Both modes use identity transforms below the diagonal and start at
+the identity matrix by default.</p>
+<p>Initialize an unstructured covariance matrix of size <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">x</span> <span class="pre">n</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -394,7 +387,11 @@ per distinct group. For example, <code class="docutils literal notranslate"><spa
 <li><p><strong>param_specs</strong> (<em>dict</em><em>, </em><em>optional</em>) – Custom settings for each parameter.
 Map each name to a dictionary with <code class="docutils literal notranslate"><span class="pre">&quot;fixed&quot;</span></code> (bool), <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code>
 (a one-dimensional tensor) and <code class="docutils literal notranslate"><span class="pre">&quot;trans&quot;</span></code> (a transform).
-Omit this argument to use the built-in settings.</p></li>
+In Cholesky mode, transformed diagonal defaults must be
+finite and positive. Custom transforms are responsible for
+maintaining positivity beyond the initial values.</p></li>
+<li><p><strong>cholesky</strong> (<em>bool</em>) – Use parameters of the Cholesky factor instead
+of covariance entries. Defaults to True.</p></li>
 </ul>
 </dd>
 </dl>
@@ -410,7 +407,7 @@ Omit this argument to use the built-in settings.</p></li>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>UnconstrainedMatrix(shape=(3, 3), param_specs={&#39;sigma^2_0_0&#39;: {&#39;fixed&#39;: False, &#39;default&#39;: tensor([0.]), &#39;trans&#39;: TransformExpPow2()}, ..., &#39;sigma^2_2_2&#39;: {&#39;fixed&#39;: False, &#39;default&#39;: tensor([0.]), &#39;trans&#39;: TransformExpPow2()}})
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>UnconstrainedMatrix(shape=(3, 3), param_specs={&#39;L_0_0&#39;: {&#39;fixed&#39;: False, &#39;default&#39;: tensor([0.]), &#39;trans&#39;: TransformExp()}, ..., &#39;L_2_2&#39;: {&#39;fixed&#39;: False, &#39;default&#39;: tensor([0.]), &#39;trans&#39;: TransformExp()}}, cholesky=True)
 </pre></div>
 </div>
 </div>
@@ -424,8 +421,8 @@ Omit this argument to use the built-in settings.</p></li>
 </div>
 <div class="cell_output docutils container">
 <div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[ 1.0000,  0.5000,  0.2000],
-        [ 0.5000,  7.3891, -0.3000],
-        [ 0.2000, -0.3000,  2.2255]])
+        [ 0.5000,  7.6391, -0.7155],
+        [ 0.2000, -0.7155,  2.3555]])
 </pre></div>
 </div>
 </div>
@@ -437,35 +434,45 @@ Omit this argument to use the built-in settings.</p></li>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(tensor([[[ 2.0000,  0.0000,  0.0000],
-          [ 0.0000,  0.0000,  0.0000],
-          [ 0.0000,  0.0000,  0.0000]],
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>(tensor([[[ 2.0000,  0.5000,  0.2000],
+          [ 0.5000,  0.0000,  0.0000],
+          [ 0.2000,  0.0000,  0.0000]],
  
          [[ 0.0000,  1.0000,  0.0000],
-          [ 1.0000,  0.0000,  0.0000],
-          [ 0.0000,  0.0000,  0.0000]],
+          [ 1.0000,  1.0000,  0.2000],
+          [ 0.0000,  0.2000,  0.0000]],
  
          [[ 0.0000,  0.0000,  0.0000],
-          [ 0.0000, 14.7781,  0.0000],
-          [ 0.0000,  0.0000,  0.0000]],
+          [ 0.0000, 14.7781, -0.8155],
+          [ 0.0000, -0.8155,  0.0000]],
  
          [[ 0.0000,  0.0000,  1.0000],
-          [ 0.0000,  0.0000,  0.0000],
-          [ 1.0000,  0.0000,  0.0000]],
+          [ 0.0000,  0.0000,  0.5000],
+          [ 1.0000,  0.5000,  0.4000]],
  
          [[ 0.0000,  0.0000,  0.0000],
-          [ 0.0000,  0.0000,  1.0000],
-          [ 0.0000,  1.0000,  0.0000]],
+          [ 0.0000,  0.0000,  2.7183],
+          [ 0.0000,  2.7183, -0.6000]],
  
          [[ 0.0000,  0.0000,  0.0000],
           [ 0.0000,  0.0000,  0.0000],
           [ 0.0000,  0.0000,  4.4511]]]),
- [&#39;sigma^2_0_0&#39;,
-  &#39;sigma^2_1_0&#39;,
-  &#39;sigma^2_1_1&#39;,
-  &#39;sigma^2_2_0&#39;,
-  &#39;sigma^2_2_1&#39;,
-  &#39;sigma^2_2_2&#39;])
+ [&#39;L_0_0&#39;, &#39;L_1_0&#39;, &#39;L_1_1&#39;, &#39;L_2_0&#39;, &#39;L_2_1&#39;, &#39;L_2_2&#39;])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="jupyter_cell jupyter_container docutils container">
+<div class="cell_input code_cell docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">direct</span> <span class="o">=</span> <span class="n">UnconstrainedMatrix</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">cholesky</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">direct</span><span class="p">(</span><span class="n">free_params</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-none notranslate"><div class="highlight"><pre><span></span>tensor([[ 1.0000,  0.5000,  0.2000],
+        [ 0.5000,  7.3891, -0.3000],
+        [ 0.2000, -0.3000,  2.2255]])
 </pre></div>
 </div>
 </div>
@@ -498,14 +505,14 @@ Omit this argument to use the built-in settings.</p></li>
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad</span></code>([free_params])</p></td>
 <td><p>Return the derivative of the matrix with respect to each free parameter.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_cholesky</span></code>([free_params])</p></td>
-<td><p>Return the lower-triangular Cholesky factor from a closed form.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix.manual_cholesky" title="torch_openreml.covariance.UnconstrainedMatrix.manual_cholesky"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_cholesky</span></code></a>([free_params])</p></td>
+<td><p>Return the lower-triangular factor directly in Cholesky mode.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix.manual_grad" title="torch_openreml.covariance.UnconstrainedMatrix.manual_grad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_grad</span></code></a>([free_params])</p></td>
 <td><p>Compute the derivative of the matrix with respect to each free parameter using an analytical formula.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_inverse</span></code>([free_params])</p></td>
-<td><p>Return the inverse of the matrix from a closed-form expression.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix.manual_inverse" title="torch_openreml.covariance.UnconstrainedMatrix.manual_inverse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">manual_inverse</span></code></a>([free_params])</p></td>
+<td><p>Compute the inverse from the factor.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">reset_intermediates</span></code>()</p></td>
 <td><p>Clear the intermediate computation cache.</p></td>
@@ -529,72 +536,87 @@ Omit this argument to use the built-in settings.</p></li>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixed_param_defaults</span></code></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix.cholesky" title="torch_openreml.covariance.UnconstrainedMatrix.cholesky"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cholesky</span></code></a></p></td>
+<td><p>Whether the parameters specify the Cholesky factor.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixed_param_defaults</span></code></p></td>
 <td><p>Fixed parameter defaults.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixed_param_index</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixed_param_index</span></code></p></td>
 <td><p>Index of fixed parameters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixed_param_names</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixed_param_names</span></code></p></td>
 <td><p>Fixed parameter names.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixed_param_trans</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">fixed_param_trans</span></code></p></td>
 <td><p>Transforms for fixed parameters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">free_param_defaults</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">free_param_defaults</span></code></p></td>
 <td><p>Free parameter defaults.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">free_param_index</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">free_param_index</span></code></p></td>
 <td><p>Index of free parameters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">free_param_names</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">free_param_names</span></code></p></td>
 <td><p>Free parameter names.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">free_param_trans</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">free_param_trans</span></code></p></td>
 <td><p>Transforms for free parameters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">num_fixed_params</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">num_fixed_params</span></code></p></td>
 <td><p>Total number of fixed parameters.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">num_free_params</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">num_free_params</span></code></p></td>
 <td><p>Total number of free parameters.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">num_params</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">num_params</span></code></p></td>
 <td><p>Total number of parameters.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">param_defaults</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">param_defaults</span></code></p></td>
 <td><p>Parameter defaults.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">param_names</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">param_names</span></code></p></td>
 <td><p>Parameter names.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">param_specs</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">param_specs</span></code></p></td>
 <td><p>Parameter specifications, returned as stored rather than copied.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">param_trans</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">param_trans</span></code></p></td>
 <td><p>Parameter transforms.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">repr_dict</span></code></p></td>
-<td><p>Key-value pairs used to build the string representation.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix.repr_dict" title="torch_openreml.covariance.UnconstrainedMatrix.repr_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">repr_dict</span></code></a></p></td>
+<td><p>Include the factor parameterization when enabled.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code></p></td>
 <td><p>Output matrix shape.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad_mode</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grad_mode</span></code></p></td>
 <td><p>Gradient computation mode.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_method</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_method</span></code></p></td>
 <td><p>Jacobian method used by <code class="xref py py-meth docutils literal notranslate"><span class="pre">auto_grad()</span></code>, one of <code class="docutils literal notranslate"><span class="pre">&quot;jacrev&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;jacfwd&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;jacobian&quot;</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_chunk_size</span></code></p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">jacobian_chunk_size</span></code></p></td>
 <td><p>Number of outputs held per batch when <code class="xref py py-meth docutils literal notranslate"><span class="pre">auto_grad()</span></code> differentiates with <code class="docutils literal notranslate"><span class="pre">&quot;jacrev&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> to compute the Jacobian in a single batch.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cache</span></code></p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cache</span></code></p></td>
 <td><p>Whether intermediate computation results are cached, toggled by <code class="xref py py-meth docutils literal notranslate"><span class="pre">enable_cache()</span></code> and <code class="xref py py-meth docutils literal notranslate"><span class="pre">disable_cache()</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<dl class="py property">
+<dt class="sig sig-object py" id="torch_openreml.covariance.UnconstrainedMatrix.cholesky">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cholesky</span></span><a class="headerlink" href="#torch_openreml.covariance.UnconstrainedMatrix.cholesky" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the parameters specify the Cholesky factor.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="torch_openreml.covariance.UnconstrainedMatrix.repr_dict">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">repr_dict</span></span><a class="headerlink" href="#torch_openreml.covariance.UnconstrainedMatrix.repr_dict" title="Link to this definition">¶</a></dt>
+<dd><p>Include the factor parameterization when enabled.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="torch_openreml.covariance.UnconstrainedMatrix.__call__">
 <span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/unconstrained_matrix.html#UnconstrainedMatrix.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.UnconstrainedMatrix.__call__" title="Link to this definition">¶</a></dt>
@@ -615,6 +637,20 @@ the matrix defaults.</p>
 <dd class="field-odd"><p>torch.Tensor</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.covariance.UnconstrainedMatrix.manual_cholesky">
+<span class="sig-name descname"><span class="pre">manual_cholesky</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/unconstrained_matrix.html#UnconstrainedMatrix.manual_cholesky"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.UnconstrainedMatrix.manual_cholesky" title="Link to this definition">¶</a></dt>
+<dd><p>Return the lower-triangular factor directly in Cholesky mode.</p>
+<p>Raises ValueError for nonfinite or nonpositive diagonal entries.
+Direct mode raises NotImplementedError.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="torch_openreml.covariance.UnconstrainedMatrix.manual_inverse">
+<span class="sig-name descname"><span class="pre">manual_inverse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">free_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/torch_openreml/covariance/unconstrained_matrix.html#UnconstrainedMatrix.manual_inverse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#torch_openreml.covariance.UnconstrainedMatrix.manual_inverse" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the inverse from the factor. Direct mode raises NotImplementedError.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -710,7 +746,11 @@ after <code class="docutils literal notranslate"><span class="pre">free_params</
             <ul>
 <li><a class="reference internal" href="#">torch_openreml.covariance.UnconstrainedMatrix</a><ul>
 <li><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix"><code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix</span></code></a><ul>
+<li><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix.cholesky"><code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix.cholesky</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix.repr_dict"><code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix.repr_dict</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix.__call__"><code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix.__call__()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix.manual_cholesky"><code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix.manual_cholesky()</span></code></a></li>
+<li><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix.manual_inverse"><code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix.manual_inverse()</span></code></a></li>
 <li><a class="reference internal" href="#torch_openreml.covariance.UnconstrainedMatrix.manual_grad"><code class="docutils literal notranslate"><span class="pre">UnconstrainedMatrix.manual_grad()</span></code></a></li>
 </ul>
 </li>
